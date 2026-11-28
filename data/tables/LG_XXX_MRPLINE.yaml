@@ -1,0 +1,227 @@
+table: LG_XXX_MRPLINE
+short: MRPLINE
+level: firm
+desc_tr: MRP satırları
+desc_en: MRP lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USERNO
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: FACTNO
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Plant number
+  desc_source: community
+- name: RUNDATE
+  type: datetime
+  nullable: true
+  desc_tr: Planlama tarihi
+  desc_en: Planning date
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: MPS
+    en: MPS
+    source: community
+  - code: 2
+    tr: MRP
+    en: MRP
+    source: community
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade
+  desc_en: Due date
+  desc_source: community
+- name: PARITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme sınıfı referansı (malzeme sınıfı detayı içeren satırlar için)
+  desc_en: Material class reference (only for lines having material class details)
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Material reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Ana birim referansı
+  desc_en: Main unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: REQAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Toplam gereksinim miktarı
+  desc_en: Total requirement amount
+  desc_source: community
+- name: PRODAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Toplam üretim miktarı
+  desc_en: Total production amount
+  desc_source: community
+- name: FROZEN
+  type: smallint
+  nullable: true
+  desc_tr: Sabitlendi
+  desc_en: Frozen
+  desc_source: curated
+- name: CUSTORDERS
+  type: float
+  nullable: true
+  desc_tr: Müşteri siparişleri tutarı
+  desc_en: Customer orders amount
+  desc_source: community
+- name: USERDEMAND
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı talepleri miktarı
+  desc_en: User demands amount
+  desc_source: community
+- name: UNSIZEDAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Başlangıç kullanıcı tutarı
+  desc_en: Initial user amount
+  desc_source: community
+- name: PARENTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üst MRP satırı referansı
+  desc_en: Parent MRP line reference
+  desc_source: community
+  references:
+  - table: L_MRPLINE
+    field: LOGICALREF
+    source: community
+- name: HEADERREF
+  type: int
+  nullable: true
+  desc_tr: MRP başlığı referansı
+  desc_en: MRP header reference
+  desc_source: curated
+  references:
+  - table: L_MRPHEAD
+    field: LOGICALREF
+    source: community
+- name: USERINVEN
+  type: float
+  nullable: true
+  desc_tr: Hedef stok
+  desc_en: Target inventory
+  desc_source: community
+- name: DEMANDTOTAL
+  type: float
+  nullable: true
+  desc_tr: Talep fişleri toplamı
+  desc_en: Demand fiches amount
+  desc_source: community
+- name: PLNINVENCHG
+  type: float
+  nullable: true
+  desc_tr: Planlanan stok seviyesi değişimi
+  desc_en: Planned inventory level change
+  desc_source: community
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+- name: SUPPLIERREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Accounts receivable / payable reference
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: ORDLINEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş hareketleri referansı
+  desc_en: Order transactions reference
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+indexes:
+- name: I021_MRPLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MRPLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - LINETYPE
+  - HEADERREF
+  - ITEMREF
+  - VARIANTREF
+  - DUEDATE
+  - PARENTLINEREF
+  - ORDLINEREF
+- name: I021_MRPLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF

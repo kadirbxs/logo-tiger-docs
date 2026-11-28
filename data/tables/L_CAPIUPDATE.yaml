@@ -1,0 +1,55 @@
+table: L_CAPIUPDATE
+short: L_CAPIUPDATE
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: HR
+  type: smallint
+  nullable: true
+- name: MIN_
+  type: smallint
+  nullable: true
+  desc_tr: Dakika
+  desc_en: Minute
+  desc_source: curated
+- name: SEC
+  type: smallint
+  nullable: true
+  desc_tr: Saniye
+  desc_en: Second
+  desc_source: curated
+- name: MSEC
+  type: smallint
+  nullable: true
+  desc_tr: Milisaniye
+  desc_en: Millisecond
+  desc_source: curated
+- name: UPDATES
+  type: varchar(51)
+  nullable: true
+indexes:
+- name: CAPIUPDATE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIUPDATE_I2
+  unique: true
+  primary: false
+  keys:
+  - UPDATES

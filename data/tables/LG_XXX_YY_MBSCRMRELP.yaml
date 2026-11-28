@@ -1,0 +1,151 @@
+table: LG_XXX_YY_MBSCRMRELP
+short: MBSCRMRELP
+level: period
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: RECTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt türü
+  desc_en: Record type
+  desc_source: community
+- name: LOGOREF
+  type: int
+  nullable: true
+  desc_tr: Kayıt referansı (LOGO)
+  desc_en: Record reference (LOGO)
+  desc_source: community
+- name: LOGOCREATEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturulma tarihi (LOGO)
+  desc_en: Created date (LOGO)
+  desc_source: community
+- name: LOGOCREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma saati (LOGO)
+  desc_en: Created hour (LOGO)
+  desc_source: community
+- name: LOGOCREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma dakikası (LOGO)
+  desc_en: Created minute (LOGO)
+  desc_source: community
+- name: LOGOCREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma saniyesi (LOGO)
+  desc_en: Created second (LOGO)
+  desc_source: community
+- name: LOGOMODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Değiştirilme tarihi (LOGO)
+  desc_en: Modified date (LOGO)
+  desc_source: community
+- name: LOGOMODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme saati (LOGO)
+  desc_en: Modified hour (LOGO)
+  desc_source: community
+- name: LOGOMODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme dakikası (LOGO)
+  desc_en: Modified minute (LOGO)
+  desc_source: community
+- name: LOGOMODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme saniyesi (LOGO)
+  desc_en: Modified second (LOGO)
+  desc_source: community
+- name: CRMGUID
+  type: varchar(41)
+  nullable: true
+  desc_tr: Kayıt referansı (CRM)
+  desc_en: Record reference (CRM)
+  desc_source: community
+- name: CRMCREATEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturulma tarihi (CRM)
+  desc_en: Created date (CRM)
+  desc_source: community
+- name: CRMCREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma saati (CRM)
+  desc_en: Created hour (CRM)
+  desc_source: community
+- name: CRMCREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma dakikası (CRM)
+  desc_en: Created minute (CRM)
+  desc_source: community
+- name: CRMCREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturulma saniyesi (CRM)
+  desc_en: Created second (CRM)
+  desc_source: community
+- name: CRMMODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Değiştirilme tarihi (CRM)
+  desc_en: Modified date (CRM)
+  desc_source: community
+- name: CRMMODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme saati (CRM)
+  desc_en: Modified hour (CRM)
+  desc_source: community
+- name: CRMMODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme dakikası (CRM)
+  desc_en: Modified minute (CRM)
+  desc_source: community
+- name: CRMMODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirilme saniyesi (CRM)
+  desc_en: Modified second (CRM)
+  desc_source: community
+indexes:
+- name: I021_06_MBSCRMRELP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_MBSCRMRELP_I2
+  unique: false
+  primary: false
+  keys:
+  - LOGOREF
+  - RECTYPE
+- name: I021_06_MBSCRMRELP_I3
+  unique: false
+  primary: false
+  keys:
+  - CRMGUID
+  - RECTYPE
+- name: I021_06_MBSCRMRELP_I4
+  unique: false
+  primary: false
+  keys:
+  - RECTYPE

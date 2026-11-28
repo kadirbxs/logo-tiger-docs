@@ -1,0 +1,111 @@
+table: L_CAPITERMINAL
+short: L_CAPITERMINAL
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: CODE
+  type: varchar(18)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: TATTRIB
+  type: int
+  nullable: true
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: PRNNR1
+  type: smallint
+  nullable: true
+- name: PRNNR2
+  type: smallint
+  nullable: true
+- name: PRNFILES1
+  type: varchar(13)
+  nullable: true
+- name: PRNFILES2
+  type: varchar(13)
+  nullable: true
+- name: PRNFILES3
+  type: varchar(13)
+  nullable: true
+- name: PRNFILES4
+  type: varchar(13)
+  nullable: true
+- name: PRNFILES5
+  type: varchar(13)
+  nullable: true
+- name: NAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: TASKCODE
+  type: smallint
+  nullable: true
+- name: GATEWAYADDR
+  type: varchar(81)
+  nullable: true
+  desc_tr: Ağ geçidi adresi
+  desc_en: Gateway address
+  desc_source: curated
+- name: KEY_
+  type: varchar(32)
+  nullable: true
+- name: PROGID
+  type: smallint
+  nullable: true
+- name: SERIAL
+  type: int
+  nullable: true
+- name: LICENCESTR
+  type: varchar(21)
+  nullable: true
+- name: TERMINFO
+  type: varchar(255)
+  nullable: true
+  desc_tr: Terminal bilgisi
+  desc_en: Terminal information
+  desc_source: curated
+- name: TERMTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPITERMINAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPITERMINAL_I2
+  unique: true
+  primary: false
+  keys:
+  - NR
+- name: CAPITERMINAL_I3
+  unique: true
+  primary: false
+  keys:
+  - CODE

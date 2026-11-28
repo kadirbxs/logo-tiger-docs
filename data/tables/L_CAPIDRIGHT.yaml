@@ -1,0 +1,43 @@
+table: L_CAPIDRIGHT
+short: L_CAPIDRIGHT
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: OWNER
+  type: smallint
+  nullable: true
+- name: ID
+  type: smallint
+  nullable: true
+- name: ITEM
+  type: smallint
+  nullable: true
+- name: ACSKEY
+  type: varchar(33)
+  nullable: true
+indexes:
+- name: CAPIDRIGHT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIDRIGHT_I2
+  unique: false
+  primary: false
+  keys:
+  - TYP
+  - OWNER
+  - ID
+  - ITEM

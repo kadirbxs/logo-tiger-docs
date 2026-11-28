@@ -1,0 +1,140 @@
+table: LG_XXX_ITEMSUBS
+short: ITEMSUBS
+level: firm
+desc_tr: Malzeme alternatifleri
+desc_en: Item substitutes
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MAINITEMREF
+  type: int
+  nullable: true
+  desc_tr: Ana malzeme referansı
+  desc_en: Main item reference
+  desc_source: community
+- name: SUBITEMREF
+  type: int
+  nullable: true
+  desc_tr: Alternatif malzeme referansı
+  desc_en: Alternative item reference
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: CONVFACT1
+  type: float
+  nullable: true
+  desc_tr: Katsayı 1
+  desc_en: Factor 1
+  desc_source: community
+- name: CONVFACT2
+  type: float
+  nullable: true
+  desc_tr: Katsayı 2
+  desc_en: Factor 2
+  desc_source: community
+- name: MAXQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Azami miktar
+  desc_en: Maximum quantity
+  desc_source: community
+- name: MINQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Asgari miktar
+  desc_en: Minimum quantity
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: MAINVRNTREF
+  type: int
+  nullable: true
+  desc_tr: Ana varyant referansı
+  desc_en: Main variant reference
+  desc_source: curated
+- name: SUBVRNTREF
+  type: int
+  nullable: true
+  desc_tr: Alternatif varyant referansı
+  desc_en: Alternative variant reference
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+indexes:
+- name: I021_ITEMSUBS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITEMSUBS_I2
+  unique: false
+  primary: false
+  keys:
+  - MAINITEMREF
+  - MAINVRNTREF
+  - SUBITEMREF
+  - SUBVRNTREF
+  - PRIORITY
+- name: I021_ITEMSUBS_I3
+  unique: false
+  primary: false
+  keys:
+  - SUBITEMREF
+  - SUBVRNTREF
+  - MAINITEMREF
+  - MAINVRNTREF
+- name: I021_ITEMSUBS_I4
+  unique: false
+  primary: false
+  keys:
+  - MAINITEMREF
+  - MAINVRNTREF
+  - LINENO_

@@ -1,0 +1,59 @@
+table: LG_XXX_ACTIVITYAMNT
+short: ACTIVITYAMNT
+level: firm
+desc_tr: Üretim emri faaliyet miktarları
+desc_en: Production order activity amounts
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: OVHDTRREF
+  type: int
+  nullable: true
+  desc_tr: Standart genel gider referansı
+  desc_en: Standard overhead reference
+  desc_source: community
+  references:
+  - table: L_OVHDTRANS
+    field: LOGICALREF
+    source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+indexes:
+- name: I021_ACTIVITYAMNT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,183 @@
+table: LG_XXX_YY_EXIMDISTLN
+short: EXIMDISTLN
+level: period
+desc_tr: İthalat masraf dağıtım fişi hizmet satırları
+desc_en: Import expense distribution service lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SRVREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet kartları referansı
+  desc_en: Service cards reference
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Fiş tarihi
+  desc_en: Slip date
+  desc_source: community
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Fiş saati
+  desc_en: Slip hour
+  desc_source: community
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: EXIMINFOREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMDISTFCREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım fişi referansı
+  desc_en: Distribution slip reference
+  desc_source: curated
+- name: PROCESSNR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem sırası
+  desc_en: Transaction order
+  desc_source: community
+- name: SRVTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketleri referansı
+  desc_en: Item transactions reference
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SRVDISTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Dağıtım türü
+  desc_en: Distribution type
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: Material Value
+    en: Material Value
+    source: community
+  - code: 2
+    tr: Material Quantity
+    en: Material Quantity
+    source: community
+  - code: 3
+    tr: Weight
+    en: Weight
+    source: community
+  - code: 4
+    tr: Volume
+    en: Volume
+    source: community
+  - code: 5
+    tr: Rate
+    en: Rate
+    source: community
+  - code: 6
+    tr: Amount
+    en: Amount
+    source: community
+- name: DISTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Dağılacak toplam
+  desc_en: Total to distribute
+  desc_source: community
+- name: SRVACCREF
+  type: int
+  nullable: true
+  desc_tr: Genel muhasebe hesapları referansı
+  desc_en: General ledger accounts reference
+  desc_source: community
+- name: SRVCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: DISTTOTALUFRS
+  type: float
+  nullable: true
+  desc_tr: Dağıtım tutarı (UFRS)
+  desc_en: Distribution amount (IFRS)
+  desc_source: curated
+indexes:
+- name: I021_06_EXIMDISTLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EXIMDISTLN_I2
+  unique: false
+  primary: false
+  keys:
+  - SRVREF
+- name: I021_06_EXIMDISTLN_I3
+  unique: false
+  primary: false
+  keys:
+  - SRVREF
+  - DATE_
+  - FTIME
+- name: I021_06_EXIMDISTLN_I4
+  unique: false
+  primary: false
+  keys:
+  - EXIMDISTFCREF
+  - LINENR
+- name: I021_06_EXIMDISTLN_I5
+  unique: false
+  primary: false
+  keys:
+  - EXIMINFOREF
+  - PROCESSNR

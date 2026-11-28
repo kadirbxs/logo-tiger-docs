@@ -1,0 +1,31 @@
+table: L_LDOCFOLD
+short: L_LDOCFOLD
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FOLDERNAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Klasör adı
+  desc_en: Folder name
+  desc_source: curated
+indexes:
+- name: LDOCFOLD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: LDOCFOLD_I2
+  unique: true
+  primary: false
+  keys:
+  - FOLDERNAME

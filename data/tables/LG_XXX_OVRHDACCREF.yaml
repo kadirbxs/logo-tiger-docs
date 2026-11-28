@@ -1,0 +1,46 @@
+table: LG_XXX_OVRHDACCREF
+short: OVRHDACCREF
+level: firm
+desc_tr: Genel gider muhasebe hesap bağlantıları
+desc_en: Overhead GL account links
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider referansı
+  desc_en: OverHead card reference
+  desc_source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_OVRHDACCREF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OVRHDACCREF_I2
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+- name: I021_OVRHDACCREF_I3
+  unique: true
+  primary: false
+  keys:
+  - ACCOUNTREF
+  - TYP

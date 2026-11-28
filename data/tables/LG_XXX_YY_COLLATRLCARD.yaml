@@ -1,0 +1,487 @@
+table: LG_XXX_YY_COLLATRLCARD
+short: COLLATRLCARD
+level: period
+desc_tr: Teminat kartları
+desc_en: Collateral cards
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOC
+  type: smallint
+  nullable: true
+- name: CURRSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Mevcut durum
+  desc_en: Current status
+  desc_source: curated
+- name: PORTFOYNO
+  type: varchar(9)
+  nullable: true
+  desc_tr: Portföy numarası
+  desc_en: Portfolio number
+  desc_source: curated
+- name: PERIODIC
+  type: smallint
+  nullable: true
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: COLLATRLTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Teminat türü
+  desc_en: Collateral type
+  desc_source: curated
+- name: COLLUSETYPE
+  type: smallint
+  nullable: true
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+- name: BANKPROCTYPE
+  type: smallint
+  nullable: true
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: CLBANKNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Cari hesap banka adı
+  desc_en: Account's bank name
+  desc_source: curated
+- name: CLBANKBRANCH
+  type: varchar(51)
+  nullable: true
+  desc_tr: Cari hesap banka şubesi
+  desc_en: Account's bank branch
+  desc_source: curated
+- name: CLBANKACCNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Cari hesap banka hesap numarası
+  desc_en: Account's bank account number
+  desc_source: curated
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: COMMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Komisyon türü
+  desc_en: Commission type
+  desc_source: curated
+- name: COMMRATE
+  type: float
+  nullable: true
+  desc_tr: Komisyon oranı
+  desc_en: Commission rate
+  desc_source: curated
+- name: COMMAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Komisyon tutarı
+  desc_en: Commission amount
+  desc_source: curated
+- name: BSMV
+  type: float
+  nullable: true
+- name: STAMPTAX
+  type: float
+  nullable: true
+  desc_tr: Damga vergisi
+  desc_en: Stamp tax
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: RISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Risk faktörü
+  desc_en: Risk factor
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: OWING
+  type: varchar(201)
+  nullable: true
+  desc_tr: Borçlu
+  desc_en: Debtor
+  desc_source: curated
+- name: SERINO
+  type: varchar(31)
+  nullable: true
+- name: MUHABIR
+  type: varchar(31)
+  nullable: true
+  desc_tr: Muhabir
+  desc_en: Correspondent
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: CITY
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: KEFIL
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kefil
+  desc_en: Guarantor
+  desc_source: curated
+- name: STAMPAMOUNT
+  type: float
+  nullable: true
+- name: COMPAYOWNER
+  type: smallint
+  nullable: true
+- name: COMPAYBANKREF
+  type: int
+  nullable: true
+- name: MORTGTYPE
+  type: varchar(17)
+  nullable: true
+  desc_tr: İpotek türü
+  desc_en: Mortgage type
+  desc_source: curated
+- name: MORTGRANK
+  type: varchar(17)
+  nullable: true
+  desc_tr: İpotek derecesi
+  desc_en: Mortgage rank
+  desc_source: curated
+- name: MORTGYEVMINO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Tapu yevmiye numarası
+  desc_en: Land registry journal number
+  desc_source: curated
+- name: MORTGCILTNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Tapu cilt numarası
+  desc_en: Land registry volume number
+  desc_source: curated
+- name: MORTGPAGENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Tapu sayfa numarası
+  desc_en: Land registry page number
+  desc_source: curated
+- name: MORTGLINENO
+  type: varchar(17)
+  nullable: true
+- name: MORTGDATE
+  type: datetime
+  nullable: true
+  desc_tr: İpotek tarihi
+  desc_en: Mortgage date
+  desc_source: curated
+- name: MORTGPAFTANO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Pafta numarası
+  desc_en: Map sheet (pafta) number
+  desc_source: curated
+- name: MORTGADANO
+  type: varchar(17)
+  nullable: true
+  desc_tr: İpotek ada numarası
+  desc_en: Mortgage block (ada) number
+  desc_source: curated
+- name: MORTGPARSELNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Parsel numarası
+  desc_en: Parcel number
+  desc_source: curated
+- name: MORTGAREA
+  type: varchar(17)
+  nullable: true
+  desc_tr: İpotekli taşınmazın yüzölçümü
+  desc_en: Area of mortgaged property
+  desc_source: curated
+- name: MORTGBUILDAMNT
+  type: varchar(17)
+  nullable: true
+- name: MORTGBLOCKNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: İpotekli taşınmazın blok numarası
+  desc_en: Building block number of mortgaged property
+  desc_source: curated
+- name: MORTGLAYERNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Kat numarası
+  desc_en: Floor number
+  desc_source: curated
+- name: MORTGINDPARTNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Bağımsız bölüm numarası
+  desc_en: Independent unit number
+  desc_source: curated
+- name: MORTGADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: İpotek adresi 1
+  desc_en: Mortgage address 1
+  desc_source: curated
+- name: MORTGADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: İpotek adresi 2
+  desc_en: Mortgage address 2
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: REPAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Geri ödeme planı referansı
+  desc_en: Repayment plan reference
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir
+  desc_en: Carry-over
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: EXCSTAMPTAX
+  type: smallint
+  nullable: true
+- name: BSMVTAX
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_COLLATRLCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_COLLATRLCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - DOC
+  - PORTFOYNO
+- name: I021_06_COLLATRLCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - DOC
+  - ENDDATE
+- name: I021_06_COLLATRLCARD_I4
+  unique: false
+  primary: false
+  keys:
+  - DOC
+  - SERINO
+- name: I021_06_COLLATRLCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - BEGDATE

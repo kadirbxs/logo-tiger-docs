@@ -1,0 +1,143 @@
+table: LG_XXX_PAYLINES
+short: PAYLINES
+level: firm
+desc_tr: Ödeme planı satırları
+desc_en: Payment plan lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: AFTERDAYS
+  type: smallint
+  nullable: true
+  desc_tr: Tarihe eklenecek gün sayısı
+  desc_en: Number of days added to the date
+  desc_source: curated
+- name: FORMULA
+  type: varchar(31)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: CONDITION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Koşul
+  desc_en: Condition
+  desc_source: community
+- name: DAY_
+  type: varchar(8)
+  nullable: true
+  desc_tr: Gün
+  desc_en: Day
+  desc_source: community
+- name: MOUNTH
+  type: varchar(6)
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: curated
+- name: YEAR_
+  type: varchar(6)
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: community
+- name: RNDVALUE
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: ABSDATE
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: DATETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tarih türü
+  desc_en: Date type
+  desc_source: community
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: İndirim oranı
+  desc_en: Discount rate
+  desc_source: community
+- name: PAYMENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme türü
+  desc_en: Payment type
+  desc_source: community
+- name: BANKACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+  references:
+  - table: L_BANKACC
+    field: LOGICALREF
+    source: community
+- name: REPAYDEFREF
+  type: int
+  nullable: true
+  desc_tr: Geri ödeme planı referansı
+  desc_en: Repayment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: GLOBALCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Global kod
+  desc_en: Global code
+  desc_source: curated
+- name: CASHREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_PAYLINES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PAYLINES_I2
+  unique: true
+  primary: false
+  keys:
+  - PAYPLANREF
+  - LINENO_

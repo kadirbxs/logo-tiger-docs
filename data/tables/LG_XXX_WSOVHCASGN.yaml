@@ -1,0 +1,53 @@
+table: LG_XXX_WSOVHCASGN
+short: WSOVHCASGN
+level: firm
+desc_tr: İş istasyonu - genel gider merkezi atamaları
+desc_en: Workstation to overhead center assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: OVHDCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Overhead center reference
+  desc_source: curated
+  references:
+  - table: L_OVRHDCENTER
+    field: LOGICALREF
+    source: community
+- name: HASACTIVITYRIGHT
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_WSOVHCASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_WSOVHCASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - OVHDCENTERREF
+- name: I021_WSOVHCASGN_I3
+  unique: false
+  primary: false
+  keys:
+  - WSREF

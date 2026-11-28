@@ -1,0 +1,74 @@
+table: L_CAPIFACTDIV
+short: L_CAPIFACTDIV
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: RECNR
+  type: smallint
+  nullable: true
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: FACTNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: WORKDAYS
+  type: int
+  nullable: true
+- name: MODDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: MODTIME
+  type: int
+  nullable: true
+  desc_tr: Son değişiklik zamanı
+  desc_en: Last modification time
+  desc_source: curated
+- name: RECORDNR
+  type: int
+  nullable: true
+indexes:
+- name: CAPIFACTDIV_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIFACTDIV_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - RECORDNR

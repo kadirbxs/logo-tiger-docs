@@ -1,0 +1,40 @@
+table: L_PAYTYPES
+short: L_PAYTYPES
+level: system
+desc_tr: Dış ticaret ödeme şekilleri
+desc_en: Foreign trade payment types
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: NAME2
+  type: varchar(51)
+  nullable: true
+indexes:
+- name: PAYTYPES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: PAYTYPES_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE

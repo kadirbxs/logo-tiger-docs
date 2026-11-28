@@ -1,0 +1,65 @@
+table: LG_XXX_FAANNCOST
+short: FAANNCOST
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: DT
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: ANNVAL
+  type: float
+  nullable: true
+  desc_tr: Yıllık maliyet
+  desc_en: Annual cost
+  desc_source: community
+- name: ROFMVAL
+  type: float
+  nullable: true
+  desc_tr: ROFM
+  desc_en: ROFM
+  desc_source: community
+- name: TABLETY
+  type: smallint
+  nullable: true
+  desc_tr: Tablo türü
+  desc_en: Table type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Normal
+    en: Normal
+    source: community
+  - code: 1
+    tr: Alternatif
+    en: Alternative
+    source: community
+indexes:
+- name: I021_FAANNCOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_FAANNCOST_I2
+  unique: false
+  primary: false
+  keys:
+  - FREGREF
+  - DT

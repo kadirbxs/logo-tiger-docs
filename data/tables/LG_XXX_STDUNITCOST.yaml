@@ -1,0 +1,134 @@
+table: LG_XXX_STDUNITCOST
+short: STDUNITCOST
+level: firm
+desc_tr: Standart birim maliyetler
+desc_en: Standard unit costs
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Kart referansı
+  desc_en: Card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+    condition: CARDTYPE = 1
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+    condition: CARDTYPE = 2
+  - table: L_EMPLOYEE
+    field: LOGICALREF
+    source: community
+    condition: CARDTYPE = 3
+- name: PERIODREF
+  type: int
+  nullable: true
+  desc_tr: Periyot referansı
+  desc_en: Period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: UNITCOST
+  type: float
+  nullable: true
+  desc_tr: Birim maliyeti
+  desc_en: Unit cost
+  desc_source: community
+- name: REPUNITCOST
+  type: float
+  nullable: true
+  desc_tr: RD birim maliyeti
+  desc_en: Reporting currency unit cost
+  desc_source: community
+- name: TRUNITCOST
+  type: float
+  nullable: true
+  desc_tr: İD birim maliyeti
+  desc_en: Transaction currency unit cost
+  desc_source: community
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: LINENO_
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_STDUNITCOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STDUNITCOST_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CARDREF
+  - PERIODREF
+  - FACTORYNR
+- name: I021_STDUNITCOST_I3
+  unique: false
+  primary: false
+  keys:
+  - PERIODREF

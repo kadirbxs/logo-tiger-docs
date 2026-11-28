@@ -1,0 +1,52 @@
+table: LG_XXX_PARAMASGN
+short: PARAMASGN
+level: firm
+desc_tr: Üretim emri reçete parametre değerleri
+desc_en: Production order BOM parameter values
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BOMPARAMREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi parametresi referansı
+  desc_en: Bill of material parameter reference
+  desc_source: community
+  references:
+  - table: L_BOMPARAM
+    field: LOGICALREF
+    source: community
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: PARAMVAL
+  type: float
+  nullable: true
+  desc_tr: Parametre değeri
+  desc_en: Parameter value
+  desc_source: community
+indexes:
+- name: I021_PARAMASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PARAMASGN_I2
+  unique: true
+  primary: false
+  keys:
+  - PRODORDREF
+  - BOMPARAMREF

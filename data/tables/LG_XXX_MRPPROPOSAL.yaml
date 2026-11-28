@@ -1,0 +1,161 @@
+table: LG_XXX_MRPPROPOSAL
+short: MRPPROPOSAL
+level: firm
+desc_tr: MRP önerileri
+desc_en: MRP proposals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PROPOSALTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Öneri türü
+  desc_en: Proposal type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Verilen sipariş
+    en: Purchase Order
+    source: community
+  - code: 1
+    tr: Üretim emri
+    en: Production Order
+    source: community
+  - code: 2
+    tr: Fason siparişi
+    en: Subcontracting Order
+    source: community
+- name: PROPOSALDATE
+  type: datetime
+  nullable: true
+  desc_tr: Öneri tarihi
+  desc_en: Proposal date
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Önerilen miktar
+  desc_en: Proposed quantity
+  desc_source: curated
+- name: CLREF
+  type: int
+  nullable: true
+  desc_tr: Müşteri referansı
+  desc_en: Client reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: BOMREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: REVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of material revision reference
+  desc_source: community
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: PEGGEDAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen miktar
+  desc_en: Realized amount
+  desc_source: community
+- name: PARENTPROPREF
+  type: int
+  nullable: true
+  desc_tr: Ana öneri referansı
+  desc_en: Parent proposal reference
+  desc_source: community
+  references:
+  - table: L_MRPPROPOSAL
+    field: LOGICALREF
+    source: community
+- name: SOURCETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak türü
+  desc_en: Source type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: MPS
+    en: MPS
+    source: community
+  - code: 2
+    tr: MRP
+    en: MRP
+    source: community
+- name: SOURCEREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak referansı
+  desc_en: Source reference
+  desc_source: community
+  references:
+  - table: L_MRPHEAD
+    field: LOGICALREF
+    source: community
+- name: MOVEDTODEMAND
+  type: smallint
+  nullable: true
+  desc_tr: Talep kısmına
+  desc_en: Move to demand
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_MRPPROPOSAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MRPPROPOSAL_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - PROPOSALDATE

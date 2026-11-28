@@ -1,0 +1,159 @@
+table: LG_XXX_YY_PACKAGEASGN
+short: PACKAGEASGN
+level: period
+desc_tr: Paket - fiş satırı atamaları
+desc_en: Package to document line assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PACKFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Paket fişi referansı
+  desc_en: Package slip reference
+  desc_source: curated
+  references:
+  - table: L_PACKAGEFICHE
+    field: LOGICALREF
+    source: community
+- name: PACKLNREF
+  type: int
+  nullable: true
+  desc_tr: Paket fişi satırı referansı
+  desc_en: Package slip line reference
+  desc_source: curated
+  references:
+  - table: L_PACKAGEFCLN
+    field: LOGICALREF
+    source: community
+- name: PARENTPACKLNREF
+  type: int
+  nullable: true
+  desc_tr: Üst paket satırı referansı
+  desc_en: Parent package line reference
+  desc_source: curated
+  references:
+  - table: L_PACKAGEFCLN
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: ASGNFICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: İlişkili fiş türü
+  desc_en: Type of related voucher
+  desc_source: community
+  enum:
+  - code: 1
+    tr: . Sipariş
+    en: . Order
+    source: community
+  - code: 2
+    tr: . İrsaliye
+    en: . Dispatch
+    source: community
+- name: ASGNFICHEREF
+  type: int
+  nullable: true
+  desc_tr: İlişkili fiş referansı
+  desc_en: Related voucher reference
+  desc_source: curated
+  enum:
+  - code: 2
+    tr: . İrsaliye
+    en: . Dispatch
+    source: community
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+- name: ASGNTRANSREF
+  type: int
+  nullable: true
+  desc_tr: İlişkili hareket referansı
+  desc_en: Related transaction reference
+  desc_source: curated
+  enum:
+  - code: 2
+    tr: . İrsaliye
+    en: . Dispatch
+    source: community
+  references:
+  - table: L_ORFLINE
+    field: LOGICALREF
+    source: community
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: ASGNSLTRANREF
+  type: int
+  nullable: true
+  desc_tr: İlişkili seri/lot hareketi referansı
+  desc_en: Related serial/lot transaction reference
+  desc_source: curated
+  references:
+  - table: L_SLTRANS
+    field: LOGICALREF
+    source: community
+- name: MAINITEMLNREF
+  type: int
+  nullable: true
+  desc_tr: Paket fişi satırı referansı
+  desc_en: Package voucher line reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_06_PACKAGEASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_PACKAGEASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - PACKFICHEREF
+- name: I021_06_PACKAGEASGN_I3
+  unique: true
+  primary: false
+  keys:
+  - PACKLNREF

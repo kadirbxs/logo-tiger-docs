@@ -1,0 +1,92 @@
+table: LG_XXX_YY_SRVTOT
+short: SRVTOT
+level: period
+desc_tr: Hizmet aylık toplamları
+desc_en: Monthly service totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet kartı referansı
+  desc_en: Service card reference
+  desc_source: curated
+  references:
+  - table: L_SRVCARD
+    field: LOGICALREF
+    source: community
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: MONTH_
+  type: smallint
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: community
+- name: TOTALS_AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Alınan / verilen hizmet miktarı
+  desc_en: Purchased / sold service quantity
+  desc_source: community
+- name: TOTALS_CASHAMNT
+  type: float
+  nullable: true
+  desc_tr: Toplam (TRL)
+  desc_en: Total (TRL)
+  desc_source: community
+- name: TOTALS_CURRAMNT
+  type: float
+  nullable: true
+  desc_tr: Toplam (RD)
+  desc_en: Total (rd)
+  desc_source: community
+- name: TOTALS_VATAMNT
+  type: float
+  nullable: true
+  desc_tr: KDV tutarı
+  desc_en: VAT amount
+  desc_source: curated
+- name: TOTALS_DISCAMNT
+  type: float
+  nullable: true
+  desc_tr: İndirim tutarı
+  desc_en: Discount amount
+  desc_source: curated
+- name: TOTALS_RETAMNT
+  type: float
+  nullable: true
+  desc_tr: İade tutarı
+  desc_en: Return amount
+  desc_source: curated
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: community
+indexes:
+- name: I021_06_SRVTOT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_SRVTOT_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDREF
+  - INVENNO
+  - MONTH_
+  - TOTALS_VATAMNT

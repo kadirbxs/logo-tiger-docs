@@ -1,0 +1,167 @@
+table: LG_XXX_SHFTASGN
+short: SHFTASGN
+level: firm
+desc_tr: Vardiya atamaları
+desc_en: Shift assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SOURCETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak tipi
+  desc_en: Resource type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Çalışan
+    en: Çalışan
+    source: community
+  - code: 1
+    tr: Çalışan Grubu
+    en: Çalışan Grubu
+    source: community
+  - code: 2
+    tr: İş İstasyonu
+    en: İş İstasyonu
+    source: community
+  - code: 3
+    tr: İş İstasyonu Grubu
+    en: İş İstasyonu Grubu
+    source: community
+- name: SOURCEREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak referansı
+  desc_en: Resource reference
+  desc_source: community
+  references:
+  - table: L_EMPLOYEE
+    field: LOGICALREF
+    source: community
+    condition: SOURCETYPE = 0
+  - table: L_EMPGROUP
+    field: LOGICALREF
+    source: community
+    condition: SOURCETYPE = 1
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+    condition: SOURCETYPE = 2
+  - table: L_WSGRPF
+    field: LOGICALREF
+    source: community
+    condition: SOURCETYPE = 3
+- name: SHIFTREF
+  type: int
+  nullable: true
+  desc_tr: Vardiya referansı
+  desc_en: Shift reference
+  desc_source: community
+  references:
+  - table: L_SHIFT
+    field: LOGICALREF
+    source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç günü
+  desc_en: Beginning day
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SHIFTTREF
+  type: int
+  nullable: true
+  desc_tr: Vardiya zamanı referansı
+  desc_en: Shift time reference
+  desc_source: community
+  references:
+  - table: L_SHFTTIME
+    field: LOGICALREF
+    source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_SHFTASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SHFTASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - SOURCEREF
+  - SHIFTREF
+  - SHIFTTREF
+  - SOURCETYPE
+- name: I021_SHFTASGN_I3
+  unique: false
+  primary: false
+  keys:
+  - SHIFTREF
+  - SOURCEREF
+  - SHIFTTREF
+  - SOURCETYPE
+- name: I021_SHFTASGN_I4
+  unique: false
+  primary: false
+  keys:
+  - SOURCEREF
+  - LINENR
+- name: I021_SHFTASGN_I5
+  unique: false
+  primary: false
+  keys:
+  - SOURCETYPE
+  - SOURCEREF
+  - SHIFTREF
+- name: I021_SHFTASGN_I6
+  unique: false
+  primary: false
+  keys:
+  - SOURCETYPE
+  - SHIFTREF
+  - SOURCEREF
+- name: I021_SHFTASGN_I7
+  unique: false
+  primary: false
+  keys:
+  - SOURCETYPE
+  - SOURCEREF
+  - LINENR
+- name: I021_SHFTASGN_I8
+  unique: false
+  primary: false
+  keys:
+  - SOURCEREF
+  - SHIFTREF
+  - SOURCETYPE
+  - BEGDATE

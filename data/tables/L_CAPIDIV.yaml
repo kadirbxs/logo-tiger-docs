@@ -1,0 +1,725 @@
+table: L_CAPIDIV
+short: L_CAPIDIV
+level: system
+desc_tr: İşyeri tanımları
+desc_en: Branch (division) definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division number
+  desc_source: curated
+- name: NAME
+  type: varchar(61)
+  nullable: true
+  desc_tr: İşyeri adı
+  desc_en: Division name
+  desc_source: curated
+- name: STREET
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sokak
+  desc_en: Street
+  desc_source: curated
+- name: ROAD
+  type: varchar(51)
+  nullable: true
+  desc_tr: Cadde
+  desc_en: Avenue
+  desc_source: curated
+- name: DOORNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kapı numarası
+  desc_en: Door number
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: ZIPCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: PHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon
+  desc_en: Phone
+  desc_source: curated
+- name: FAX
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: curated
+- name: TAXOFF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Vergi dairesi
+  desc_en: Tax office
+  desc_source: curated
+- name: TAXNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: SECURNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: SGK işyeri sicil numarası
+  desc_en: Social security workplace registration number
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: TAXOFFCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Vergi dairesi kodu
+  desc_en: Tax office code
+  desc_source: curated
+- name: CNTRYCODE
+  type: varchar(5)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: MODDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: MODTIME
+  type: int
+  nullable: true
+  desc_tr: Son değişiklik zamanı
+  desc_en: Last modification time
+  desc_source: curated
+- name: ISKURNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: İŞKUR işyeri numarası
+  desc_en: ISKUR (employment agency) workplace number
+  desc_source: curated
+- name: FOUNDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kuruluş tarihi
+  desc_en: Foundation date
+  desc_source: curated
+- name: ISKURDEPT
+  type: varchar(51)
+  nullable: true
+  desc_tr: İŞKUR birimi
+  desc_en: ISKUR (employment agency) unit
+  desc_source: curated
+- name: INDSECTOR
+  type: varchar(51)
+  nullable: true
+- name: LOGOID
+  type: varchar(25)
+  nullable: true
+  desc_tr: Logo ID
+  desc_en: Logo ID
+  desc_source: curated
+- name: SGKUSERNAME
+  type: varchar(33)
+  nullable: true
+  desc_tr: SGK kullanıcı adı
+  desc_en: SSI user name
+  desc_source: curated
+- name: SGKUSERCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: SGK kullanıcı kodu
+  desc_en: SSI user code
+  desc_source: curated
+- name: SGKSYSPASS
+  type: varchar(33)
+  nullable: true
+  desc_tr: SGK sistem şifresi
+  desc_en: SSI system password
+  desc_source: curated
+- name: DIVPASSWORD
+  type: varchar(33)
+  nullable: true
+  desc_tr: SGK işyeri şifresi
+  desc_en: Social security workplace password
+  desc_source: curated
+- name: ISKURTCKNO
+  type: varchar(33)
+  nullable: true
+  desc_tr: İŞKUR kullanıcısı T.C. kimlik numarası
+  desc_en: ISKUR (employment agency) user turkish national ID number
+  desc_source: curated
+- name: ISKURPASS
+  type: varchar(33)
+  nullable: true
+  desc_tr: İŞKUR şifresi
+  desc_en: ISKUR (employment agency) password
+  desc_source: curated
+- name: CSGBWORKCODE
+  type: varchar(6)
+  nullable: true
+  desc_tr: ÇSGB işkolu kodu
+  desc_en: Ministry of labour line-of-business code
+  desc_source: curated
+- name: CSGBFILENO
+  type: varchar(21)
+  nullable: true
+  desc_tr: ÇSGB dosya numarası
+  desc_en: Ministry of labour file number
+  desc_source: curated
+- name: PASSIVE
+  type: smallint
+  nullable: true
+  desc_tr: Pasif
+  desc_en: Passive (inactive)
+  desc_source: curated
+- name: EBOOKFIRMNAME
+  type: varchar(61)
+  nullable: true
+  desc_tr: E-Defter firma adı
+  desc_en: E-Ledger company name
+  desc_source: curated
+- name: EBOOKFIRMTITLE
+  type: varchar(51)
+  nullable: true
+  desc_tr: E-Defter firma unvanı
+  desc_en: E-Ledger company title
+  desc_source: curated
+- name: EBOOKCURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: E-Defter döviz türü
+  desc_en: E-Ledger currency type
+  desc_source: curated
+- name: INTSALESADDR
+  type: varchar(101)
+  nullable: true
+  desc_tr: İnternet satışı web adresi
+  desc_en: Internet sale web address
+  desc_source: curated
+- name: EBOOKSTARTDATE
+  type: datetime
+  nullable: true
+  desc_tr: E-Defter başlangıç tarihi
+  desc_en: E-Ledger start date
+  desc_source: curated
+- name: EBOOKDIVNAME
+  type: varchar(61)
+  nullable: true
+  desc_tr: E-Defter işyeri adı
+  desc_en: E-Ledger division name
+  desc_source: curated
+- name: EARCENTSEND
+  type: smallint
+  nullable: true
+- name: LASTCONTROLNO
+  type: int
+  nullable: true
+- name: LASTJOURNALNO
+  type: int
+  nullable: true
+  desc_tr: Son yevmiye numarası
+  desc_en: Last journal number
+  desc_source: curated
+- name: LASTGLOBLINENO
+  type: int
+  nullable: true
+- name: EARCENTUSER
+  type: varchar(51)
+  nullable: true
+  desc_tr: E-Arşiv entegratör kullanıcı adı
+  desc_en: E-Archive integrator user name
+  desc_source: curated
+- name: EARCENTPASS
+  type: varchar(51)
+  nullable: true
+  desc_tr: E-Arşiv entegratör şifresi
+  desc_en: E-Archive integrator password
+  desc_source: curated
+- name: EARCENTDEFADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Arşiv entegratör varsayılan adresi
+  desc_en: E-Archive integrator default address
+  desc_source: curated
+- name: WEBADD
+  type: varchar(41)
+  nullable: true
+  desc_tr: Web adresi
+  desc_en: Web address
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(51)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: FIRMTYPE
+  type: smallint
+  nullable: true
+- name: USEEINV
+  type: smallint
+  nullable: true
+  desc_tr: E-Fatura kullanılır
+  desc_en: Uses e-Invoice
+  desc_source: curated
+- name: POSTLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-Fatura posta kutusu etiketi
+  desc_en: E-Invoice mailbox (receiver) label
+  desc_source: curated
+- name: SENDERLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Gönderici birim etiketi
+  desc_en: Sender unit label
+  desc_source: curated
+- name: NACECODE
+  type: varchar(65)
+  nullable: true
+  desc_tr: NACE kodu
+  desc_en: NACE code
+  desc_source: curated
+- name: TITLE
+  type: varchar(51)
+  nullable: true
+  desc_tr: İşyeri unvanı
+  desc_en: Division title
+  desc_source: curated
+- name: EBOOKFILENO
+  type: smallint
+  nullable: true
+  desc_tr: E-Defter dosya numarası
+  desc_en: E-Ledger file number
+  desc_source: curated
+- name: USEEARCHIVE
+  type: smallint
+  nullable: true
+  desc_tr: E-Arşiv kullanılır
+  desc_en: Uses e-Archive
+  desc_source: curated
+- name: USEEBOOK
+  type: smallint
+  nullable: true
+  desc_tr: E-Defter kullanılır
+  desc_en: Uses e-Ledger
+  desc_source: curated
+- name: TRADEREGISNO
+  type: varchar(21)
+  nullable: true
+  desc_tr: Ticaret sicil numarası
+  desc_en: Trade registry number
+  desc_source: curated
+- name: MERSISNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: MERSİS numarası
+  desc_en: MERSIS (central registry) number
+  desc_source: curated
+- name: BACKUPEBOOKS
+  type: smallint
+  nullable: true
+- name: EINVCUSTOM
+  type: smallint
+  nullable: true
+- name: CPACONTRACTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Mali müşavir sözleşme tarihi
+  desc_en: Accountant contract date
+  desc_source: curated
+- name: CPACONTRACTTYPE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mali müşavir sözleşme türü
+  desc_en: Accountant contract type
+  desc_source: curated
+- name: CPAISEBOOKKEPTBYFIRM
+  type: smallint
+  nullable: true
+  desc_tr: E-Defter firma tarafından tutulur
+  desc_en: E-Ledger kept by the company
+  desc_source: curated
+- name: CPACONTRACTNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mali müşavir sözleşme numarası
+  desc_en: Accountant contract number
+  desc_source: curated
+- name: CPACONTRACTDESC
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mali müşavir sözleşme açıklaması
+  desc_en: Accountant contract description
+  desc_source: curated
+- name: CPACOUNTRY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir ülkesi
+  desc_en: Accountant country
+  desc_source: curated
+- name: CPACNTRYCODE
+  type: varchar(5)
+  nullable: true
+  desc_tr: Mali müşavir ülke kodu
+  desc_en: Accountant country code
+  desc_source: curated
+- name: CPAFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Mali müşavir faks numarası
+  desc_en: Accountant fax number
+  desc_source: curated
+- name: CPAZIPCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Mali müşavir posta kodu
+  desc_en: Accountant postal code
+  desc_source: curated
+- name: CPAISYMMCONTRACTMADE
+  type: smallint
+  nullable: true
+  desc_tr: YMM sözleşmesi yapıldı
+  desc_en: Certified public accountant (YMM) contract made
+  desc_source: curated
+- name: CPAYMMCONTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yeminli mali müşavir sözleşme tarihi
+  desc_en: Sworn accountant contract date
+  desc_source: curated
+- name: CPAYMMSURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yeminli mali müşavir soyadı
+  desc_en: Sworn accountant last name
+  desc_source: curated
+- name: CPAYMMFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Yeminli mali müşavir faks numarası
+  desc_en: Sworn accountant fax number
+  desc_source: curated
+- name: CPAYMMCONTNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yeminli mali müşavir sözleşme numarası
+  desc_en: Sworn accountant contract number
+  desc_source: curated
+- name: CPAYMMEMAIL
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yeminli mali müşavir e-posta adresi
+  desc_en: Sworn accountant e-mail address
+  desc_source: curated
+- name: CPAYMMCONTDESC
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yeminli mali müşavir sözleşme açıklaması
+  desc_en: Sworn accountant contract description
+  desc_source: curated
+- name: CPAYMMNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yeminli mali müşavir adı
+  desc_en: Sworn accountant first name
+  desc_source: curated
+- name: CPAYMMPHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Yeminli mali müşavir telefon numarası
+  desc_en: Sworn accountant phone number
+  desc_source: curated
+- name: CPAYMMCONTTYPE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yeminli mali müşavir sözleşme türü
+  desc_en: Sworn accountant contract type
+  desc_source: curated
+- name: CPAPASSWORDTAXDECL
+  type: varchar(25)
+  nullable: true
+  desc_tr: E-Beyanname şifresi
+  desc_en: E-Declaration password
+  desc_source: curated
+- name: CPASURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Mali müşavir soyadı
+  desc_en: Accountant last name
+  desc_source: curated
+- name: CPANAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Mali müşavir adı
+  desc_en: Accountant first name
+  desc_source: curated
+- name: CPAROAD
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir adresi (cadde)
+  desc_en: Accountant address (avenue)
+  desc_source: curated
+- name: CPASTREET
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir adresi (sokak)
+  desc_en: Accountant address (street)
+  desc_source: curated
+- name: CPAIDTCNO
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir T.C. kimlik numarası
+  desc_en: Accountant national ID number
+  desc_source: curated
+- name: TAXPAYERCODE
+  type: varchar(101)
+  nullable: true
+- name: EINVOICETYPSGK
+  type: smallint
+  nullable: true
+  desc_tr: SGK fatura tipi
+  desc_en: Social security (SGK) invoice type
+  desc_source: curated
+- name: CPATITLE
+  type: smallint
+  nullable: true
+- name: TAXPAYERNAME
+  type: varchar(101)
+  nullable: true
+- name: CPADOORNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir adresi (kapı numarası)
+  desc_en: Accountant address (door number)
+  desc_source: curated
+- name: CPAEMAIL
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mali müşavir e-posta adresi
+  desc_en: Accountant e-mail address
+  desc_source: curated
+- name: CPACHAMBNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir oda sicil numarası
+  desc_en: Accountant chamber registration number
+  desc_source: curated
+- name: CPAPAROLE
+  type: varchar(25)
+  nullable: true
+  desc_tr: E-Beyanname parolası
+  desc_en: E-Declaration passphrase
+  desc_source: curated
+- name: CPAUSERCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: E-Beyanname kullanıcı kodu
+  desc_en: E-Declaration user code
+  desc_source: curated
+- name: CPATAXNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir vergi numarası
+  desc_en: Accountant tax number
+  desc_source: curated
+- name: CPACITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir şehri
+  desc_en: Accountant city
+  desc_source: curated
+- name: CPADISTRICT
+  type: varchar(21)
+  nullable: true
+  desc_tr: Mali müşavir adresi (semt)
+  desc_en: Accountant address (district)
+  desc_source: curated
+- name: CPATAXOFF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mali müşavir vergi dairesi
+  desc_en: Accountant tax office
+  desc_source: curated
+- name: CPAPHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Mali müşavir telefon numarası
+  desc_en: Accountant phone number
+  desc_source: curated
+- name: SENDERLABELCODEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye gönderici birim etiketi
+  desc_en: E-Despatch sender unit label
+  desc_source: curated
+- name: POSTLABELCODEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye posta kutusu etiketi
+  desc_en: E-Despatch mailbox (receiver) label
+  desc_source: curated
+- name: USEEDESPATCH
+  type: smallint
+  nullable: true
+  desc_tr: E-İrsaliye kullanılır
+  desc_en: Uses e-Despatch
+  desc_source: curated
+- name: EARCHIVETYPE
+  type: smallint
+  nullable: true
+  desc_tr: E-Arşiv türü
+  desc_en: E-Archive type
+  desc_source: curated
+- name: USEETRADESMANINV
+  type: smallint
+  nullable: true
+  desc_tr: E-Serbest meslek makbuzu kullanılır
+  desc_en: Uses e-Self-employment receipt
+  desc_source: curated
+- name: USEEPRODUCERREC
+  type: smallint
+  nullable: true
+  desc_tr: E-Müstahsil makbuzu kullanılır
+  desc_en: Uses e-Producer receipt
+  desc_source: curated
+- name: LOCBRANCHCODE
+  type: varchar(11)
+  nullable: true
+- name: LOCBRANCHADDRESSNR
+  type: varchar(11)
+  nullable: true
+- name: PROPERTYSTATUS
+  type: smallint
+  nullable: true
+- name: USEPAPERINV
+  type: smallint
+  nullable: true
+- name: TRADEREGCODE
+  type: smallint
+  nullable: true
+- name: LOCATIONTYPE
+  type: smallint
+  nullable: true
+- name: EMPLOYERSURNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: İşveren soyadı
+  desc_en: Employer surname
+  desc_source: curated
+- name: EMPLOYERIDTCNO
+  type: varchar(21)
+  nullable: true
+  desc_tr: İşveren T.C. kimlik numarası
+  desc_en: Employer turkish national ID number
+  desc_source: curated
+- name: EMPLOYEREMAIL
+  type: varchar(51)
+  nullable: true
+  desc_tr: İşveren e-posta adresi
+  desc_en: Employer e-mail address
+  desc_source: curated
+- name: EMPLOYERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: İşveren adı
+  desc_en: Employer first name
+  desc_source: curated
+- name: ISCCCLIENT
+  type: smallint
+  nullable: true
+- name: USEOFFICIALFIRMTITLE
+  type: smallint
+  nullable: true
+  desc_tr: Resmi unvan kullanılır
+  desc_en: Uses official title
+  desc_source: curated
+- name: EBOOKFIRMOFFTITLE
+  type: varchar(255)
+  nullable: true
+  desc_tr: E-Defter firma resmi unvanı
+  desc_en: E-Ledger company official title
+  desc_source: curated
+- name: TAXPAYERGROUP
+  type: smallint
+  nullable: true
+- name: GIBTOKEN
+  type: varchar(251)
+  nullable: true
+  desc_tr: GİB erişim belirteci (token)
+  desc_en: GIB access token
+  desc_source: curated
+- name: REGIONCODE
+  type: int
+  nullable: true
+- name: EYDEP
+  type: smallint
+  nullable: true
+- name: KOBI
+  type: smallint
+  nullable: true
+  desc_tr: KOBİ
+  desc_en: Small and medium-sized enterprise (SME)
+  desc_source: curated
+indexes:
+- name: CAPIDIV_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIDIV_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - NR
+- name: CAPIDIV_I3
+  unique: false
+  primary: false
+  keys:
+  - FIRMNR
+  - NAME

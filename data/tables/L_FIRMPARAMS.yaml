@@ -1,0 +1,56 @@
+table: L_FIRMPARAMS
+short: L_FIRMPARAMS
+level: system
+desc_tr: Firma parametreleri
+desc_en: Company parameters
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: GROUPNR
+  type: smallint
+  nullable: true
+  desc_tr: Parametre grubu numarası
+  desc_en: Parameter group number
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: VALUE
+  type: varchar(201)
+  nullable: true
+  desc_tr: Parametre değeri
+  desc_en: Parameter value
+  desc_source: curated
+indexes:
+- name: FIRMPARAMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: FIRMPARAMS_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - CODE

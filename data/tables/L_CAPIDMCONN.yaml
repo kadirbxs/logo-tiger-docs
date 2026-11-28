@@ -1,0 +1,79 @@
+table: L_CAPIDMCONN
+short: L_CAPIDMCONN
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: CONNTYPE
+  type: smallint
+  nullable: true
+- name: USERNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: PASSWORD
+  type: varchar(32)
+  nullable: true
+  desc_tr: Şifre
+  desc_en: Password
+  desc_source: curated
+- name: ROOTDIR
+  type: varchar(81)
+  nullable: true
+  desc_tr: Kök dizin
+  desc_en: Root directory
+  desc_source: curated
+- name: WORKSPACE
+  type: varchar(81)
+  nullable: true
+- name: SAVEROOTDIR
+  type: varchar(81)
+  nullable: true
+  desc_tr: Kayıt kök dizini
+  desc_en: Save root directory
+  desc_source: curated
+- name: BASEURL
+  type: varchar(81)
+  nullable: true
+  desc_tr: Temel URL adresi
+  desc_en: Base URL
+  desc_source: curated
+- name: PORT
+  type: varchar(31)
+  nullable: true
+  desc_tr: Port
+  desc_en: Port
+  desc_source: curated
+- name: WEBLINK
+  type: varchar(255)
+  nullable: true
+- name: TYPEOFUSE
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIDMCONN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIDMCONN_I2
+  unique: true
+  primary: false
+  keys:
+  - NR

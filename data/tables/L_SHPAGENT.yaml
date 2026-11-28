@@ -1,0 +1,181 @@
+table: L_SHPAGENT
+short: L_SHPAGENT
+level: system
+desc_tr: Taşıyıcı firmalar
+desc_en: Shipping agents
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: TITLE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Unvan
+  desc_en: Title
+  desc_source: curated
+- name: EMAIL
+  type: varchar(41)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: WEBADDR
+  type: varchar(81)
+  nullable: true
+  desc_tr: Web adresi
+  desc_en: Web address
+  desc_source: curated
+- name: TRACKINGFORM
+  type: varchar(201)
+  nullable: true
+- name: ADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: curated
+- name: POSTCODE
+  type: varchar(21)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: TELNRS1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: curated
+- name: TELNRS2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: curated
+- name: FAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: curated
+- name: INCHARGE
+  type: varchar(21)
+  nullable: true
+  desc_tr: İlgili kişi
+  desc_en: Contact person
+  desc_source: curated
+- name: CLANGUAGE
+  type: smallint
+  nullable: true
+  desc_tr: Dil
+  desc_en: Language
+  desc_source: curated
+- name: FIRMTYPE
+  type: smallint
+  nullable: true
+- name: TAXNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: TCNO
+  type: varchar(21)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+indexes:
+- name: SHPAGENT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: SHPAGENT_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE

@@ -1,0 +1,63 @@
+table: LG_XXX_LEASINGREGLN
+short: LEASINGREGLN
+level: firm
+desc_tr: Kiralama kayıt satırları
+desc_en: Leasing record lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LEASINGREGREF
+  type: int
+  nullable: true
+  desc_tr: Leasing kaydı referansı
+  desc_en: Leasing record reference
+  desc_source: curated
+- name: FIXASSETREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet referansı
+  desc_en: Fixed asset reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: DESCRIPTION
+  type: varchar(121)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+indexes:
+- name: I021_LEASINGREGLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_LEASINGREGLN_I2
+  unique: false
+  primary: false
+  keys:
+  - LEASINGREGREF
+- name: I021_LEASINGREGLN_I3
+  unique: false
+  primary: false
+  keys:
+  - FIXASSETREF

@@ -1,0 +1,53 @@
+table: LG_XXX_YY_COLLECTOFFER
+short: COLLECTOFFER
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CMDREF
+  type: int
+  nullable: true
+- name: CLREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: CLCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap kodu
+  desc_en: Account code
+  desc_source: curated
+- name: CLDEFINITION
+  type: varchar(201)
+  nullable: true
+  desc_tr: Cari hesap unvanı
+  desc_en: Account title
+  desc_source: curated
+- name: CLEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Cari hesap e-posta adresi
+  desc_en: Account e-mail address
+  desc_source: curated
+- name: PROCESSINSTANCEID
+  type: varchar(251)
+  nullable: true
+- name: SENDINGSTATUS
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_COLLECTOFFER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

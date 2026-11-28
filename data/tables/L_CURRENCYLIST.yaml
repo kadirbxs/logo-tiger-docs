@@ -1,0 +1,124 @@
+table: L_CURRENCYLIST
+short: L_CURRENCYLIST
+level: system
+desc_tr: Döviz türleri
+desc_en: Currency types
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: CURTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: CURCODE
+  type: varchar(6)
+  nullable: true
+  desc_tr: Döviz kodu
+  desc_en: Currency code
+  desc_source: curated
+- name: CURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Döviz adı
+  desc_en: Currency name
+  desc_source: curated
+- name: COEF
+  type: smallint
+  nullable: true
+- name: SUBDIGITS
+  type: smallint
+  nullable: true
+  desc_tr: Alt birim ondalık basamak sayısı
+  desc_en: Number of sub-unit decimal digits
+  desc_source: curated
+- name: SUBNAME
+  type: varchar(11)
+  nullable: true
+  desc_tr: Alt birim adı
+  desc_en: Sub-unit name
+  desc_source: curated
+- name: DIVFLAG
+  type: smallint
+  nullable: true
+- name: EMUCURR
+  type: smallint
+  nullable: true
+  desc_tr: EMU para birimi
+  desc_en: EMU currency
+  desc_source: curated
+- name: EURORATE
+  type: float
+  nullable: true
+  desc_tr: Euro dönüşüm oranı
+  desc_en: Euro conversion rate
+  desc_source: curated
+- name: SUBLIMIT
+  type: smallint
+  nullable: true
+- name: CURSYMBOL
+  type: varchar(6)
+  nullable: true
+  desc_tr: Döviz sembolü
+  desc_en: Currency symbol
+  desc_source: curated
+- name: ROUNDMTD
+  type: smallint
+  nullable: true
+  desc_tr: Yuvarlama yöntemi
+  desc_en: Rounding method
+  desc_source: curated
+- name: TRIEXCH
+  type: smallint
+  nullable: true
+  desc_tr: Üçgen kur çevrimi
+  desc_en: Triangular exchange conversion
+  desc_source: curated
+- name: CURINUSE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda
+  desc_en: In use
+  desc_source: curated
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+indexes:
+- name: CURRENCYLIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CURRENCYLIST_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - CURTYPE
+- name: CURRENCYLIST_I3
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - CURCODE
+- name: CURRENCYLIST_I4
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID

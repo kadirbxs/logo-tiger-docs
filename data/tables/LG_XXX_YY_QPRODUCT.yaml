@@ -1,0 +1,372 @@
+table: LG_XXX_YY_QPRODUCT
+short: QPRODUCT
+level: period
+desc_tr: Hızlı üretim fişleri
+desc_en: Quick production slips
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Saat
+  desc_en: Hour
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: USETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: ORDERREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fişi referansı
+  desc_en: Order reference
+  desc_source: curated
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: PRODTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün tipi
+  desc_en: Product type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Ürün
+    en: Product
+    source: community
+  - code: 2
+    tr: Parçalama
+    en: Parting
+    source: community
+- name: LOSTFACTOR
+  type: float
+  nullable: true
+  desc_tr: Fire faktörü
+  desc_en: Scrap rate
+  desc_source: community
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: CALCOPTION
+  type: smallint
+  nullable: true
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: CREATEWHFICHE
+  type: smallint
+  nullable: true
+- name: GENEXP1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 1
+  desc_en: General explanation 1
+  desc_source: curated
+- name: GENEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 2
+  desc_en: General explanation 2
+  desc_source: curated
+- name: GENEXP3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 3
+  desc_en: General explanation 3
+  desc_source: curated
+- name: GENEXP4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 4
+  desc_en: General explanation 4
+  desc_source: curated
+- name: GENEXP5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 5
+  desc_en: General explanation 5
+  desc_source: curated
+- name: GENEXP6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 6
+  desc_en: General explanation 6
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+indexes:
+- name: I021_06_QPRODUCT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_QPRODUCT_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+- name: I021_06_QPRODUCT_I3
+  unique: true
+  primary: false
+  keys:
+  - FICHENO
+  - PRODTYPE
+- name: I021_06_QPRODUCT_I4
+  unique: false
+  primary: false
+  keys:
+  - DATE_
+  - PRODTYPE

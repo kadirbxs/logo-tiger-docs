@@ -1,0 +1,99 @@
+table: LG_XXX_PRVOPASG
+short: PRVOPASG
+level: firm
+desc_tr: Rota satırı operasyon öncül ilişkileri
+desc_en: Routing line operation predecessor relations
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ROUTINGREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rotası referansı
+  desc_en: Production route reference
+  desc_source: community
+  references:
+  - table: L_ROUTING
+    field: LOGICALREF
+    source: community
+- name: ROUTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Rota satır referansı
+  desc_en: Route line reference
+  desc_source: community
+  references:
+  - table: L_RTNGLINE
+    field: LOGICALREF
+    source: community
+- name: LINEOPREF
+  type: int
+  nullable: true
+  desc_tr: Satır işlem referansı
+  desc_en: Line operation reference
+  desc_source: community
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: PREVOPREF
+  type: int
+  nullable: true
+  desc_tr: Önceki operasyon referansı
+  desc_en: Previous operation reference
+  desc_source: community
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: OVERLAPPER
+  type: float
+  nullable: true
+  desc_tr: Örtüşme oranı
+  desc_en: Overlapping rate
+  desc_source: community
+- name: OVERLAPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Örtüşme tipi
+  desc_en: Overlapping type
+  desc_source: curated
+- name: OVERLAPAMNT
+  type: float
+  nullable: true
+  desc_tr: Örtüşme miktarı
+  desc_en: Overlapping quantity
+  desc_source: curated
+- name: OVERLAPMETHOD
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_PRVOPASG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PRVOPASG_I2
+  unique: false
+  primary: false
+  keys:
+  - ROUTINGREF
+  - PREVOPREF
+- name: I021_PRVOPASG_I3
+  unique: false
+  primary: false
+  keys:
+  - ROUTLINEREF
+  - PREVOPREF
+- name: I021_PRVOPASG_I4
+  unique: true
+  primary: false
+  keys:
+  - PREVOPREF
+  - ROUTLINEREF

@@ -1,0 +1,56 @@
+# Bağımsız denetim düzeltmeleri (fields.yaml'ın üzerine yazar).
+fields:
+  # Logo'da AMOUNT miktar, TOTAL tutar demektir; parasal tablolarda (kasa, banka, cari, çek) tutar anlamı korunur.
+  QPRODUCT.AMOUNT: { tr: Miktar, en: Quantity }
+  POLINE.AMOUNT: { tr: Miktar, en: Quantity }
+  DEMANDLINE.AMOUNT: { tr: Talep miktarı, en: Requested quantity }
+  DIIBLINE.AMOUNT: { tr: Miktar, en: Quantity }
+  MRPPEGGING.AMOUNT: { tr: Miktar, en: Quantity }
+  MRPPROPOSAL.AMOUNT: { tr: Önerilen miktar, en: Proposed quantity }
+  PACKAGEASGN.AMOUNT: { tr: Miktar, en: Quantity }
+  PACKAGEFCLN.AMOUNT: { tr: Miktar, en: Quantity }
+  ACTIVITYAMNT.AMOUNT: null
+  OPREQACTIVITY.AMOUNT: null
+  OVHDTRANS.AMOUNT: null
+  DEMANDLINE.MRPHEADTYPE: { tr: MRP başlık türü, en: MRP header type }
+  ITMFACTP.SELADMINREF: { tr: Satış sorumlusu kodu, en: Sales manager code }
+  TRGPAR.PRETURNEFFECTORDER: { tr: Satınalma iadeleri siparişi etkilesin, en: Purchase returns affect orders }
+  FAREGIST.OPVALSINF_BEGDEPR: { tr: Enflasyon düzeltmeli devreden birikmiş amortisman, en: Inflation-adjusted carried-over accumulated depreciation }
+  EMPGROUP.HOURLYSTDCOST: { tr: Saatlik standart maliyet, en: Hourly standard cost }
+  INVOICEINTEL.INVOICEINFO4: { tr: Fatura ek bilgisi 4, en: Invoice additional info 4 }
+  TRANSAC.APPRDATES19: { tr: Onay tarihi 19, en: Approval date 19 }
+  GNTOTVRNT.PLNOTHEROUT: { tr: Planlanan diğer çıkışlar, en: Planned other issues }
+  QASGN.CONFORMRATE: { tr: Uygunsuzluk kabul oranı (%), en: Nonconformity acceptance rate (%) }
+  PROCUREMENT.CLCARDREF: { tr: Cari hesap referansı, en: Account reference }
+  # 2. denetim turu
+  PAYTRANS.DUEDIFFCOMSN: { tr: Vade farkı komisyonu, en: Due date difference commission }
+  STLINE.PROMCLASITEMREF: { tr: Kampanyadan kazanılan promosyon malzeme sınıfı referansı, en: Promotion item class reference (earned from campaign) }
+  ORFLINE.DEVIR: { tr: Devir kaydı, en: Carried-over record }
+  CLCARD.DEFINITION_: { tr: Cari hesap unvanı, en: Account title }
+  EMCENTER.ADDINFOREF: { tr: Ek bilgi referansı, en: Additional info reference }
+  CSROLL.ROLLNO: { tr: Bordro numarası, en: Roll number }
+  CLCARD.DSPSENDFAXNR: { tr: İrsaliye formu gönderim faks numarası, en: Fax number for sending dispatch note forms }
+  # LINEEXCTYP/GENEXCTYP: denetçiler anlamında uzlaşamadı (döviz türü mü kur türü mü) -> boş
+  ACCDISTDETLN.LINEEXCTYP: null
+  BNFICHE.GENEXCTYP: null
+  BNFICHE.LINEEXCTYP: null
+  BNFLINE.LINEEXCTYP: null
+  CLFICHE.GENEXCTYP: null
+  CLFICHE.LINEEXCTYP: null
+  CLFLINE.LINEEXCTYP: null
+  CSCARD.LINEEXCTYP: null
+  CSROLL.GENEXCTYP: null
+  CSROLL.LINEEXCTYP: null
+  CSTRANS.LINEEXCTYP: null
+  EMFICHE.GENEXCTYP: null
+  EMFICHE.LINEEXCTYP: null
+  EMFLINE.LINEEXCTYP: null
+  INVOICE.GENEXCTYP: null
+  INVOICE.LINEEXCTYP: null
+  KSDISTDETLINES.LINEEXCTYP: null
+  KSLINES.GENEXCTYP: null
+  KSLINES.LINEEXCTYP: null
+  ORFICHE.GENEXCTYP: null
+  ORFICHE.LINEEXCTYP: null
+  STFICHE.GENEXCTYP: null
+  STFICHE.LINEEXCTYP: null

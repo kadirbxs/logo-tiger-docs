@@ -1,0 +1,486 @@
+table: LG_XXX_MRPHEAD
+short: MRPHEAD
+level: firm
+desc_tr: MRP ve MPS başlıkları
+desc_en: MRP and MPS headers
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: RUNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Planlama türü
+  desc_en: Planning type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: MPS
+    en: MPS
+    source: community
+  - code: 2
+    tr: MRP
+    en: MRP
+    source: community
+- name: RUNDATE
+  type: datetime
+  nullable: true
+  desc_tr: Planlama tarihi
+  desc_en: Planning date
+  desc_source: community
+- name: USERNO
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: FACTNO
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Plant number
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Beginning date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: DAYCNT
+  type: smallint
+  nullable: true
+  desc_tr: Gün sayısı
+  desc_en: Number of days
+  desc_source: community
+- name: WEEKCNT
+  type: smallint
+  nullable: true
+  desc_tr: Hafta sayısı
+  desc_en: Number of weeks
+  desc_source: community
+- name: MONTHCNT
+  type: smallint
+  nullable: true
+  desc_tr: Ay sayısı
+  desc_en: Number of months
+  desc_source: community
+- name: FROZCNT
+  type: smallint
+  nullable: true
+  desc_tr: Sabitlenecek günler
+  desc_en: Days that will be fixed
+  desc_source: community
+- name: CHANGEFROZ
+  type: smallint
+  nullable: true
+  desc_tr: Kesinleşen günler değişim durumu
+  desc_en: Fixed days changing status
+  desc_source: community
+- name: WKDYPAR
+  type: smallint
+  nullable: true
+  desc_tr: Haftadan günlere dağıtım parametreleri
+  desc_en: From week to days distributing parameters
+  desc_source: community
+- name: MODYPAR
+  type: smallint
+  nullable: true
+  desc_tr: Aydan günlere dağıtım parametreleri
+  desc_en: From month to days distributing parameters
+  desc_source: community
+- name: TMPINPAR
+  type: smallint
+  nullable: true
+  desc_tr: Konsinye girişleri eklenecek
+  desc_en: Consignments received will be added
+  desc_source: community
+- name: SALORDPAR
+  type: smallint
+  nullable: true
+  desc_tr: İndirilecek alınan siparişler
+  desc_en: Sales orders will be reduced
+  desc_source: community
+- name: PURORDPAR
+  type: smallint
+  nullable: true
+  desc_tr: Verilen siparişler eklenecek
+  desc_en: Purchase orders will be added
+  desc_source: community
+- name: PLNINPAR
+  type: smallint
+  nullable: true
+  desc_tr: Planlanan girişler eklenecek
+  desc_en: Planned inputs will be added
+  desc_source: community
+- name: PLNOUTPAR
+  type: smallint
+  nullable: true
+  desc_tr: İndirilecek planlanan çıkışlar
+  desc_en: Planned outputs will be reduced
+  desc_source: community
+- name: SALREZPAR
+  type: smallint
+  nullable: true
+  desc_tr: Yalnızca rezerve satış siparişleri düşülür
+  desc_en: Only reserved sales orders are deducted
+  desc_source: curated
+- name: WHLIST1
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 1
+  desc_en: Warehouse list 1
+  desc_source: community
+- name: WHLIST2
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 2
+  desc_en: Warehouse list 2
+  desc_source: community
+- name: WHLIST3
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 3
+  desc_en: Warehouse list 3
+  desc_source: community
+- name: WHLIST4
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 4
+  desc_en: Warehouse list 4
+  desc_source: community
+- name: MPSFORSORD
+  type: smallint
+  nullable: true
+  desc_tr: Siparişler için MPS
+  desc_en: MPS for orders
+  desc_source: community
+- name: DEMFICHEPAR
+  type: smallint
+  nullable: true
+  desc_tr: Talep fişleri silinecek
+  desc_en: Demand fiches will be deleted
+  desc_source: community
+- name: DEPMPS
+  type: smallint
+  nullable: true
+  desc_tr: Bağımlı/Bağımsız MRP
+  desc_en: Dependent / independent MRP
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Bağımsız
+    en: Independent
+    source: community
+  - code: 1
+    tr: Bağımlı
+    en: Dependent
+    source: community
+- name: CHKRESOCC
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak kullanımı
+  desc_en: Resource usage
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Bakılmasın
+    en: should not be checked
+    source: community
+  - code: 1
+    tr: Bakılsın
+    en: should be checked
+    source: community
+- name: WHLIST5
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 5
+  desc_en: Warehouse list 5
+  desc_source: curated
+- name: WHLIST6
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 6
+  desc_en: Warehouse list 6
+  desc_source: curated
+- name: WHLIST7
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 7
+  desc_en: Warehouse list 7
+  desc_source: curated
+- name: WHLIST8
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 8
+  desc_en: Warehouse list 8
+  desc_source: curated
+- name: WHLIST9
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 9
+  desc_en: Warehouse list 9
+  desc_source: curated
+- name: WHLIST10
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 10
+  desc_en: Warehouse list 10
+  desc_source: curated
+- name: WHLIST11
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 11
+  desc_en: Warehouse list 11
+  desc_source: curated
+- name: WHLIST12
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 12
+  desc_en: Warehouse list 12
+  desc_source: curated
+- name: WHLIST13
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 13
+  desc_en: Warehouse list 13
+  desc_source: curated
+- name: WHLIST14
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 14
+  desc_en: Warehouse list 14
+  desc_source: curated
+- name: WHLIST15
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 15
+  desc_en: Warehouse list 15
+  desc_source: curated
+- name: WHLIST16
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 16
+  desc_en: Warehouse list 16
+  desc_source: curated
+- name: WHLIST17
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 17
+  desc_en: Warehouse list 17
+  desc_source: curated
+- name: WHLIST18
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 18
+  desc_en: Warehouse list 18
+  desc_source: curated
+- name: WHLIST19
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 19
+  desc_en: Warehouse list 19
+  desc_source: curated
+- name: WHLIST20
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 20
+  desc_en: Warehouse list 20
+  desc_source: curated
+- name: WHLIST21
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 21
+  desc_en: Warehouse list 21
+  desc_source: curated
+- name: WHLIST22
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 22
+  desc_en: Warehouse list 22
+  desc_source: curated
+- name: WHLIST23
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 23
+  desc_en: Warehouse list 23
+  desc_source: curated
+- name: WHLIST24
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 24
+  desc_en: Warehouse list 24
+  desc_source: curated
+- name: WHLIST25
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 25
+  desc_en: Warehouse list 25
+  desc_source: curated
+- name: WHLIST26
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 26
+  desc_en: Warehouse list 26
+  desc_source: curated
+- name: WHLIST27
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 27
+  desc_en: Warehouse list 27
+  desc_source: curated
+- name: WHLIST28
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 28
+  desc_en: Warehouse list 28
+  desc_source: curated
+- name: WHLIST29
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 29
+  desc_en: Warehouse list 29
+  desc_source: curated
+- name: WHLIST30
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 30
+  desc_en: Warehouse list 30
+  desc_source: curated
+- name: WHLIST31
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 31
+  desc_en: Warehouse list 31
+  desc_source: curated
+- name: WHLIST32
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 32
+  desc_en: Warehouse list 32
+  desc_source: curated
+- name: WHLIST33
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 33
+  desc_en: Warehouse list 33
+  desc_source: curated
+- name: WHLIST34
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 34
+  desc_en: Warehouse list 34
+  desc_source: curated
+- name: WHLIST35
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 35
+  desc_en: Warehouse list 35
+  desc_source: curated
+- name: WHLIST36
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 36
+  desc_en: Warehouse list 36
+  desc_source: curated
+- name: WHLIST37
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 37
+  desc_en: Warehouse list 37
+  desc_source: curated
+- name: WHLIST38
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 38
+  desc_en: Warehouse list 38
+  desc_source: curated
+- name: WHLIST39
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 39
+  desc_en: Warehouse list 39
+  desc_source: curated
+- name: WHLIST40
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 40
+  desc_en: Warehouse list 40
+  desc_source: curated
+- name: MEETPLNINPAR
+  type: smallint
+  nullable: true
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç saati
+  desc_en: Start time
+  desc_source: curated
+- name: MPSFORDEM
+  type: smallint
+  nullable: true
+  desc_tr: Talepler için MPS
+  desc_en: MPS for demands
+  desc_source: curated
+- name: SAFETYSTOCKLEVEL
+  type: smallint
+  nullable: true
+- name: FORECASTFORDEM
+  type: smallint
+  nullable: true
+- name: PURORDPROPOSPAR
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_MRPHEAD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MRPHEAD_I2
+  unique: true
+  primary: false
+  keys:
+  - RUNTYPE
+  - CODE
+- name: I021_MRPHEAD_I3
+  unique: false
+  primary: false
+  keys:
+  - RUNTYPE
+  - DEFINITION_
+- name: I021_MRPHEAD_I4
+  unique: false
+  primary: false
+  keys:
+  - RUNTYPE
+  - FACTNO
+  - RUNDATE

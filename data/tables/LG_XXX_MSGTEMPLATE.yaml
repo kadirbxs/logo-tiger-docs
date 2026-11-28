@@ -1,0 +1,50 @@
+table: LG_XXX_MSGTEMPLATE
+short: MSGTEMPLATE
+level: firm
+desc_tr: Mesaj şablonları
+desc_en: Message templates
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MSGTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Mesaj türü
+  desc_en: Message type
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: MSGTEXT
+  type: varchar(251)
+  nullable: true
+  desc_tr: Mesaj metni
+  desc_en: Message text
+  desc_source: curated
+indexes:
+- name: I021_MSGTEMPLATE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MSGTEMPLATE_I2
+  unique: true
+  primary: false
+  keys:
+  - MSGTYPE
+  - CODE

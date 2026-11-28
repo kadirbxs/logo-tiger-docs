@@ -1,0 +1,35 @@
+table: L_MAPCONFIG
+short: L_MAPCONFIG
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INFOTECHID
+  type: varchar(51)
+  nullable: true
+- name: CREATIONDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: WARNINGS
+  type: smallint
+  nullable: true
+- name: ACTIVATED
+  type: smallint
+  nullable: true
+indexes:
+- name: MAPCONFIG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,251 @@
+table: LG_XXX_YY_DEMANDFICHE
+short: DEMANDFICHE
+level: period
+desc_tr: Malzeme talep fişleri
+desc_en: Material demand slips
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Fiche number
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: community
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: community
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durumu
+  desc_en: Status
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: DEMANDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Talep türü
+  desc_en: Demand entry type
+  desc_source: community
+- name: DEMANDREF
+  type: int
+  nullable: true
+  desc_tr: MRP referansı
+  desc_en: MRP reference
+  desc_source: curated
+  references:
+  - table: L_MRPHEAD
+    field: LOGICALREF
+    source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: USERNO
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: WFLOWCRDREF
+  type: int
+  nullable: true
+  desc_tr: İş akış kartı referansı
+  desc_en: WFTASK reference
+  desc_source: community
+  references:
+  - table: L_WFTASK
+    field: LOGICALREF
+    source: community
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: PERREF
+  type: int
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: NOTIFYCRDREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_DEMANDFICHE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DEMANDFICHE_I2
+  unique: true
+  primary: false
+  keys:
+  - DEMANDTYPE
+  - FICHENO
+- name: I021_06_DEMANDFICHE_I3
+  unique: false
+  primary: false
+  keys:
+  - DEMANDTYPE
+  - DATE_
+  - TIME_

@@ -1,0 +1,104 @@
+table: LG_XXX_YY_STLNIOPEGGING
+short: STLNIOPEGGING
+level: period
+desc_tr: Malzeme giriş-çıkış hareketi bağlantıları
+desc_en: Item inbound-outbound transaction links
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: OUTSTTRREF
+  type: int
+  nullable: true
+- name: OUTSTFCREF
+  type: int
+  nullable: true
+- name: OUTSTTRDATE
+  type: datetime
+  nullable: true
+- name: INSTTRREF
+  type: int
+  nullable: true
+- name: INSTFCREF
+  type: int
+  nullable: true
+- name: INSTTRDATE
+  type: datetime
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_06_STLNIOPEGGING_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_STLNIOPEGGING_I2
+  unique: false
+  primary: false
+  keys:
+  - STOCKREF
+  - VARIANTREF
+- name: I021_06_STLNIOPEGGING_I3
+  unique: false
+  primary: false
+  keys:
+  - OUTSTTRREF
+- name: I021_06_STLNIOPEGGING_I4
+  unique: false
+  primary: false
+  keys:
+  - INSTTRREF
+- name: I021_06_STLNIOPEGGING_I5
+  unique: false
+  primary: false
+  keys:
+  - STOCKREF
+  - VARIANTREF
+  - OUTSTTRDATE
+- name: I021_06_STLNIOPEGGING_I6
+  unique: false
+  primary: false
+  keys:
+  - STOCKREF
+  - VARIANTREF
+  - INSTTRREF
+- name: I021_06_STLNIOPEGGING_I7
+  unique: false
+  primary: false
+  keys:
+  - OUTSTTRREF
+  - LINENR
+- name: I021_06_STLNIOPEGGING_I8
+  unique: false
+  primary: false
+  keys:
+  - INSTTRREF
+  - LINENR

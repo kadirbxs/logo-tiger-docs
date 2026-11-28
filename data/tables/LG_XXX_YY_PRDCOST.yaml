@@ -1,0 +1,224 @@
+table: LG_XXX_YY_PRDCOST
+short: PRDCOST
+level: period
+desc_tr: Maliyet dönem kapama kayıtları
+desc_en: Cost period closing records
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRDENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Periyot kapanış tarihi
+  desc_en: Period closing date
+  desc_source: community
+- name: PRDENDTIME
+  type: int
+  nullable: true
+  desc_tr: Periyot kapanış saati
+  desc_en: Period closing time
+  desc_source: curated
+- name: PRDCOSTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Maliyet türü
+  desc_en: Cost type
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: INVENCOSTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak tipi
+  desc_en: Resource type
+  desc_source: community
+- name: INVENCOSTGRPNR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar maliyet grubu
+  desc_en: Warehouse cost group
+  desc_source: community
+- name: INVENCOSTWSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: community
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketi referansı
+  desc_en: Item transaction reference
+  desc_source: community
+  references:
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+- name: TOTAMNT
+  type: float
+  nullable: true
+  desc_tr: Toplam miktar
+  desc_en: Total quantity
+  desc_source: community
+- name: TOTVAL
+  type: float
+  nullable: true
+  desc_tr: Toplam değer
+  desc_en: Total value
+  desc_source: community
+- name: TOTCURR
+  type: float
+  nullable: true
+  desc_tr: RD değeri
+  desc_en: Reporting currency value
+  desc_source: community
+- name: TOTDIFFVAL
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı miktarı
+  desc_en: Price difference amount
+  desc_source: community
+- name: TOTDIFFCURR
+  type: float
+  nullable: true
+  desc_tr: RD fiyat farkı tutarı
+  desc_en: Reporting currency price difference amount
+  desc_source: community
+- name: MAINUNITREF
+  type: int
+  nullable: true
+  desc_tr: Ana birim referansı
+  desc_en: Main unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: TOTATAXVAL
+  type: float
+  nullable: true
+  desc_tr: Ek vergi toplamı
+  desc_en: Additional tax total
+  desc_source: community
+- name: TOTATAXCURR
+  type: float
+  nullable: true
+  desc_tr: Ek vergi toplamı (raporlama dövizi)
+  desc_en: Additional tax total (reporting currency)
+  desc_source: community
+- name: TOTINF
+  type: float
+  nullable: true
+  desc_tr: Toplam enflasyon değeri
+  desc_en: Total inflation value
+  desc_source: community
+- name: TOTDIFFINF
+  type: float
+  nullable: true
+  desc_tr: Toplam fiyat farkı endeks değeri
+  desc_en: Total price difference index value
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: TOTDIFFPRICE
+  type: float
+  nullable: true
+- name: TOTDIFFREPPRICE
+  type: float
+  nullable: true
+- name: TOTVALUFRS
+  type: float
+  nullable: true
+- name: TOTCURRUFRS
+  type: float
+  nullable: true
+- name: TOTINFUFRS
+  type: float
+  nullable: true
+- name: TOTDIFFVALUFRS
+  type: float
+  nullable: true
+- name: TOTDIFFCURRUFRS
+  type: float
+  nullable: true
+- name: TOTDIFFINFUFRS
+  type: float
+  nullable: true
+- name: TOTADJVALUFRS
+  type: float
+  nullable: true
+- name: TOTADJCURRUFRS
+  type: float
+  nullable: true
+- name: TOTADJINFUFRS
+  type: float
+  nullable: true
+- name: TOTDIFFPRICEUFRS
+  type: float
+  nullable: true
+- name: TOTDIFFREPPRICEUFRS
+  type: float
+  nullable: true
+- name: ORGTOTCURR
+  type: float
+  nullable: true
+- name: ORGTOTVAL
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_PRDCOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_PRDCOST_I2
+  unique: false
+  primary: false
+  keys:
+  - PRDENDDATE
+  - PRDCOSTTYPE
+  - ITEMREF
+  - VARIANTREF
+  - INVENCOSTTYPE
+  - INVENCOSTGRPNR
+  - INVENCOSTWSREF
+- name: I021_06_PRDCOST_I3
+  unique: false
+  primary: false
+  keys:
+  - PRDENDDATE
+  - PRDCOSTTYPE
+  - ITEMREF
+  - VARIANTREF
+  - INVENCOSTTYPE
+  - INVENCOSTGRPNR
+  - INVENCOSTWSREF
+  - STTRANSREF

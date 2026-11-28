@@ -1,0 +1,55 @@
+# İlişki düzeltmeleri (ingest.py topluluk ilişkilerine uygular).
+# replace: alanın ilişkilerini tamamen bu listeyle değiştirir (örnek veritabanında REF eşleşmesiyle doğrulandı).
+# drop:    örnek veritabanında hedefle eşleşmediği görülen ilişkiler (alan -> hedef tablo).
+
+replace:
+  CLFLINE.SOURCEFREF:
+    - { table: INVOICE, condition: MODULENR = 4 }
+    - { table: CLFICHE, condition: MODULENR = 5 }
+    - { table: CSROLL, condition: MODULENR = 6 }
+    - { table: BNFLINE, condition: MODULENR = 7 }
+    - { table: KSLINES, condition: MODULENR = 10 }
+  BNFLINE.SOURCEFREF:
+    - { table: CSROLL, condition: MODULENR = 6 }
+    - { table: BNFICHE, condition: MODULENR = 7 }
+    - { table: KSLINES, condition: MODULENR = 10 }
+  PAYTRANS.FICHEREF:
+    - { table: INVOICE, condition: MODULENR = 4 }
+    - { table: CLFICHE, condition: MODULENR = 5 }
+    - { table: CSROLL, condition: MODULENR = 6 }
+    - { table: BNFICHE, condition: MODULENR = 7 }
+    - { table: KSLINES, condition: MODULENR = 10 }
+  INVOICE.KASTRANSREF:
+    - { table: KSLINES }
+  CSROLL.CASHTRANSREF:
+    - { table: KSLINES }
+  STFICHE.INVOICEREF:
+    - { table: INVOICE }
+  STLINE.INVOICEREF:
+    - { table: INVOICE }
+  STLINE.STFICHEREF:
+    - { table: STFICHE }
+  STLINE.ORDTRANSREF:
+    - { table: ORFLINE }
+  STLINE.STOCKREF:
+    - { table: ITEMS, condition: "LINETYPE = 0, 1, 8" }
+    - { table: SRVCARD, condition: LINETYPE = 4 }
+  BNFLINE.CLFLINEREF:
+    - { table: CLFLINE }
+  CSTRANS.ROLLREF:
+    - { table: CSROLL }
+  CSTRANS.CSREF:
+    - { table: CSCARD }
+  ORFLINE.ORDFICHEREF:
+    - { table: ORFICHE }
+
+drop:
+  - ITMCLSAS.PARENTREF -> ITEMS
+  - ITMUNITA.GROSSVOLREF -> ITMUNITA
+  - ITMUNITA.VOLUMEREF -> ITMUNITA
+  - SLSCLREL.LOGICALREF -> CLCARD
+  - BNFICHE.BNACCOUNTREF -> BNCARD
+  - KSLINES.TRANSREF -> CSTRANS
+  - PRCLIST.CARDREF -> SRVCARD
+  - ORFLINE.STOCKREF -> DECARDS
+  - ORFLINE.STOCKREF -> PRCARDS

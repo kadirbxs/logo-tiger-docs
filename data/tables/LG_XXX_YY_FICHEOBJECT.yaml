@@ -1,0 +1,44 @@
+table: LG_XXX_YY_FICHEOBJECT
+short: FICHEOBJECT
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: OBJECTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Nesne türü
+  desc_en: Object type
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: I021_06_FICHEOBJECT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

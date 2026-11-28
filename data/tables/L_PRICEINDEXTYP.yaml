@@ -1,0 +1,38 @@
+table: L_PRICEINDEXTYP
+short: L_PRICEINDEXTYP
+level: system
+desc_tr: Fiyat endeksi türleri
+desc_en: Price index types
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYPID
+  type: smallint
+  nullable: true
+  desc_tr: Fiyat endeksi türü numarası
+  desc_en: Price index type number
+  desc_source: curated
+- name: TYPNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fiyat endeksi türü adı
+  desc_en: Price index type name
+  desc_source: curated
+indexes:
+- name: PRICEINDEXTYP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: PRICEINDEXTYP_I2
+  unique: true
+  primary: false
+  keys:
+  - TYPID
+  - TYPNAME

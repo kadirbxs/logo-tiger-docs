@@ -1,0 +1,236 @@
+table: LG_XXX_EXPCREDITCRD
+short: EXPCREDITCRD
+level: firm
+desc_tr: İhracat kredileri
+desc_en: Export loans
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: NAME_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CREDITTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kredi tipi
+  desc_en: Credit type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Döviz Kredisi
+    en: Currency Credit
+    source: community
+  - code: 2
+    tr: Eximbank Kredisi
+    en: Eximbank Credit
+    source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRTOTAL
+  type: float
+  nullable: true
+  desc_tr: Alacak (İD)
+  desc_en: Credit amount (transaction currency)
+  desc_source: community
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durumu
+  desc_en: Status
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Kapandı
+    en: Closed
+    source: community
+  - code: 2
+    tr: Yürürlükte
+    en: In Force
+    source: community
+- name: INTRATE
+  type: float
+  nullable: true
+  desc_tr: Faiz oranı
+  desc_en: Interest rate
+  desc_source: community
+- name: INTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Faiz tutarı
+  desc_en: Interest amount
+  desc_source: community
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: BANKACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_EXPCREDITCRD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_EXPCREDITCRD_I2
+  unique: true
+  primary: false
+  keys:
+  - CREDITTYPE
+  - CODE
+- name: I021_EXPCREDITCRD_I3
+  unique: false
+  primary: false
+  keys:
+  - CREDITTYPE
+  - NAME_

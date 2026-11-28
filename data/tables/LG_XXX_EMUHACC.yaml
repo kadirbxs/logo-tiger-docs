@@ -1,0 +1,516 @@
+table: LG_XXX_EMUHACC
+short: EMUHACC
+level: firm
+desc_tr: Muhasebe hesapları
+desc_en: General ledger accounts
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Muhasebe hesap kodu
+  desc_en: GL account code
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap adı
+  desc_en: Account name
+  desc_source: curated
+- name: EXTNAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: İkinci açıklama
+  desc_en: Second description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: UNITS
+  type: varchar(5)
+  nullable: true
+  desc_tr: Birim
+  desc_en: Unit
+  desc_source: community
+- name: ADDINFOPTR
+  type: int
+  nullable: true
+  desc_tr: Ek bilgi referansı
+  desc_en: Data extension file reference
+  desc_source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: CURRDIFREF
+  type: int
+  nullable: true
+  desc_tr: Kur farkı hesabı referansı
+  desc_en: Exchange rate difference account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: SUBACCOUNTS
+  type: int
+  nullable: true
+  desc_tr: Alt hesap sayısı
+  desc_en: Number of sub-accounts
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Hesap seviyesi
+  desc_en: Account level
+  desc_source: curated
+- name: GROUPCODE
+  type: smallint
+  nullable: true
+  desc_tr: Grup kodu
+  desc_en: Group code
+  desc_source: community
+- name: ACCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hesap türü
+  desc_en: Account type
+  desc_source: community
+- name: QUANCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Miktar kontrolü
+  desc_en: Quantity control
+  desc_source: curated
+- name: CENTERCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Masraf merkezi kontrolü
+  desc_en: Cost center control
+  desc_source: community
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICALREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: POSTINGONLY
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: CATEGORY
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: FTFLAGS
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: MONETARY
+  type: smallint
+  nullable: true
+  desc_tr: Parasal / parasal olmayan
+  desc_en: Monetary item / nonmonetary item
+  desc_source: community
+- name: PROJECTCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Proje kontrol
+  desc_en: Project control
+  desc_source: community
+  enum:
+  - code: 0
+    tr: İşleme devam edilecek
+    en: Proceed
+    source: community
+  - code: 1
+    tr: Kullanıcı uyarılacak
+    en: Warn user
+    source: community
+  - code: 2
+    tr: İşlem durdurulacak
+    en: Block
+    source: community
+- name: NOTINFLATED
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon hesaplama işareti
+  desc_en: Inflation calculation flag
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Birleştir
+    en: Join
+    source: community
+  - code: 1
+    tr: Birleştirme
+    en: Not Join
+    source: community
+- name: CURRDIFFDEBTREF
+  type: int
+  nullable: true
+  desc_tr: Kur farkı borç hesabı referansı
+  desc_en: Exchange difference debit account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: INFDIFFACCREF
+  type: int
+  nullable: true
+  desc_tr: Enflasyon fark hesabı referansı
+  desc_en: Inflation difference account reference
+  desc_source: community
+- name: ISANBDGTLINE
+  type: smallint
+  nullable: true
+- name: BDGTACCREF
+  type: int
+  nullable: true
+- name: BDREFLACCREF
+  type: int
+  nullable: true
+- name: BDGTPAYAREF
+  type: int
+  nullable: true
+- name: BDPAYREFLAREF
+  type: int
+  nullable: true
+- name: CRBDGTACCLN
+  type: smallint
+  nullable: true
+- name: CRBDGTPAYALN
+  type: smallint
+  nullable: true
+- name: CORPCODE1
+  type: varchar(3)
+  nullable: true
+- name: CORPCODE2
+  type: varchar(3)
+  nullable: true
+- name: CORPCODE3
+  type: varchar(3)
+  nullable: true
+- name: CORPCODE4
+  type: varchar(3)
+  nullable: true
+- name: FUNCCODE1
+  type: varchar(3)
+  nullable: true
+- name: FUNCCODE2
+  type: varchar(3)
+  nullable: true
+- name: FUNCCODE3
+  type: varchar(3)
+  nullable: true
+- name: FUNCCODE4
+  type: varchar(3)
+  nullable: true
+- name: FINCODE
+  type: varchar(3)
+  nullable: true
+- name: ECOCODE1
+  type: varchar(3)
+  nullable: true
+- name: ECOCODE2
+  type: varchar(3)
+  nullable: true
+- name: ECOCODE3
+  type: varchar(3)
+  nullable: true
+- name: ECOCODE4
+  type: varchar(3)
+  nullable: true
+- name: VATREFLAREF
+  type: int
+  nullable: true
+- name: VATREFLOTHAREF
+  type: int
+  nullable: true
+- name: CCURRENCY
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: CURRATETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kur türü
+  desc_en: Exchange rate type
+  desc_source: curated
+- name: FIXEDCURRTYPE
+  type: smallint
+  nullable: true
+- name: CLDEF
+  type: varchar(201)
+  nullable: true
+- name: TAXNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: FORTAXDECL
+  type: smallint
+  nullable: true
+- name: VATACC
+  type: smallint
+  nullable: true
+- name: GRPTRANSACCREF
+  type: int
+  nullable: true
+- name: SPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: SPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 3
+  desc_en: Special code 3
+  desc_source: curated
+- name: SPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 4
+  desc_en: Special code 4
+  desc_source: curated
+- name: SPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 5
+  desc_en: Special code 5
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: ISPERSCOMP
+  type: smallint
+  nullable: true
+  desc_tr: Şahıs şirketi
+  desc_en: Sole proprietorship
+  desc_source: curated
+- name: ISCASH
+  type: smallint
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: TEXTINCENG
+  type: smallint
+  nullable: true
+  desc_tr: İngilizce ek açıklama (metin) var
+  desc_en: Has attached english text
+  desc_source: curated
+- name: INFCORRACCREF
+  type: int
+  nullable: true
+- name: REFLECTOUTCACCREF
+  type: int
+  nullable: true
+- name: NEGDIFFACCREF
+  type: int
+  nullable: true
+- name: POSDIFFACCREF
+  type: int
+  nullable: true
+- name: ACCRELCONTROL
+  type: smallint
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: REFLECTINCACCREF
+  type: int
+  nullable: true
+- name: OPEX
+  type: smallint
+  nullable: true
+- name: PINDEXCALCTYP
+  type: smallint
+  nullable: true
+- name: INVBOOK
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_EMUHACC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_EMUHACC_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_EMUHACC_I3
+  unique: false
+  primary: false
+  keys:
+  - DEFINITION_
+- name: I021_EMUHACC_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_EMUHACC_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - DEFINITION_
+- name: I021_EMUHACC_I6
+  unique: false
+  primary: false
+  keys:
+  - EXTNAME
+- name: I021_EMUHACC_I7
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+- name: I021_EMUHACC_I8
+  unique: false
+  primary: false
+  keys:
+  - SUBACCOUNTS
+- name: I021_EMUHACC_I99
+  unique: false
+  primary: false
+  keys:
+  - LOGICALREF
+  - CODE
+  include:
+  - CYPHCODE
+  - DEFINITION_
+  - EXTNAME
+  - LEVEL_

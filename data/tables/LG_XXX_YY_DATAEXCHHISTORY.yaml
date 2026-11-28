@@ -1,0 +1,116 @@
+table: LG_XXX_YY_DATAEXCHHISTORY
+short: DATAEXCHHISTORY
+level: period
+desc_tr: Veri aktarım geçmişi
+desc_en: Data exchange history
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: DOCREF
+  type: int
+  nullable: true
+  desc_tr: Belge referansı
+  desc_en: Document reference
+  desc_source: curated
+- name: LOGOID
+  type: varchar(25)
+  nullable: true
+  desc_tr: Logo ID
+  desc_en: Logo ID
+  desc_source: curated
+- name: SAVETYPE
+  type: smallint
+  nullable: true
+- name: OPTYPE
+  type: smallint
+  nullable: true
+- name: TRANSID
+  type: varchar(41)
+  nullable: true
+- name: TRANSTYPE
+  type: smallint
+  nullable: true
+- name: CREATEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CREATEDTIME
+  type: int
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation time
+  desc_source: curated
+- name: DESCRIPTION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: AUTOPACKREF
+  type: int
+  nullable: true
+- name: DOCMODDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belgenin değiştirilme tarihi
+  desc_en: Document modification date
+  desc_source: curated
+- name: DOCMODHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Belgenin değiştirilme saati
+  desc_en: Document modification hour
+  desc_source: curated
+- name: DOCMODMIN
+  type: smallint
+  nullable: true
+  desc_tr: Belgenin değiştirilme dakikası
+  desc_en: Document modification minute
+  desc_source: curated
+- name: DOCMODSEC
+  type: smallint
+  nullable: true
+  desc_tr: Belgenin değiştirilme saniyesi
+  desc_en: Document modification second
+  desc_source: curated
+- name: RECVPACKID
+  type: varchar(51)
+  nullable: true
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+indexes:
+- name: I021_06_DATAEXCHHISTORY_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DATAEXCHHISTORY_I2
+  unique: false
+  primary: false
+  keys:
+  - DOCTYPE
+  - DOCREF
+- name: I021_06_DATAEXCHHISTORY_I3
+  unique: false
+  primary: false
+  keys:
+  - TRANSTYPE
+  - DOCREF

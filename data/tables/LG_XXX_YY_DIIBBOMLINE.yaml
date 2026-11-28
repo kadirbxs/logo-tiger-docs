@@ -1,0 +1,88 @@
+table: LG_XXX_YY_DIIBBOMLINE
+short: DIIBBOMLINE
+level: period
+desc_tr: Dahilde işleme izin belgesi ihraç-ithal eşleşme satırları
+desc_en: Inward processing permit export-import matching lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DIIBFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Dahilde işleme izin belgesi referansı
+  desc_en: Inward processing license reference
+  desc_source: community
+- name: EXPLINEREF
+  type: int
+  nullable: true
+  desc_tr: DİİB satırı referansı
+  desc_en: DIIB line reference
+  desc_source: curated
+- name: IMPLINEREF
+  type: int
+  nullable: true
+  desc_tr: DİİB satırı referansı
+  desc_en: DIIB line reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Kullanım miktarı
+  desc_en: Usage quantity
+  desc_source: community
+- name: SCRAPPER
+  type: float
+  nullable: true
+  desc_tr: Fire faktörü
+  desc_en: Scrap rate
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_06_DIIBBOMLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DIIBBOMLINE_I2
+  unique: true
+  primary: false
+  keys:
+  - DIIBFICHEREF
+  - EXPLINEREF
+  - IMPLINEREF
+- name: I021_06_DIIBBOMLINE_I3
+  unique: true
+  primary: false
+  keys:
+  - DIIBFICHEREF
+  - EXPLINEREF
+  - LINENO_

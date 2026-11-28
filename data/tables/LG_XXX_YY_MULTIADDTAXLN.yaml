@@ -1,0 +1,134 @@
+table: LG_XXX_YY_MULTIADDTAXLN
+short: MULTIADDTAXLN
+level: period
+desc_tr: Fiş satırı çoklu ek vergi satırları
+desc_en: Multiple additional tax lines per document line
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: LINEREF
+  type: int
+  nullable: true
+- name: ADDTAXREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi referansı
+  desc_en: Additional tax reference
+  desc_source: curated
+- name: ADDTAXAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Ek vergi tutarı
+  desc_en: Additional tax amount
+  desc_source: curated
+- name: ADDTAXVATMATRAH
+  type: float
+  nullable: true
+  desc_tr: Ek vergi KDV matrahı
+  desc_en: Additional tax VAT base
+  desc_source: curated
+- name: ADDTAXAMNTISUPD
+  type: smallint
+  nullable: true
+  desc_tr: Ek vergi tutarı elle değiştirildi
+  desc_en: Additional tax amount manually edited
+  desc_source: curated
+- name: VATMATRAH
+  type: float
+  nullable: true
+  desc_tr: KDV matrahı
+  desc_en: VAT base amount
+  desc_source: curated
+- name: ADDTAXRATE
+  type: float
+  nullable: true
+  desc_tr: Ek vergi oranı
+  desc_en: Additional tax rate
+  desc_source: curated
+- name: ADDTAXCONVFACT
+  type: float
+  nullable: true
+  desc_tr: Ek vergi çevrim katsayısı
+  desc_en: Additional tax conversion factor
+  desc_source: curated
+- name: ADDTAXDISCAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Ek vergi indirim tutarı
+  desc_en: Additional tax discount amount
+  desc_source: curated
+- name: EXADDTAXAMNT
+  type: float
+  nullable: true
+- name: EXADDTAXRATE
+  type: float
+  nullable: true
+- name: EXADDTAXCONVF
+  type: float
+  nullable: true
+- name: ADDTAXACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi muhasebe hesabı referansı
+  desc_en: Additional tax GL account reference
+  desc_source: curated
+- name: ADDTAXCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi masraf merkezi referansı
+  desc_en: Additional tax cost center reference
+  desc_source: curated
+- name: EXADDTAXAREF
+  type: int
+  nullable: true
+- name: EXADDTAXCREF
+  type: int
+  nullable: true
+- name: OTHRADDTAXAREF
+  type: int
+  nullable: true
+- name: OTHRADDTAXCREF
+  type: int
+  nullable: true
+- name: ADDTAXAMOUNTX
+  type: float
+  nullable: true
+- name: ADDTAXVATMATRAHX
+  type: float
+  nullable: true
+- name: ADDTAXCONVFACTX
+  type: float
+  nullable: true
+- name: ADDTAXDISCAMOUNTX
+  type: float
+  nullable: true
+- name: EXADDTAXAMNTX
+  type: float
+  nullable: true
+- name: EXADDTAXCONVFX
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_MULTIADDTAXLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

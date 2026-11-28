@@ -1,0 +1,55 @@
+table: L_DRIVERS
+short: L_DRIVERS
+level: system
+desc_tr: Şoförler
+desc_en: Drivers
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TCNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: PLATENUM
+  type: varchar(31)
+  nullable: true
+  desc_tr: Plaka
+  desc_en: Plate number
+  desc_source: curated
+- name: CHASSISNUM
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şasi numarası
+  desc_en: Chassis number
+  desc_source: curated
+indexes:
+- name: DRIVERS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: DRIVERS_I2
+  unique: false
+  primary: false
+  keys:
+  - NAME

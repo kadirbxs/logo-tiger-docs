@@ -1,0 +1,581 @@
+table: LG_XXX_YY_CLRNUMS
+short: CLRNUMS
+level: period
+desc_tr: Cari hesap risk toplamları
+desc_en: Account risk totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account receivable / payable reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: RISKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Risk türü
+  desc_en: Risk type
+  desc_source: curated
+- name: RISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when risk limit is exceeded
+  desc_source: curated
+- name: PS
+  type: float
+  nullable: true
+  desc_tr: Protestolu senetler
+  desc_en: Protested promissory notes
+  desc_source: curated
+- name: KC
+  type: float
+  nullable: true
+  desc_tr: Karşılıksız çekler
+  desc_en: Bounced cheques
+  desc_source: curated
+- name: RISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Risk toplamı
+  desc_en: Risk total
+  desc_source: curated
+- name: DESPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk toplamı
+  desc_en: Dispatch risk total
+  desc_source: curated
+- name: RISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Risk limiti
+  desc_en: Risk limit
+  desc_source: curated
+- name: RISKBALANCED
+  type: float
+  nullable: true
+  desc_tr: Sevkedilen (ayarlanan) risk
+  desc_en: Delivered credit
+  desc_source: community
+- name: CEKRISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Çek risk faktörü
+  desc_en: Cheque risk factor
+  desc_source: curated
+- name: SENETRISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Senet risk faktörü
+  desc_en: Promissory note risk factor
+  desc_source: curated
+- name: CEK0_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Çek (borç)
+  desc_en: Check debit
+  desc_source: community
+- name: CEK0_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Çek (alacak)
+  desc_en: Check credit
+  desc_source: community
+- name: CEK1_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Çek (borç)
+  desc_en: Check debit
+  desc_source: community
+- name: CEK1_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Çek (alacak)
+  desc_en: Check credit
+  desc_source: community
+- name: SENET0_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Senet - borç
+  desc_en: P.Note debit
+  desc_source: community
+- name: SENET0_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Senet - alacak
+  desc_en: P.Note credit
+  desc_source: community
+- name: SENET1_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Senet - borç
+  desc_en: P.Note debit
+  desc_source: community
+- name: SENET1_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Senet - alacak
+  desc_en: P.Note credit
+  desc_source: community
+- name: CEKCURR0_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Çek (borç)
+  desc_en: Check debit
+  desc_source: community
+- name: CEKCURR0_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Çek (alacak)
+  desc_en: Check credit
+  desc_source: community
+- name: CEKCURR1_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Çek (borç)
+  desc_en: Check debit
+  desc_source: community
+- name: CEKCURR1_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Çek (alacak)
+  desc_en: Check credit
+  desc_source: community
+- name: SENETCURR0_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Senet - borç
+  desc_en: P.Note debit
+  desc_source: community
+- name: SENETCURR0_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Senet - alacak
+  desc_en: P.Note credit
+  desc_source: community
+- name: SENETCURR1_DEBIT
+  type: float
+  nullable: true
+  desc_tr: Senet - borç
+  desc_en: P.Note debit
+  desc_source: community
+- name: SENETCURR1_CREDIT
+  type: float
+  nullable: true
+  desc_tr: Senet - alacak
+  desc_en: P.Note credit
+  desc_source: community
+- name: ORDRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when order risk limit is exceeded
+  desc_source: curated
+- name: DESPRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when dispatch risk limit is exceeded
+  desc_source: curated
+- name: USEREPRISK
+  type: smallint
+  nullable: true
+  desc_tr: Risk takibinde raporlama dövizi kullanılır
+  desc_en: Use reporting currency for risk tracking
+  desc_source: curated
+- name: REPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Risk toplamı (raporlama dövizi)
+  desc_en: Risk total (reporting currency)
+  desc_source: curated
+- name: REPDESPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk toplamı (raporlama dövizi)
+  desc_en: Dispatch risk total (reporting currency)
+  desc_source: curated
+- name: REPRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Risk limiti (raporlama dövizi)
+  desc_en: Risk limit (reporting currency)
+  desc_source: curated
+- name: REPRISKBALANCED
+  type: float
+  nullable: true
+  desc_tr: RD ayarlanmış risk
+  desc_en: Reporting currency delivered credit
+  desc_source: community
+- name: REPPS
+  type: float
+  nullable: true
+  desc_tr: Protestolu senetler (raporlama dövizi)
+  desc_en: Protested promissory notes (reporting currency)
+  desc_source: curated
+- name: REPKC
+  type: float
+  nullable: true
+  desc_tr: Karşılıksız çekler (raporlama dövizi)
+  desc_en: Bounced cheques (reporting currency)
+  desc_source: curated
+- name: ORDRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı
+  desc_en: Order risk total
+  desc_source: curated
+- name: ORDRISKTOTALSUGG
+  type: float
+  nullable: true
+  desc_tr: Öneri siparişler risk toplamı
+  desc_en: Suggested orders risk total
+  desc_source: curated
+- name: REPORDRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı (raporlama dövizi)
+  desc_en: Order credit total (reporting currency)
+  desc_source: curated
+- name: REPORDRISKTOTALSUGG
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı (öneri, raporlama dövizi)
+  desc_en: Order credit total (suggestion, reporting currency)
+  desc_source: curated
+- name: RISKTYPES1
+  type: smallint
+  nullable: true
+- name: RISKTYPES2
+  type: smallint
+  nullable: true
+- name: RISKTYPES3
+  type: smallint
+  nullable: true
+- name: RISKTYPES4
+  type: smallint
+  nullable: true
+- name: RISKTYPES5
+  type: smallint
+  nullable: true
+- name: RISKTYPES6
+  type: smallint
+  nullable: true
+- name: RISKTYPES7
+  type: smallint
+  nullable: true
+- name: RISKTYPES8
+  type: smallint
+  nullable: true
+- name: RISKTYPES9
+  type: smallint
+  nullable: true
+- name: RISKTYPES10
+  type: smallint
+  nullable: true
+- name: RISKTYPES11
+  type: smallint
+  nullable: true
+- name: RISKTYPES12
+  type: smallint
+  nullable: true
+- name: RISKTYPES13
+  type: smallint
+  nullable: true
+- name: RISKTYPES14
+  type: smallint
+  nullable: true
+- name: RISKTYPES15
+  type: smallint
+  nullable: true
+- name: CSTCEKRISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Müşteri çekleri risk faktörü
+  desc_en: Customer cheques risk factor
+  desc_source: curated
+- name: CSTSENETRISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Müşteri senetleri risk faktörü
+  desc_en: Customer promissory notes risk factor
+  desc_source: curated
+- name: RISKGRPCONTROL
+  type: smallint
+  nullable: true
+- name: ACCRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Hesap riski limiti aşımında yapılacak işlem
+  desc_en: Action when account risk limit is exceeded
+  desc_source: curated
+- name: CSTCSRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Müşteri çek/senetleri risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when customer cheques/notes risk limit is exceeded
+  desc_source: curated
+- name: MYCSRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Kendi çek/senetlerimiz risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when own cheques/notes risk limit is exceeded
+  desc_source: curated
+- name: RISKCTRLTYPE
+  type: smallint
+  nullable: true
+- name: ACCRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap riski toplamı
+  desc_en: Account risk total
+  desc_source: curated
+- name: REPACCRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Açık hesap risk toplamı (raporlama dövizi)
+  desc_en: Open account credit total (reporting currency)
+  desc_source: curated
+- name: CSTCSRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Müşteri çek/senet risk toplamı
+  desc_en: Customer cheque/note risk total
+  desc_source: curated
+- name: REPCSTCSRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Müşteri çek/senet risk toplamı (raporlama dövizi)
+  desc_en: Customer check/note credit total (reporting currency)
+  desc_source: curated
+- name: MYCSRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Kendi çek/senetlerimiz risk toplamı
+  desc_en: Own cheques/notes risk total
+  desc_source: curated
+- name: REPMYCSRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Kendi çek/senet risk toplamı (raporlama dövizi)
+  desc_en: Own check/note credit total (reporting currency)
+  desc_source: curated
+- name: ACCRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Hesap riski limiti
+  desc_en: Account risk limit
+  desc_source: curated
+- name: REPACCRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Açık hesap risk limiti (raporlama dövizi)
+  desc_en: Open account credit limit (reporting currency)
+  desc_source: curated
+- name: CSTCSRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Müşteri çek/senet risk limiti
+  desc_en: Customer cheque/note risk limit
+  desc_source: curated
+- name: REPCSTCSRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Müşteri çek/senet risk limiti (raporlama dövizi)
+  desc_en: Customer check/note credit limit (reporting currency)
+  desc_source: curated
+- name: MYCSRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Kendi çek/senetlerimiz risk limiti
+  desc_en: Own cheques/notes risk limit
+  desc_source: curated
+- name: REPMYCSRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Kendi çek/senet risk limiti (raporlama dövizi)
+  desc_en: Own check/note credit limit (reporting currency)
+  desc_source: curated
+- name: DESPRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk limiti
+  desc_en: Dispatch risk limit
+  desc_source: curated
+- name: REPDESPRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk limiti (raporlama dövizi)
+  desc_en: Dispatch credit limit (reporting currency)
+  desc_source: curated
+- name: ORDRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk limiti
+  desc_en: Order risk limit
+  desc_source: curated
+- name: REPORDRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk limiti (raporlama dövizi)
+  desc_en: Order credit limit (reporting currency)
+  desc_source: curated
+- name: ORDRISKLIMITSUGG
+  type: float
+  nullable: true
+  desc_tr: Öneri siparişler risk limiti
+  desc_en: Suggested orders risk limit
+  desc_source: curated
+- name: REPORDRISKLIMITSUGG
+  type: float
+  nullable: true
+  desc_tr: Öneri siparişler risk limiti (raporlama dövizi)
+  desc_en: Suggested orders risk limit (reporting currency)
+  desc_source: curated
+- name: ACCRSKBLNCED
+  type: float
+  nullable: true
+- name: REPACCRSKBLNCED
+  type: float
+  nullable: true
+- name: CSTCSRSKBLNCED
+  type: float
+  nullable: true
+- name: REPCSTCSRSKBLNCED
+  type: float
+  nullable: true
+- name: MYCSRSKBLNCED
+  type: float
+  nullable: true
+- name: REPMYCSRSKBLNCED
+  type: float
+  nullable: true
+- name: DESPRSKBLNCED
+  type: float
+  nullable: true
+- name: REPDESPRSKBLNCED
+  type: float
+  nullable: true
+- name: ORDRSKBLNCED
+  type: float
+  nullable: true
+- name: REPORDRSKBLNCED
+  type: float
+  nullable: true
+- name: ORDRSKBLNCEDSUG
+  type: float
+  nullable: true
+- name: REPORDRSKBLNCEDSUG
+  type: float
+  nullable: true
+- name: ORDRISKOVERSUGG
+  type: smallint
+  nullable: true
+  desc_tr: Öneri siparişler risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when suggested orders risk limit is exceeded
+  desc_source: curated
+- name: CSDOWNSRISK
+  type: smallint
+  nullable: true
+- name: CSTCSCIRORISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Ciro edilen müşteri çek/senetleri risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when endorsed customer cheques/notes risk limit is exceeded
+  desc_source: curated
+- name: CSTCIROCEKRISKFAC
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri çekleri risk faktörü
+  desc_en: Endorsed customer cheques risk factor
+  desc_source: curated
+- name: CSTCIROSENETRISKFAC
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri senetleri risk faktörü
+  desc_en: Endorsed customer promissory notes risk factor
+  desc_source: curated
+- name: CSCIRODOWNSRISK
+  type: smallint
+  nullable: true
+- name: CSTCSCIRORISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri çek/senet risk limiti
+  desc_en: Endorsed customer cheque/note risk limit
+  desc_source: curated
+- name: REPCSTCSCIRORISKLIM
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri çek/senet risk limiti (raporlama dövizi)
+  desc_en: Endorsed customer check/note credit limit (reporting currency)
+  desc_source: curated
+- name: CSTCSCIRORSKBLNCED
+  type: float
+  nullable: true
+- name: REPCSTCSCIRORSKBLN
+  type: float
+  nullable: true
+- name: CSTCSOWNRISKTOTAL
+  type: float
+  nullable: true
+- name: REPCSTCSOWNRISKTOT
+  type: float
+  nullable: true
+- name: CSTCSCIRORISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri çek/senet risk toplamı
+  desc_en: Endorsed customer cheque/note risk total
+  desc_source: curated
+- name: REPCSTCSCIRORISKTOT
+  type: float
+  nullable: true
+  desc_tr: Ciro edilen müşteri çek/senet risk toplamı (raporlama dövizi)
+  desc_en: Endorsed customer check/note credit total (reporting currency)
+  desc_source: curated
+- name: DESPRISKOVERSUG
+  type: smallint
+  nullable: true
+- name: DESPRISKLIMITSUG
+  type: float
+  nullable: true
+- name: REPDESPRISKLIMITSUG
+  type: float
+  nullable: true
+- name: DESPRISKTOTALSUG
+  type: float
+  nullable: true
+- name: REPDESPRISKTOTALSUG
+  type: float
+  nullable: true
+- name: DESPRSKBLNCEDSUG
+  type: float
+  nullable: true
+- name: REPDESPRSKBLNCEDSUG
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_CLRNUMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLRNUMS_I2
+  unique: true
+  primary: false
+  keys:
+  - CLCARDREF

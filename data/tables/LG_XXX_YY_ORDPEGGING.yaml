@@ -1,0 +1,177 @@
+table: LG_XXX_YY_ORDPEGGING
+short: ORDPEGGING
+level: period
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PURORDLNREF
+  type: int
+  nullable: true
+  desc_tr: Verilen sipariş satır referansı
+  desc_en: Purchase order line reference
+  desc_source: community
+- name: PURORDFREF
+  type: int
+  nullable: true
+  desc_tr: Verilen sipariş fiş referansı
+  desc_en: Purchase order slip reference
+  desc_source: community
+- name: PARENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Talep/Kaynak türü
+  desc_en: Demand/Resource type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Manüel 1=MPS 2=MRP 4=Satış Siparişleri
+    en: Manual
+    source: community
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Alınan sipariş referansı
+  desc_en: Sales order reference
+  desc_source: community
+- name: ITEMALTER
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif malzeme kullanımı
+  desc_en: Alternative material usage
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Alternatif malzeme referansı
+  desc_en: Alternative material reference
+  desc_source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Alternatif birim referansı
+  desc_en: Alternative unit reference
+  desc_source: community
+- name: MAINITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Material reference
+  desc_source: community
+- name: MAINUNITREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+- name: MEETAMNT
+  type: float
+  nullable: true
+  desc_tr: Karşılanan miktar
+  desc_en: Fulfilled quantity
+  desc_source: curated
+- name: MAINMEETAMNT
+  type: float
+  nullable: true
+  desc_tr: İlişkili miktar
+  desc_en: Related quantity
+  desc_source: community
+- name: SUPPLIERREF
+  type: int
+  nullable: true
+  desc_tr: Verilen sipariş cari hesap referansı
+  desc_en: Purchase order AR/AP reference
+  desc_source: community
+- name: CUSTREF
+  type: int
+  nullable: true
+  desc_tr: Alınan sipariş cari hesap referansı
+  desc_en: Sales order AR/AP reference
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+- name: DETLINE
+  type: smallint
+  nullable: true
+  desc_tr: Detay satırı
+  desc_en: Detail line
+  desc_source: community
+- name: PREVLINEREF
+  type: int
+  nullable: true
+- name: PREVLINENO
+  type: smallint
+  nullable: true
+  desc_tr: Üst malzeme sınıfı satır numarası
+  desc_en: Parent material class line number
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: MAINVARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Ana varyant referansı
+  desc_en: Main variant reference
+  desc_source: curated
+- name: SALEORDFREF
+  type: int
+  nullable: true
+  desc_tr: Satış siparişi fişi referansı
+  desc_en: Sales order slip reference
+  desc_source: curated
+indexes:
+- name: I021_06_ORDPEGGING_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_ORDPEGGING_I2
+  unique: false
+  primary: false
+  keys:
+  - PARENTTYPE
+  - PARENTREF
+- name: I021_06_ORDPEGGING_I3
+  unique: false
+  primary: false
+  keys:
+  - PURORDLNREF

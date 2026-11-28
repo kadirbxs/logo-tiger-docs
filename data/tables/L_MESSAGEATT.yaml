@@ -1,0 +1,52 @@
+table: L_MESSAGEATT
+short: L_MESSAGEATT
+level: system
+desc_tr: Kullanıcı mesajı ekleri
+desc_en: User message attachments
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MESSAGEREF
+  type: int
+  nullable: true
+  desc_tr: Mesaj referansı
+  desc_en: Message reference
+  desc_source: curated
+- name: ATTIDX
+  type: smallint
+  nullable: true
+- name: FILENAME
+  type: varchar(251)
+  nullable: true
+  desc_tr: Dosya adı
+  desc_en: File name
+  desc_source: curated
+- name: FILESIZE
+  type: float
+  nullable: true
+  desc_tr: Dosya boyutu
+  desc_en: File size
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: MESSAGEATT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: MESSAGEATT_I2
+  unique: false
+  primary: false
+  keys:
+  - MESSAGEREF

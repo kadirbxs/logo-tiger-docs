@@ -1,0 +1,52 @@
+table: L_FRMOD
+short: L_FRMOD
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULE_
+  type: int
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: INFOTYPE
+  type: smallint
+  nullable: true
+- name: OBJID
+  type: int
+  nullable: true
+  desc_tr: Nesne numarası
+  desc_en: Object ID
+  desc_source: curated
+- name: INSTID
+  type: int
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: FRMOD_I1
+  unique: true
+  primary: false
+  keys:
+  - MODULE_
+  - INFOTYPE
+  - OBJID
+  - INSTID
+- name: FRMOD_I2
+  unique: true
+  primary: true
+  keys:
+  - LREF

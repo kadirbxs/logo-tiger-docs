@@ -1,0 +1,270 @@
+table: LG_XXX_BNCREPAYTR
+short: BNCREPAYTR
+level: firm
+desc_tr: Banka kredisi geri ödeme hareketleri
+desc_en: Bank loan repayment transactions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CREDITREF
+  type: int
+  nullable: true
+  desc_tr: Banka kredisi referansı
+  desc_en: Bank loan reference
+  desc_source: curated
+- name: PERNR
+  type: smallint
+  nullable: true
+- name: TRANSTYPE
+  type: smallint
+  nullable: true
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst kayıt referansı
+  desc_en: Parent record reference
+  desc_source: curated
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: OPRDATE
+  type: datetime
+  nullable: true
+  desc_tr: İşlem tarihi
+  desc_en: Operation date
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: curated
+- name: INTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Faiz tutarı
+  desc_en: Interest amount
+  desc_source: curated
+- name: BSMVTOTAL
+  type: float
+  nullable: true
+  desc_tr: BSMV toplamı
+  desc_en: BSMV total
+  desc_source: curated
+- name: KKDFTOTAL
+  type: float
+  nullable: true
+  desc_tr: KKDF tutarı
+  desc_en: Resource utilization support fund (KKDF) amount
+  desc_source: curated
+- name: BNFCHREF
+  type: int
+  nullable: true
+  desc_tr: Banka fişi referansı
+  desc_en: Bank voucher reference
+  desc_source: curated
+- name: MODIFIED
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirildi
+  desc_en: Modified
+  desc_source: curated
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: TRRATECR
+  type: float
+  nullable: true
+- name: TRRATEACC
+  type: float
+  nullable: true
+- name: EARLYINTRATE
+  type: float
+  nullable: true
+  desc_tr: Erken ödeme faiz oranı
+  desc_en: Early payment interest rate
+  desc_source: curated
+- name: EARLYINTTOT
+  type: float
+  nullable: true
+  desc_tr: Erken ödeme faiz tutarı
+  desc_en: Early payment interest amount
+  desc_source: curated
+- name: LATEINTRATE
+  type: float
+  nullable: true
+  desc_tr: Gecikme faizi oranı
+  desc_en: Late interest rate
+  desc_source: curated
+- name: LATEINTTOT
+  type: float
+  nullable: true
+  desc_tr: Gecikme faizi tutarı
+  desc_en: Late interest amount
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICALREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(51)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: INTRATE
+  type: float
+  nullable: true
+  desc_tr: Faiz oranı
+  desc_en: Interest rate
+  desc_source: curated
+- name: BSMVRATE
+  type: float
+  nullable: true
+  desc_tr: BSMV oranı
+  desc_en: BSMV rate
+  desc_source: curated
+- name: FROMCREDITCLOSE
+  type: smallint
+  nullable: true
+- name: TRANLINEEXP
+  type: varchar(201)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line explanation
+  desc_source: curated
+- name: TRANSPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Hareket özel kodu
+  desc_en: Transaction special code
+  desc_source: curated
+- name: STRUCTED
+  type: smallint
+  nullable: true
+- name: SBSMVRATE
+  type: float
+  nullable: true
+- name: SINTRATE
+  type: float
+  nullable: true
+- name: BNCRPARENTREF
+  type: int
+  nullable: true
+- name: VALORCALC
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_BNCREPAYTR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BNCREPAYTR_I2
+  unique: false
+  primary: false
+  keys:
+  - CREDITREF
+- name: I021_BNCREPAYTR_I3
+  unique: false
+  primary: false
+  keys:
+  - DUEDATE

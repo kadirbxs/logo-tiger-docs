@@ -1,0 +1,174 @@
+table: LG_XXX_STDCOST
+short: STDCOST
+level: firm
+desc_tr: Kaynak standart maliyetleri
+desc_en: Resource standard costs
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: RESTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak tipi
+  desc_en: Resource type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Çalışan
+    en: Employee
+    source: community
+  - code: 8
+    tr: İş istasyonu
+    en: Workstation
+    source: community
+- name: RESREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak referansı (çalışan veya iş istasyonu)
+  desc_en: Resource reference (employee or workstation)
+  desc_source: community
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+    condition: RESTYPE = 8
+  - table: L_EMPLOYEE
+    field: LOGICALREF
+    source: community
+    condition: RESTYPE = 1
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: HOURLYSTDCOST
+  type: float
+  nullable: true
+  desc_tr: Saatlik standart maliyet
+  desc_en: Hourly standard cost
+  desc_source: community
+- name: HOURLYSTDRPCOST
+  type: float
+  nullable: true
+  desc_tr: Saatlik standart maliyet (RD)
+  desc_en: Hourly standard cost (reporting currency)
+  desc_source: community
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onay bilgisi
+  desc_en: Approval info
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_STDCOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STDCOST_I2
+  unique: false
+  primary: false
+  keys:
+  - RESTYPE
+  - RESREF

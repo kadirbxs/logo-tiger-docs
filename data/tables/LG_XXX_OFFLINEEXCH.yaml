@@ -1,0 +1,88 @@
+table: LG_XXX_OFFLINEEXCH
+short: OFFLINEEXCH
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TRANSREF
+  type: int
+  nullable: true
+- name: PRICEX
+  type: float
+  nullable: true
+- name: TOTALX
+  type: float
+  nullable: true
+- name: DISTCOSTX
+  type: float
+  nullable: true
+- name: DISTDISCX
+  type: float
+  nullable: true
+- name: DISTEXPX
+  type: float
+  nullable: true
+- name: DISTPROMX
+  type: float
+  nullable: true
+- name: VATAMNTX
+  type: float
+  nullable: true
+- name: VATMATRAHX
+  type: float
+  nullable: true
+- name: LINENETX
+  type: float
+  nullable: true
+- name: DISTADDEXPX
+  type: float
+  nullable: true
+- name: NETDISCAMNTX
+  type: float
+  nullable: true
+- name: VATCALCDIFFX
+  type: float
+  nullable: true
+- name: EUVATAMOUNTX
+  type: float
+  nullable: true
+- name: ADDTAXAMOUNTX
+  type: float
+  nullable: true
+- name: ADDTAXCONVFACTX
+  type: float
+  nullable: true
+- name: ADDTAXDISCAMOUNTX
+  type: float
+  nullable: true
+- name: EXADDTAXAMNTX
+  type: float
+  nullable: true
+- name: EXADDTAXCONVFX
+  type: float
+  nullable: true
+- name: ADDTAXVATMATRAHX
+  type: float
+  nullable: true
+- name: DISTEXPVATX
+  type: float
+  nullable: true
+indexes:
+- name: I021_OFFLINEEXCH_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OFFLINEEXCH_I2
+  unique: true
+  primary: false
+  keys:
+  - TRANSREF

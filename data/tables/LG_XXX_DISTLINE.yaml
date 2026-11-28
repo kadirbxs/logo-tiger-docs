@@ -1,0 +1,69 @@
+table: LG_XXX_DISTLINE
+short: DISTLINE
+level: firm
+desc_tr: Dağıtım şablonu satırları
+desc_en: Distribution template lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DISTTEMPREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım şablonu referansı
+  desc_en: Distribution template reference
+  desc_source: curated
+  references:
+  - table: L_DISTTEMP
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DISTFACT
+  type: float
+  nullable: true
+  desc_tr: Dağıtım katsayısı
+  desc_en: Distribution factor
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_DISTLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISTLINE_I2
+  unique: true
+  primary: false
+  keys:
+  - DISTTEMPREF
+  - LINENO_
+- name: I021_DISTLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF

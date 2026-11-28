@@ -1,0 +1,437 @@
+table: LG_XXX_FAYEAR
+short: FAYEAR
+level: firm
+desc_tr: Sabit kıymet yıllık kayıtları
+desc_en: Fixed asset annual records
+in_community: true
+fields:
+- name: LREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TABLETY
+  type: smallint
+  nullable: true
+  desc_tr: Tablo türü
+  desc_en: Table type
+  desc_source: community
+- name: FREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+  references:
+  - table: L_FAREGIST
+    field: LOGICALREF
+    source: community
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: community
+- name: DRATE
+  type: float
+  nullable: true
+  desc_tr: Amortisman oranı
+  desc_en: Depreciation rate
+  desc_source: community
+- name: REVRATE
+  type: float
+  nullable: true
+  desc_tr: Yeniden değerleme oranı
+  desc_en: Revaluation rate
+  desc_source: community
+- name: DTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman türü
+  desc_en: Depreciation type
+  desc_source: community
+- name: QUANOUT
+  type: float
+  nullable: true
+  desc_tr: İndirilen miktar
+  desc_en: Decreased quantity
+  desc_source: community
+- name: LOCFIGS_COSTOP
+  type: float
+  nullable: true
+- name: LOCFIGS_EXPUSUAL
+  type: float
+  nullable: true
+  desc_tr: Değerlemeye tabi giderler (yerel para birimi için)
+  desc_en: Expenses revaluated for local currency
+  desc_source: community
+- name: LOCFIGS_EXPOUTREV
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici giderler (yerel para birimi için)
+  desc_en: Expenses not revaluated for local currency
+  desc_source: community
+- name: LOCFIGS_CUMEXPOR
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici giderler (yerel para birimi için)
+  desc_en: Accumulated expenses not revaluated for local currency
+  desc_source: community
+- name: LOCFIGS_AMOUNTOUT
+  type: float
+  nullable: true
+  desc_tr: İndirilen değer (yerel para birimi için)
+  desc_en: Decreased value for local currency
+  desc_source: community
+- name: LOCFIGS_AMOUNTOUTR
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici indirilen tutar (yerel para birimi için)
+  desc_en: Decreased amount not revaluated for local currency
+  desc_source: community
+- name: LOCFIGS_BOOKVALOP
+  type: float
+  nullable: true
+  desc_tr: Değerleme öncesi sabit kıymet değeri (yerel para birimi için)
+  desc_en: Fixed asset value before revaluation for local currency
+  desc_source: community
+- name: LOCFIGS_ACCDEPROP
+  type: float
+  nullable: true
+  desc_tr: Değerleme öncesi birikmiş amortisman (yerel para birimi için)
+  desc_en: Accumulated depreciation before revaluation for local currency
+  desc_source: community
+- name: LOCFIGS_ACCDPOUT
+  type: float
+  nullable: true
+  desc_tr: Birikmiş amortismandan düşülecek tutar (yerel para birimi için)
+  desc_en: Amount that will be decreased from accumulated depreciation for local currency
+  desc_source: community
+- name: LOCFIGS_BOOKVALRV
+  type: float
+  nullable: true
+  desc_tr: Değerleme sonrası sabit kıymet değeri (yerel para birimi için)
+  desc_en: Fixed asset value after revaluation for local currency
+  desc_source: community
+- name: LOCFIGS_ACCDEPRRV
+  type: float
+  nullable: true
+  desc_tr: Değerleme sonrası birikmiş amortisman (yerel para birimi için)
+  desc_en: Accumulated depreciation after revaluation for local currency
+  desc_source: community
+- name: LOCFIGS_DEPRANN
+  type: float
+  nullable: true
+  desc_tr: Yıllık amortisman tutarı (yerel para birimi)
+  desc_en: Yearly depreciation amount for local currency
+  desc_source: community
+- name: LOCFIGS_ACCDEPREOY
+  type: float
+  nullable: true
+  desc_tr: Yıl sonu birikmiş amortisman (yerel para birimi için)
+  desc_en: End of year accumulated depreciation for local currency
+  desc_source: community
+- name: LOCFIGS_ACCDEPRCST
+  type: float
+  nullable: true
+  desc_tr: Maliyetlendirme için birikmiş amortisman (yerel para birimi için)
+  desc_en: Accumulated depreciation for cost for local currency
+  desc_source: community
+- name: LOCFIGS_REVAMOUNIN
+  type: float
+  nullable: true
+- name: LOCFIGS_REVAMOUNOUT
+  type: float
+  nullable: true
+- name: CURFIGS_COSTOP
+  type: float
+  nullable: true
+  desc_tr: Değerleme öncesi maliyet (raporlama dövizi)
+  desc_en: Cost before revaluation (reporting currency)
+  desc_source: curated
+- name: CURFIGS_EXPUSUAL
+  type: float
+  nullable: true
+  desc_tr: Değerlemeye tabi giderler (RD için)
+  desc_en: Expenses revaluated for reporting currency
+  desc_source: community
+- name: CURFIGS_EXPOUTREV
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici giderler (RD için)
+  desc_en: Expenses not revaluated for reporting currency
+  desc_source: community
+- name: CURFIGS_CUMEXPOR
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici giderler (raporlama dövizi için)
+  desc_en: Accumulated expenses not revaluated for reporting currency
+  desc_source: community
+- name: CURFIGS_AMOUNTOUT
+  type: float
+  nullable: true
+  desc_tr: İndirilen değer (RD için)
+  desc_en: Decreased value for reporting currency
+  desc_source: community
+- name: CURFIGS_AMOUNTOUTR
+  type: float
+  nullable: true
+  desc_tr: Değerleme harici indirilen tutar (RD için)
+  desc_en: Decreased amount not revaluated for reporting currency
+  desc_source: community
+- name: CURFIGS_BOOKVALOP
+  type: float
+  nullable: true
+  desc_tr: Değerleme öncesi sabit kıymet değeri (RD için)
+  desc_en: Fixed asset value before revaluation for reporting currency
+  desc_source: community
+- name: CURFIGS_ACCDEPROP
+  type: float
+  nullable: true
+  desc_tr: Değerleme öncesi birikmiş amortisman (raporlama dövizi için)
+  desc_en: Accumulated depreciation before revaluation for reporting currency
+  desc_source: community
+- name: CURFIGS_ACCDPOUT
+  type: float
+  nullable: true
+  desc_tr: Birikmiş amortismandan düşülecek tutar (raporlama dövizi için)
+  desc_en: Amount that will be decreased from accumulated depreciation for reporting currency
+  desc_source: community
+- name: CURFIGS_BOOKVALRV
+  type: float
+  nullable: true
+  desc_tr: Değerleme sonrası sabit kıymet değeri (RD için)
+  desc_en: Fixed asset value after revaluation for reporting currency
+  desc_source: community
+- name: CURFIGS_ACCDEPRRV
+  type: float
+  nullable: true
+  desc_tr: Değerleme sonrası birikmiş amortisman (raporlama dövizi için)
+  desc_en: Accumulated depreciation after revaluation for reporting currency
+  desc_source: community
+- name: CURFIGS_DEPRANN
+  type: float
+  nullable: true
+  desc_tr: Yıllık amortisman tutarı (RD)
+  desc_en: Yearly depreciation amount for reporting currency
+  desc_source: community
+- name: CURFIGS_ACCDEPREOY
+  type: float
+  nullable: true
+  desc_tr: Yıl sonu birikmiş amortisman (RD için)
+  desc_en: End of year accumulated depreciation for reporting currency
+  desc_source: community
+- name: CURFIGS_ACCDEPRCST
+  type: float
+  nullable: true
+  desc_tr: Maliyetlendirme için birikmiş amortisman (raporlama dövizi için)
+  desc_en: Accumulated depreciation for cost for reporting currency
+  desc_source: community
+- name: CURFIGS_REVAMOUNIN
+  type: float
+  nullable: true
+- name: CURFIGS_REVAMOUNOUT
+  type: float
+  nullable: true
+- name: VATPOSTED
+  type: float
+  nullable: true
+  desc_tr: Muhasebeleşmiş KDV
+  desc_en: VAT that posted to general ledger
+  desc_source: community
+- name: DACCFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman muhasebe işareti
+  desc_en: Depreciation posted flag
+  desc_source: community
+- name: RACCFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Değerleme muhasebeleştirme işareti
+  desc_en: Revaluation posted flag
+  desc_source: community
+- name: VACCFLAG
+  type: smallint
+  nullable: true
+  desc_tr: KDV muhasebeleştirme işareti
+  desc_en: VAT posted flag
+  desc_source: community
+- name: CALCMON
+  type: smallint
+  nullable: true
+  desc_tr: Hesaplanan dönem sonu
+  desc_en: Calculated end of period
+  desc_source: community
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+  references:
+  - table: L_EMFICHE
+    field: LOGICALREF
+    source: community
+- name: LOCFIGS2_PERDREVAL
+  type: float
+  nullable: true
+  desc_tr: Periyodik aktif değerleme
+  desc_en: Periodic active revaluation
+  desc_source: community
+- name: LOCFIGS2_PERDACCDEPRRV
+  type: float
+  nullable: true
+  desc_tr: Periyodik birikmiş amortisman değerlemesi
+  desc_en: Periodic accumulated depreciation reveluation
+  desc_source: community
+- name: LOCFIGS2_PERDDEPR
+  type: float
+  nullable: true
+  desc_tr: Periyodik amortisman
+  desc_en: Periodic depreciation
+  desc_source: community
+- name: CURFIGS2_PERDREVAL
+  type: float
+  nullable: true
+  desc_tr: Periyodik aktif değerleme (RD)
+  desc_en: Periodic active revaluation (reporting currency)
+  desc_source: community
+- name: CURFIGS2_PERDACCDEPRRV
+  type: float
+  nullable: true
+  desc_tr: Periyodik birikmiş amortisman değerlemesi (RD)
+  desc_en: Periodic accumulated depreciation reveluation (reporting currency)
+  desc_source: community
+- name: CURFIGS2_PERDDEPR
+  type: float
+  nullable: true
+  desc_tr: Periyodik amortisman (RD)
+  desc_en: Periodic depreciation (reporting currency)
+  desc_source: community
+- name: INFIDX
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi
+  desc_en: Inflation index
+  desc_source: community
+- name: CLOSED
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman tablosu kapama
+  desc_en: Depreciation table closing line
+  desc_source: community
+- name: FAEXPITEMREF
+  type: int
+  nullable: true
+- name: FAEXPTYPE
+  type: smallint
+  nullable: true
+- name: PRODAMOUNT
+  type: float
+  nullable: true
+- name: CUTDEPRAMNT
+  type: float
+  nullable: true
+- name: STOPPED
+  type: smallint
+  nullable: true
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: ALLOCATEALL
+  type: smallint
+  nullable: true
+- name: SKIPDEPR
+  type: smallint
+  nullable: true
+- name: CURFIGS2_PERDDEPRKKEG
+  type: float
+  nullable: true
+  desc_tr: Periyodik amortisman KKEG tutarı (raporlama dövizi)
+  desc_en: Periodic depreciation non-deductible expense amount (reporting currency)
+  desc_source: curated
+- name: LOCFIGS2_PERDDEPRKKEG
+  type: float
+  nullable: true
+- name: CURFIGS2_REVFUND
+  type: float
+  nullable: true
+  desc_tr: Yeniden değerleme fonu (raporlama dövizi)
+  desc_en: Revaluation fund (reporting currency)
+  desc_source: curated
+- name: REVPRICEIDXDATE
+  type: datetime
+  nullable: true
+- name: REVACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Yeniden değerleme muhasebe fişi referansı
+  desc_en: Revaluation accounting voucher reference
+  desc_source: curated
+- name: LOCFIGS_NETVALRV
+  type: float
+  nullable: true
+- name: CURFIGS_NETVALRV
+  type: float
+  nullable: true
+  desc_tr: Değerleme sonrası net değer (raporlama dövizi)
+  desc_en: Net value after revaluation (reporting currency)
+  desc_source: curated
+- name: LOCFIGS2_REVFUND
+  type: float
+  nullable: true
+- name: PERDINFCORRECT
+  type: float
+  nullable: true
+- name: INFREVRATE
+  type: float
+  nullable: true
+- name: PERDINFCORRECTCALC
+  type: smallint
+  nullable: true
+- name: PERDACCDEPRCORRECT
+  type: float
+  nullable: true
+- name: REVCALCTYPE
+  type: smallint
+  nullable: true
+- name: LOCFIGS_NETFAVAL
+  type: float
+  nullable: true
+- name: LOCFIGS_TOTCOST
+  type: float
+  nullable: true
+- name: CURFIGS_NETFAVAL
+  type: float
+  nullable: true
+  desc_tr: Net sabit kıymet değeri (raporlama dövizi)
+  desc_en: Net fixed asset value (reporting currency)
+  desc_source: curated
+- name: CURFIGS_TOTCOST
+  type: float
+  nullable: true
+  desc_tr: Toplam maliyet (raporlama dövizi)
+  desc_en: Total cost (reporting currency)
+  desc_source: curated
+- name: PERDACCDEPRCORRECT2
+  type: float
+  nullable: true
+indexes:
+- name: I021_FAYEAR_I1
+  unique: true
+  primary: true
+  keys:
+  - LREF
+- name: I021_FAYEAR_I2
+  unique: false
+  primary: false
+  keys:
+  - TABLETY
+  - FREGREF
+  - YEAR_

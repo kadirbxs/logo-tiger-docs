@@ -1,0 +1,990 @@
+table: LG_XXX_DISPLINE
+short: DISPLINE
+level: firm
+desc_tr: İş emirleri
+desc_en: Work orders
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: BOMLEVEL
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi seviyesi
+  desc_en: Bill of material level
+  desc_source: community
+- name: REVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of material revision reference
+  desc_source: community
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: varchar(25)
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: ROUTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rota satırı referansı
+  desc_en: Production route line reference
+  desc_source: community
+  references:
+  - table: L_RTNGLINE
+    field: LOGICALREF
+    source: community
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: QCOPOK
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol sonucu uygun
+  desc_en: Inspection result suitable
+  desc_source: community
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+  references:
+  - table: L_OPRTREQ
+    field: LOGICALREF
+    source: community
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: WSDAILYOPTIME
+  type: float
+  nullable: true
+  desc_tr: İş istasyonu günlük çalışma saati
+  desc_en: Workstation daily work hour
+  desc_source: community
+- name: WSWORKINGDAYS
+  type: smallint
+  nullable: true
+  desc_tr: İş istasyonu çalışma günleri
+  desc_en: Workstation working days
+  desc_source: community
+- name: SCHEDULED
+  type: smallint
+  nullable: true
+  desc_tr: Çizelgelenen
+  desc_en: Scheduled
+  desc_source: community
+- name: RELEASED
+  type: smallint
+  nullable: true
+  desc_tr: Serbest bırakılmış
+  desc_en: Released
+  desc_source: community
+- name: SETUPTIME
+  type: int
+  nullable: true
+  desc_tr: Kurulum süresi
+  desc_en: Setup duration
+  desc_source: curated
+- name: QUEUETIME
+  type: int
+  nullable: true
+  desc_tr: Kuyruk süresi
+  desc_en: Duration in queue
+  desc_source: community
+- name: RUNBATCH
+  type: float
+  nullable: true
+  desc_tr: İşlem partisi
+  desc_en: Operation batch
+  desc_source: community
+- name: RUNTIME
+  type: int
+  nullable: true
+  desc_tr: İşlem süresi
+  desc_en: Operation duration
+  desc_source: community
+- name: MOVEBATCH
+  type: float
+  nullable: true
+  desc_tr: Taşıma partisi
+  desc_en: Transport batch
+  desc_source: community
+- name: MOVETIME
+  type: int
+  nullable: true
+  desc_tr: Taşıma süresi
+  desc_en: Transport duration
+  desc_source: community
+- name: INSPTIME
+  type: int
+  nullable: true
+  desc_tr: Kontrol zamanı
+  desc_en: Control time
+  desc_source: community
+- name: HEADTIME
+  type: int
+  nullable: true
+  desc_tr: Operasyon öncesi bekleme süresi
+  desc_en: Waiting duration before operation
+  desc_source: community
+- name: TAILTIME
+  type: int
+  nullable: true
+  desc_tr: Operasyon sonrası bekleme süresi
+  desc_en: Waiting duration after operation
+  desc_source: community
+- name: OPBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Planlanan işlem başlangıç tarihi
+  desc_en: Planned operation start date
+  desc_source: community
+- name: OPBEGTIME
+  type: int
+  nullable: true
+  desc_tr: Planlanan işlem başlangıç zamanı
+  desc_en: Planned operation start time
+  desc_source: community
+- name: OPDUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Planlanan işlem bitiş tarihi
+  desc_en: Planned operation end date
+  desc_source: community
+- name: OPDUETIME
+  type: int
+  nullable: true
+  desc_tr: Planlanan işlem bitiş zamanı
+  desc_en: Planned operation end time
+  desc_source: community
+- name: PLNDURATION
+  type: float
+  nullable: true
+  desc_tr: Planlanan süre
+  desc_en: Planned duration
+  desc_source: community
+- name: ACTBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Gerçekleşen işlem başlangıç tarihi
+  desc_en: Actual operation start date
+  desc_source: community
+- name: ACTBEGTIME
+  type: int
+  nullable: true
+  desc_tr: Gerçekleşen işlem başlangıç zamanı
+  desc_en: Actual operation start time
+  desc_source: community
+- name: ACTDUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Gerçekleşen işlem bitiş tarihi
+  desc_en: Actual operation end date
+  desc_source: community
+- name: ACTDUETIME
+  type: int
+  nullable: true
+  desc_tr: Gerçekleşen işlem bitiş zamanı
+  desc_en: Actual operation end time
+  desc_source: community
+- name: ACTDURATION
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen süre
+  desc_en: Actual duration
+  desc_source: community
+- name: LINESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Satır durumu
+  desc_en: Line status
+  desc_source: community
+- name: STDMATERIALCOST
+  type: float
+  nullable: true
+  desc_tr: Standart malzeme maliyeti
+  desc_en: Standard material cost
+  desc_source: community
+- name: STDEQUIPTCOST
+  type: float
+  nullable: true
+  desc_tr: Standart araç maliyeti
+  desc_en: Standard tool cost
+  desc_source: community
+- name: STDWSCOST
+  type: float
+  nullable: true
+  desc_tr: Standart iş istasyonu maliyeti
+  desc_en: Standard workstation cost
+  desc_source: community
+- name: STDLABORCOST
+  type: float
+  nullable: true
+  desc_tr: Standart işgücü maliyeti
+  desc_en: Standard labor cost
+  desc_source: community
+- name: STDOVERHCOST
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı
+  desc_en: Standard overhead share
+  desc_source: community
+- name: STDTOTALCOST
+  type: float
+  nullable: true
+  desc_tr: Standart toplam maliyet
+  desc_en: Standard total cost
+  desc_source: community
+- name: STDMATERIALRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart malzeme maliyeti
+  desc_en: Reporting currency standard material cost
+  desc_source: community
+- name: STDEQUIPTRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart araç maliyeti
+  desc_en: Reporting currency standard tool cost
+  desc_source: community
+- name: STDWSRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart iş istasyonu maliyeti
+  desc_en: Reporting currency standard workstation cost
+  desc_source: community
+- name: STDLABORRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart işgücü maliyeti
+  desc_en: Reporting currency standard labor cost
+  desc_source: community
+- name: STDOVERHRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart genel gider payı
+  desc_en: Reporting currency standard overhead share
+  desc_source: community
+- name: STDTOTALRPCOST
+  type: float
+  nullable: true
+  desc_tr: RD standart toplam maliyet
+  desc_en: Reporting currency standard total cost
+  desc_source: community
+- name: ACTMATERIALCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen malzeme maliyeti
+  desc_en: Actual material cost
+  desc_source: community
+- name: ACTEQUIPTCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen araç maliyeti
+  desc_en: Actual tool cost
+  desc_source: community
+- name: ACTWSCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen iş istasyonu maliyeti
+  desc_en: Actual workstation cost
+  desc_source: community
+- name: ACTLABORCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen çalışan maliyeti
+  desc_en: Actual labor cost
+  desc_source: community
+- name: ACTOVERHCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen genel gider payı
+  desc_en: Actual overhead share
+  desc_source: community
+- name: ACTTOTALCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen toplam maliyet
+  desc_en: Actual total cost
+  desc_source: community
+- name: ACTMATERIALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen malzeme maliyeti
+  desc_en: Reporting currency actual material cost
+  desc_source: community
+- name: ACTEQUIPTRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen araç maliyeti
+  desc_en: Reporting currency actual tool cost
+  desc_source: community
+- name: ACTWSRPCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen iş istasyonu maliyeti (raporlama dövizi)
+  desc_en: Actual workstation cost (reporting currency)
+  desc_source: curated
+- name: ACTLABORRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen işgücü maliyeti
+  desc_en: Reporting currency actual labor cost
+  desc_source: community
+- name: ACTOVERHRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen genel gider payı
+  desc_en: Reporting currency actual overhead share
+  desc_source: community
+- name: ACTTOTALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen toplam maliyet
+  desc_en: Reporting currency actual total cost
+  desc_source: community
+- name: STDOVHDFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider formülü
+  desc_en: Standard overhead formula
+  desc_source: community
+- name: STDOVHDRPFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: RD standart genel gider formülü
+  desc_en: Reporting currency standard overhead formula
+  desc_source: community
+- name: ACTOVHDFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Gerçekleşen genel gider formülü
+  desc_en: Actual overhead formula
+  desc_source: community
+- name: ACTOVHDRPFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Raporlama dövizi gerçekleşen genel gider formülü
+  desc_en: Reporting currency actual overhead formula
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: OPWSBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: İş istasyonu başlangıç tarihi
+  desc_en: Workstation start date
+  desc_source: community
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: STPDURATION
+  type: float
+  nullable: true
+  desc_tr: Durma süresi
+  desc_en: Stop duration
+  desc_source: community
+- name: STPCOSTDURATION
+  type: float
+  nullable: true
+  desc_tr: Maliyeti etkileyen durma süresi
+  desc_en: Cost-affecting stop duration
+  desc_source: curated
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: DOCOUNTING
+  type: smallint
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: UFRSMATERIALCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS malzeme maliyeti
+  desc_en: IFRS material cost
+  desc_source: curated
+- name: UFRSEQUIPTCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS araç maliyeti
+  desc_en: IFRS tool cost
+  desc_source: curated
+- name: UFRSWSCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS iş istasyonu maliyeti
+  desc_en: IFRS workstation cost
+  desc_source: curated
+- name: UFRSLABORCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS işgücü maliyeti
+  desc_en: IFRS labor cost
+  desc_source: curated
+- name: UFRSOVERHCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS genel gider payı
+  desc_en: IFRS overhead share
+  desc_source: curated
+- name: UFRSTOTALCOST
+  type: float
+  nullable: true
+  desc_tr: UFRS toplam maliyet
+  desc_en: IFRS total cost
+  desc_source: curated
+- name: UFRSMATERIALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS malzeme maliyeti
+  desc_en: IFRS material cost in reporting currency
+  desc_source: curated
+- name: UFRSEQUIPTRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS araç maliyeti
+  desc_en: IFRS tool cost in reporting currency
+  desc_source: curated
+- name: UFRSWSRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS iş istasyonu maliyeti
+  desc_en: IFRS workstation cost in reporting currency
+  desc_source: curated
+- name: UFRSLABORRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS işgücü maliyeti
+  desc_en: IFRS labor cost in reporting currency
+  desc_source: curated
+- name: UFRSOVERHRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS genel gider payı
+  desc_en: IFRS overhead share in reporting currency
+  desc_source: curated
+- name: UFRSTOTALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden UFRS toplam maliyet
+  desc_en: IFRS total cost in reporting currency
+  desc_source: curated
+- name: STDOVERHCOSTG1
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 1
+  desc_en: Standard overhead share 1
+  desc_source: curated
+- name: STDOVERHCOSTG2
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 2
+  desc_en: Standard overhead share 2
+  desc_source: curated
+- name: STDOVERHCOSTG3
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 3
+  desc_en: Standard overhead share 3
+  desc_source: curated
+- name: STDOVERHCOSTG4
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 4
+  desc_en: Standard overhead share 4
+  desc_source: curated
+- name: STDOVERHCOSTG5
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 5
+  desc_en: Standard overhead share 5
+  desc_source: curated
+- name: STDOVERHCOSTG6
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 6
+  desc_en: Standard overhead share 6
+  desc_source: curated
+- name: STDOVERHCOSTG7
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 7
+  desc_en: Standard overhead share 7
+  desc_source: curated
+- name: STDOVERHCOSTG8
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 8
+  desc_en: Standard overhead share 8
+  desc_source: curated
+- name: STDOVERHCOSTG9
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 9
+  desc_en: Standard overhead share 9
+  desc_source: curated
+- name: STDOVERHCOSTG10
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 10
+  desc_en: Standard overhead share 10
+  desc_source: curated
+- name: STDOVERHRPCOSTG1
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 1 (raporlama dövizi)
+  desc_en: Standard overhead share 1 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG2
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 2 (raporlama dövizi)
+  desc_en: Standard overhead share 2 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG3
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 3 (raporlama dövizi)
+  desc_en: Standard overhead share 3 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG4
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 4 (raporlama dövizi)
+  desc_en: Standard overhead share 4 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG5
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 5 (raporlama dövizi)
+  desc_en: Standard overhead share 5 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG6
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 6 (raporlama dövizi)
+  desc_en: Standard overhead share 6 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG7
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 7 (raporlama dövizi)
+  desc_en: Standard overhead share 7 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG8
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 8 (raporlama dövizi)
+  desc_en: Standard overhead share 8 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG9
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 9 (raporlama dövizi)
+  desc_en: Standard overhead share 9 (reporting currency)
+  desc_source: curated
+- name: STDOVERHRPCOSTG10
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider payı 10 (raporlama dövizi)
+  desc_en: Standard overhead share 10 (reporting currency)
+  desc_source: curated
+- name: ACTOVERHCOSTG1
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG2
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG3
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG4
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG5
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG6
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG7
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG8
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG9
+  type: float
+  nullable: true
+- name: ACTOVERHCOSTG10
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG1
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG2
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG3
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG4
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG5
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG6
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG7
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG8
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG9
+  type: float
+  nullable: true
+- name: ACTOVERHRPCOSTG10
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG1
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG2
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG3
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG4
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG5
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG6
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG7
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG8
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG9
+  type: float
+  nullable: true
+- name: UFRSOVERHCOSTG10
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG1
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG2
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG3
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG4
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG5
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG6
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG7
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG8
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG9
+  type: float
+  nullable: true
+- name: UFRSOVERHRPCOSTG10
+  type: float
+  nullable: true
+- name: ROLLUPMATERIALCOST
+  type: float
+  nullable: true
+- name: ROLLUPEQUIPTCOST
+  type: float
+  nullable: true
+- name: ROLLUPWSCOST
+  type: float
+  nullable: true
+- name: ROLLUPLABORCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOST
+  type: float
+  nullable: true
+- name: ROLLUPTOTALCOST
+  type: float
+  nullable: true
+- name: ROLLUPMATERIALRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPEQUIPTRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPWSRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPLABORRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPTOTALRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG1
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG2
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG3
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG4
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG5
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG6
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG7
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG8
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG9
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG10
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG1
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG2
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG3
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG4
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG5
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG6
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG7
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG8
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG9
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG10
+  type: float
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: WAITBATCH
+  type: float
+  nullable: true
+- name: WAITTIME
+  type: int
+  nullable: true
+- name: PRODORDTYP
+  type: smallint
+  nullable: true
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: MANUELEDIT
+  type: smallint
+  nullable: true
+- name: REWORK
+  type: smallint
+  nullable: true
+  desc_tr: Yeniden çalışılabilir
+  desc_en: Reworkable
+  desc_source: curated
+- name: PARTING
+  type: smallint
+  nullable: true
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: ENTRYTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_DISPLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISPLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - LINENO_
+- name: I021_DISPLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - WSREF
+- name: I021_DISPLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - ROUTLINEREF
+- name: I021_DISPLINE_I5
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - OPBEGDATE
+  - OPBEGTIME
+  - LINENO_

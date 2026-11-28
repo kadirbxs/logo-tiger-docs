@@ -1,0 +1,119 @@
+<#
+.SYNOPSIS
+  Kod anlamlarini fisler arasi baglantilarla capraz dogrulayan SALT-OKUNUR sorgular.
+
+.DESCRIPTION
+  Her sorgu iki tabloyu REF uzerinden birlestirip kod ciftlerini sayar
+  (ornek: irsaliye TRCODE x bagli fatura TRCODE). Sayilar kova halinde yazilir.
+  Cikti yalnizca yerelde kalir (extract/raw, gitignore). Serbest metin veri cikmaz.
+
+.EXAMPLE
+  $env:LOGO_SQL_PASSWORD = '...'
+  .\verify_codes.ps1 -Server "SQLSRV01" -Database "TIGER3" -Firm 1 -Period 1 -SqlUser "rapor"
+#>
+param(
+  [Parameter(Mandatory=$true)][string]$Server,
+  [Parameter(Mandatory=$true)][string]$Database,
+  [Parameter(Mandatory=$true)][int]$Firm,
+  [Parameter(Mandatory=$true)][int]$Period,
+  [string]$SqlUser,
+  [string]$OutFile = (Join-Path $PSScriptRoot 'raw\05_code_links.json'),
+  [int]$QueryTimeoutSec = 0
+)
+
+$ErrorActionPreference = 'Stop'
+$F = '{0:D3}' -f $Firm
+$P = '{0:D2}' -f $Period
+$FP = "LG_${F}_"          # firma tablolari
+$PP = "LG_${F}_${P}_"     # donem tablolari
+
+$csb = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+$csb['Data Source'] = $Server
+$csb['Initial Catalog'] = $Database
+$csb['Application Name'] = 'logo-tiger-docs-verify'
+try { $csb['ApplicationIntent'] = 'ReadOnly' } catch { }
+try { $csb['TrustServerCertificate'] = $true } catch { }
+if ($SqlUser) {
+  $csb['User ID'] = $SqlUser
+  if ($env:LOGO_SQL_PASSWORD) { $csb['Password'] = $env:LOGO_SQL_PASSWORD }
+  else { $cred = Get-Credential -UserName $SqlUser -Message 'SQL Server parolasi'; $csb['Password'] = $cred.GetNetworkCredential().Password }
+} else { $csb['Integrated Security'] = $true }
+$conn = New-Object System.Data.SqlClient.SqlConnection $csb.ConnectionString
+$conn.Open()
+
+function Get-Bucket([long]$n) {
+  if ($n -le 0) { return '0' }; if ($n -lt 10) { return '1-9' }; if ($n -lt 100) { return '10-99' }
+  if ($n -lt 1000) { return '100-999' }; if ($n -lt 100000) { return '1K-99K' }; return '100K+'
+}
+
+function Invoke-Count([string]$sql) {
+  $cmd = $conn.CreateCommand()
+  $cmd.CommandTimeout = $QueryTimeoutSec
+  $cmd.CommandText = "SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED; SET NOCOUNT ON;`n" + $sql
+  $da = New-Object System.Data.SqlClient.SqlDataAdapter $cmd
+  $dt = New-Object System.Data.DataTable
+  [void]$da.Fill($dt)
+  $rows = New-Object System.Collections.Generic.List[object]
+  foreach ($r in $dt.Rows) {
+    $o = [ordered]@{}
+    foreach ($c in $dt.Columns) {
+      if ($c.ColumnName -eq 'N') { continue }
+      $v = $r[$c.ColumnName]; if ($v -is [System.DBNull]) { $v = $null }; $o[$c.ColumnName] = $v
+    }
+    $o['bucket'] = Get-Bucket ([long]$r['N'])
+    $rows.Add([pscustomobject]$o)
+  }
+  return ,$rows
+}
+
+# Her sorgu: kod sutunlari + N (COUNT). N cikti yazilirken kovaya cevrilir.
+$Q = [ordered]@{
+  'stfiche_x_invoice' = "SELECT s.TRCODE AS ST_TRCODE, s.IOCODE AS ST_IOCODE, i.TRCODE AS INV_TRCODE, i.GRPCODE AS INV_GRPCODE, COUNT(*) N FROM ${PP}STFICHE s WITH (NOLOCK) JOIN ${PP}INVOICE i WITH (NOLOCK) ON i.LOGICALREF = s.INVOICEREF GROUP BY s.TRCODE, s.IOCODE, i.TRCODE, i.GRPCODE"
+  'stline_x_invoice' = "SELECT l.TRCODE AS STL_TRCODE, l.LINETYPE, i.TRCODE AS INV_TRCODE, COUNT(*) N FROM ${PP}STLINE l WITH (NOLOCK) JOIN ${PP}INVOICE i WITH (NOLOCK) ON i.LOGICALREF = l.INVOICEREF GROUP BY l.TRCODE, l.LINETYPE, i.TRCODE"
+  'stline_x_stfiche' = "SELECT l.TRCODE AS STL_TRCODE, l.IOCODE AS STL_IOCODE, s.TRCODE AS ST_TRCODE, s.IOCODE AS ST_IOCODE, COUNT(*) N FROM ${PP}STLINE l WITH (NOLOCK) JOIN ${PP}STFICHE s WITH (NOLOCK) ON s.LOGICALREF = l.STFICHEREF GROUP BY l.TRCODE, l.IOCODE, s.TRCODE, s.IOCODE"
+  'stline_x_orfline' = "SELECT l.TRCODE AS STL_TRCODE, o.TRCODE AS ORF_TRCODE, COUNT(*) N FROM ${PP}STLINE l WITH (NOLOCK) JOIN ${PP}ORFLINE o WITH (NOLOCK) ON o.LOGICALREF = l.ORDTRANSREF WHERE l.ORDTRANSREF > 0 GROUP BY l.TRCODE, o.TRCODE"
+  'stline_linetype_card' = "SELECT l.LINETYPE, CASE WHEN it.LOGICALREF IS NOT NULL THEN 1 ELSE 0 END AS IN_ITEMS, it.CARDTYPE AS ITEM_CARDTYPE, CASE WHEN sv.LOGICALREF IS NOT NULL THEN 1 ELSE 0 END AS IN_SRVCARD, sv.CARDTYPE AS SRV_CARDTYPE, CASE WHEN l.STOCKREF = 0 THEN 1 ELSE 0 END AS STOCKREF_ZERO, COUNT(*) N FROM ${PP}STLINE l WITH (NOLOCK) LEFT JOIN ${FP}ITEMS it WITH (NOLOCK) ON it.LOGICALREF = l.STOCKREF AND l.LINETYPE NOT IN (4) LEFT JOIN ${FP}SRVCARD sv WITH (NOLOCK) ON sv.LOGICALREF = l.STOCKREF AND l.LINETYPE = 4 GROUP BY l.LINETYPE, CASE WHEN it.LOGICALREF IS NOT NULL THEN 1 ELSE 0 END, it.CARDTYPE, CASE WHEN sv.LOGICALREF IS NOT NULL THEN 1 ELSE 0 END, sv.CARDTYPE, CASE WHEN l.STOCKREF = 0 THEN 1 ELSE 0 END"
+  'srvcard_x_invoice' = "SELECT sv.CARDTYPE AS SRV_CARDTYPE, i.GRPCODE AS INV_GRPCODE, i.TRCODE AS INV_TRCODE, COUNT(*) N FROM ${PP}STLINE l WITH (NOLOCK) JOIN ${FP}SRVCARD sv WITH (NOLOCK) ON sv.LOGICALREF = l.STOCKREF JOIN ${PP}INVOICE i WITH (NOLOCK) ON i.LOGICALREF = l.INVOICEREF WHERE l.LINETYPE = 4 GROUP BY sv.CARDTYPE, i.GRPCODE, i.TRCODE"
+  'clfline_x_invoice' = "SELECT c.TRCODE AS CL_TRCODE, c.SIGN AS CL_SIGN, i.TRCODE AS INV_TRCODE, COUNT(*) N FROM ${PP}CLFLINE c WITH (NOLOCK) LEFT JOIN ${PP}INVOICE i WITH (NOLOCK) ON i.LOGICALREF = c.SOURCEFREF WHERE c.MODULENR = 4 GROUP BY c.TRCODE, c.SIGN, i.TRCODE"
+  'clfline_x_clfiche' = "SELECT c.TRCODE AS CL_TRCODE, c.SIGN AS CL_SIGN, f.TRCODE AS CLF_TRCODE, COUNT(*) N FROM ${PP}CLFLINE c WITH (NOLOCK) LEFT JOIN ${PP}CLFICHE f WITH (NOLOCK) ON f.LOGICALREF = c.SOURCEFREF WHERE c.MODULENR = 5 GROUP BY c.TRCODE, c.SIGN, f.TRCODE"
+  'clfline_x_bnfline' = "SELECT c.TRCODE AS CL_TRCODE, c.SIGN AS CL_SIGN, b.TRCODE AS BNL_TRCODE, b.SIGN AS BNL_SIGN, bf.TRCODE AS BNF_TRCODE, COUNT(*) N FROM ${PP}CLFLINE c WITH (NOLOCK) LEFT JOIN ${PP}BNFLINE b WITH (NOLOCK) ON b.LOGICALREF = c.SOURCEFREF LEFT JOIN ${PP}BNFICHE bf WITH (NOLOCK) ON bf.LOGICALREF = b.SOURCEFREF WHERE c.MODULENR = 7 GROUP BY c.TRCODE, c.SIGN, b.TRCODE, b.SIGN, bf.TRCODE"
+  'clfline_x_kslines' = "SELECT c.TRCODE AS CL_TRCODE, c.SIGN AS CL_SIGN, k.TRCODE AS KS_TRCODE, k.SIGN AS KS_SIGN, COUNT(*) N FROM ${PP}CLFLINE c WITH (NOLOCK) LEFT JOIN ${PP}KSLINES k WITH (NOLOCK) ON k.LOGICALREF = c.SOURCEFREF WHERE c.MODULENR = 10 GROUP BY c.TRCODE, c.SIGN, k.TRCODE, k.SIGN"
+  'clfline_x_csroll' = "SELECT c.TRCODE AS CL_TRCODE, c.SIGN AS CL_SIGN, r.TRCODE AS CSR_TRCODE, COUNT(*) N FROM ${PP}CLFLINE c WITH (NOLOCK) LEFT JOIN ${PP}CSROLL r WITH (NOLOCK) ON r.LOGICALREF = c.SOURCEFREF WHERE c.MODULENR = 6 GROUP BY c.TRCODE, c.SIGN, r.TRCODE"
+  'bnfline_x_bnfiche' = "SELECT b.MODULENR AS BNL_MODULENR, b.TRCODE AS BNL_TRCODE, b.SIGN AS BNL_SIGN, bf.TRCODE AS BNF_TRCODE, COUNT(*) N FROM ${PP}BNFLINE b WITH (NOLOCK) LEFT JOIN ${PP}BNFICHE bf WITH (NOLOCK) ON bf.LOGICALREF = b.SOURCEFREF GROUP BY b.MODULENR, b.TRCODE, b.SIGN, bf.TRCODE"
+  'bnfline_x_kslines' = "SELECT b.TRCODE AS BNL_TRCODE, b.SIGN AS BNL_SIGN, k.TRCODE AS KS_TRCODE, k.SIGN AS KS_SIGN, COUNT(*) N FROM ${PP}BNFLINE b WITH (NOLOCK) JOIN ${PP}KSLINES k WITH (NOLOCK) ON k.LOGICALREF = b.SOURCEFREF WHERE b.MODULENR = 10 GROUP BY b.TRCODE, b.SIGN, k.TRCODE, k.SIGN"
+  'bnfline_x_csroll' = "SELECT b.MODULENR AS BNL_MODULENR, b.TRCODE AS BNL_TRCODE, b.SIGN AS BNL_SIGN, r.TRCODE AS CSR_TRCODE, COUNT(*) N FROM ${PP}BNFLINE b WITH (NOLOCK) JOIN ${PP}CSROLL r WITH (NOLOCK) ON r.LOGICALREF = b.SOURCEFREF WHERE b.MODULENR NOT IN (7, 10) GROUP BY b.MODULENR, b.TRCODE, b.SIGN, r.TRCODE"
+  'bnfline_clfline_link' = "SELECT b.MODULENR AS BNL_MODULENR, b.TRCODE AS BNL_TRCODE, b.SIGN AS BNL_SIGN, c.TRCODE AS CL_TRCODE, c.MODULENR AS CL_MODULENR, COUNT(*) N FROM ${PP}BNFLINE b WITH (NOLOCK) LEFT JOIN ${PP}CLFLINE c WITH (NOLOCK) ON c.LOGICALREF = b.CLFLINEREF AND b.CLFLINEREF > 0 GROUP BY b.MODULENR, b.TRCODE, b.SIGN, c.TRCODE, c.MODULENR"
+  'kslines_x_invoice' = "SELECT k.TRCODE AS KS_TRCODE, k.SIGN AS KS_SIGN, i.TRCODE AS INV_TRCODE, COUNT(*) N FROM ${PP}INVOICE i WITH (NOLOCK) JOIN ${PP}KSLINES k WITH (NOLOCK) ON k.LOGICALREF = i.KASTRANSREF WHERE i.KASTRANSREF > 0 GROUP BY k.TRCODE, k.SIGN, i.TRCODE"
+  'kslines_x_csroll' = "SELECT k.TRCODE AS KS_TRCODE, k.SIGN AS KS_SIGN, r.TRCODE AS CSR_TRCODE, COUNT(*) N FROM ${PP}CSROLL r WITH (NOLOCK) JOIN ${PP}KSLINES k WITH (NOLOCK) ON k.LOGICALREF = r.CASHTRANSREF WHERE r.CASHTRANSREF > 0 GROUP BY k.TRCODE, k.SIGN, r.TRCODE"
+  'kslines_cardref' = "SELECT k.TRCODE AS KS_TRCODE, k.SIGN AS KS_SIGN, CASE WHEN k.CARDREF > 0 THEN 1 ELSE 0 END AS HAS_CARD, CASE WHEN k.VCARDREF > 0 THEN 1 ELSE 0 END AS HAS_VCARD, CASE WHEN k.TRANSREF > 0 THEN 1 ELSE 0 END AS HAS_TRANS, COUNT(*) N FROM ${PP}KSLINES k WITH (NOLOCK) GROUP BY k.TRCODE, k.SIGN, CASE WHEN k.CARDREF > 0 THEN 1 ELSE 0 END, CASE WHEN k.VCARDREF > 0 THEN 1 ELSE 0 END, CASE WHEN k.TRANSREF > 0 THEN 1 ELSE 0 END"
+  'kslines_transref_pair' = "SELECT a.TRCODE AS KS_TRCODE, a.SIGN AS KS_SIGN, b.TRCODE AS PAIR_TRCODE, b.SIGN AS PAIR_SIGN, COUNT(*) N FROM ${PP}KSLINES a WITH (NOLOCK) JOIN ${PP}KSLINES b WITH (NOLOCK) ON b.LOGICALREF = a.TRANSREF WHERE a.TRANSREF > 0 GROUP BY a.TRCODE, a.SIGN, b.TRCODE, b.SIGN"
+  'csroll_x_cstrans' = "SELECT r.TRCODE AS CSR_TRCODE, cs.DOC, t.STATNO, CASE WHEN r.CARDREF > 0 THEN 1 ELSE 0 END AS HAS_CL, COUNT(*) N FROM ${PP}CSROLL r WITH (NOLOCK) JOIN ${PP}CSTRANS t WITH (NOLOCK) ON t.ROLLREF = r.LOGICALREF JOIN ${PP}CSCARD cs WITH (NOLOCK) ON cs.LOGICALREF = t.CSREF GROUP BY r.TRCODE, cs.DOC, t.STATNO, CASE WHEN r.CARDREF > 0 THEN 1 ELSE 0 END"
+  'cstrans_trcode' = "SELECT t.TRCODE AS CST_TRCODE, t.STATNO, r.TRCODE AS CSR_TRCODE, COUNT(*) N FROM ${PP}CSTRANS t WITH (NOLOCK) LEFT JOIN ${PP}CSROLL r WITH (NOLOCK) ON r.LOGICALREF = t.ROLLREF GROUP BY t.TRCODE, t.STATNO, r.TRCODE"
+  'paytrans_x_source' = "SELECT p.MODULENR, p.TRCODE AS PT_TRCODE, p.SIGN AS PT_SIGN, COALESCE(i.TRCODE, cf.TRCODE, bf.TRCODE, k.TRCODE, r.TRCODE) AS SRC_TRCODE, COUNT(*) N FROM ${PP}PAYTRANS p WITH (NOLOCK) LEFT JOIN ${PP}INVOICE i WITH (NOLOCK) ON p.MODULENR = 4 AND i.LOGICALREF = p.FICHEREF LEFT JOIN ${PP}CLFICHE cf WITH (NOLOCK) ON p.MODULENR = 5 AND cf.LOGICALREF = p.FICHEREF LEFT JOIN ${PP}BNFICHE bf WITH (NOLOCK) ON p.MODULENR = 7 AND bf.LOGICALREF = p.FICHEREF LEFT JOIN ${PP}KSLINES k WITH (NOLOCK) ON p.MODULENR = 10 AND k.LOGICALREF = p.FICHEREF LEFT JOIN ${PP}CSROLL r WITH (NOLOCK) ON p.MODULENR = 6 AND r.LOGICALREF = p.FICHEREF GROUP BY p.MODULENR, p.TRCODE, p.SIGN, COALESCE(i.TRCODE, cf.TRCODE, bf.TRCODE, k.TRCODE, r.TRCODE)"
+  'emfiche_x_source' = @"
+SELECT e.MODULENR, e.TRCODE AS EM_TRCODE, x.SRC, x.SRC_CODE, COUNT(*) N
+FROM ${PP}EMFICHE e WITH (NOLOCK)
+LEFT JOIN (
+  SELECT ACCFICHEREF AS R, 'INVOICE' AS SRC, GRPCODE AS SRC_CODE FROM ${PP}INVOICE WITH (NOLOCK) WHERE ACCFICHEREF > 0
+  UNION ALL SELECT ACCFICHEREF, 'STFICHE', GRPCODE FROM ${PP}STFICHE WITH (NOLOCK) WHERE ACCFICHEREF > 0 AND INVOICEREF = 0
+  UNION ALL SELECT ACCFICHEREF, 'CLFICHE', 0 FROM ${PP}CLFICHE WITH (NOLOCK) WHERE ACCFICHEREF > 0
+  UNION ALL SELECT ACCFICHEREF, 'BNFICHE', 0 FROM ${PP}BNFICHE WITH (NOLOCK) WHERE ACCFICHEREF > 0
+  UNION ALL SELECT ACCFICHEREF, 'KSLINES', 0 FROM ${PP}KSLINES WITH (NOLOCK) WHERE ACCFICHEREF > 0
+  UNION ALL SELECT ACCFICHEREF, 'CSROLL', 0 FROM ${PP}CSROLL WITH (NOLOCK) WHERE ACCFICHEREF > 0
+) x ON x.R = e.LOGICALREF
+GROUP BY e.MODULENR, e.TRCODE, x.SRC, x.SRC_CODE
+"@
+  'orfiche_x_lines' = "SELECT f.TRCODE AS ORF_TRCODE, l.TRCODE AS ORL_TRCODE, l.LINETYPE, COUNT(*) N FROM ${PP}ORFICHE f WITH (NOLOCK) JOIN ${PP}ORFLINE l WITH (NOLOCK) ON l.ORDFICHEREF = f.LOGICALREF GROUP BY f.TRCODE, l.TRCODE, l.LINETYPE"
+  'clcard_x_invoice' = "SELECT cl.CARDTYPE, i.GRPCODE AS INV_GRPCODE, COUNT(*) N FROM ${PP}INVOICE i WITH (NOLOCK) JOIN ${FP}CLCARD cl WITH (NOLOCK) ON cl.LOGICALREF = i.CLIENTREF GROUP BY cl.CARDTYPE, i.GRPCODE"
+  'items_cardtype_usage' = "SELECT it.CARDTYPE, CASE WHEN EXISTS (SELECT 1 FROM ${PP}STLINE l WITH (NOLOCK) WHERE l.STOCKREF = it.LOGICALREF AND l.LINETYPE = 0) THEN 1 ELSE 0 END AS USED_IN_STLINE, COUNT(*) N FROM ${FP}ITEMS it WITH (NOLOCK) GROUP BY it.CARDTYPE, CASE WHEN EXISTS (SELECT 1 FROM ${PP}STLINE l WITH (NOLOCK) WHERE l.STOCKREF = it.LOGICALREF AND l.LINETYPE = 0) THEN 1 ELSE 0 END"
+}
+
+$out = [ordered]@{ extracted_at = (Get-Date).ToString('s'); results = [ordered]@{} }
+foreach ($k in $Q.Keys) {
+  Write-Host "  $k"
+  try { $out.results[$k] = Invoke-Count $Q[$k] } catch { $out.results[$k] = "ERR: $($_.Exception.Message)"; Write-Host "    HATA: $($_.Exception.Message)" }
+}
+$conn.Close()
+New-Item -ItemType Directory -Force -Path (Split-Path $OutFile) | Out-Null
+[System.IO.File]::WriteAllText($OutFile, (ConvertTo-Json -InputObject $out -Depth 8 -Compress), (New-Object System.Text.UTF8Encoding $false))
+Write-Host "Bitti -> $OutFile"

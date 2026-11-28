@@ -1,0 +1,112 @@
+table: LG_XXX_OFFFCEXCH
+short: OFFFCEXCH
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: ADDDISCOUNTSX
+  type: float
+  nullable: true
+- name: TOTALDISCOUNTSX
+  type: float
+  nullable: true
+- name: TOTALDISCOUNTEDX
+  type: float
+  nullable: true
+- name: ADDEXPENSESX
+  type: float
+  nullable: true
+- name: TOTALEXPENSESX
+  type: float
+  nullable: true
+- name: DISTEXPENSEX
+  type: float
+  nullable: true
+- name: TOTALDEPOZITOX
+  type: float
+  nullable: true
+- name: TOTALPROMOTIONSX
+  type: float
+  nullable: true
+- name: VATINCGROSSX
+  type: float
+  nullable: true
+- name: TOTALVATX
+  type: float
+  nullable: true
+- name: GROSSTOTALX
+  type: float
+  nullable: true
+- name: TOTALADDTAXX
+  type: float
+  nullable: true
+- name: TOTALEXADDTAXX
+  type: float
+  nullable: true
+- name: BAGKURX
+  type: float
+  nullable: true
+- name: STOPAJX
+  type: float
+  nullable: true
+- name: SSDFX
+  type: float
+  nullable: true
+- name: BORSAX
+  type: float
+  nullable: true
+- name: KOMISYONX
+  type: float
+  nullable: true
+- name: KOMKDVX
+  type: float
+  nullable: true
+- name: EK1X
+  type: float
+  nullable: true
+- name: EK2X
+  type: float
+  nullable: true
+- name: EK3X
+  type: float
+  nullable: true
+- name: EK4X
+  type: float
+  nullable: true
+- name: EK5X
+  type: float
+  nullable: true
+- name: TOTALSERVICESX
+  type: float
+  nullable: true
+- name: ADDEXPENSESVATX
+  type: float
+  nullable: true
+- name: TOTALEXPENSESVATX
+  type: float
+  nullable: true
+indexes:
+- name: I021_OFFFCEXCH_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OFFFCEXCH_I2
+  unique: true
+  primary: false
+  keys:
+  - FICHEREF

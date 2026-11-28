@@ -1,0 +1,58 @@
+table: LG_XXX_BOMPARAM
+short: BOMPARAM
+level: firm
+desc_tr: Reçete parametreleri
+desc_en: Bill of materials parameters
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARAMREF
+  type: int
+  nullable: true
+  desc_tr: Parametre referansı
+  desc_en: Parameter reference
+  desc_source: community
+  references:
+  - table: L_FRMPRDPARAM
+    field: LOGICALREF
+    source: community
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: PARAMDEFAULT
+  type: float
+  nullable: true
+  desc_tr: Ürün reçetesi sabiti öndeğeri
+  desc_en: BOM constants default
+  desc_source: community
+indexes:
+- name: I021_BOMPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BOMPARAM_I2
+  unique: true
+  primary: false
+  keys:
+  - BOMMASTERREF
+  - PARAMREF

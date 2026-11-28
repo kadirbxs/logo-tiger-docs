@@ -1,0 +1,56 @@
+table: LG_XXX_FAYEARSTOP
+short: FAYEARSTOP
+level: firm
+desc_tr: Sabit kıymet amortisman durdurma dönemleri
+desc_en: Fixed asset depreciation suspension periods
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: STARTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: EXPLANATION
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: STOPFORACC
+  type: smallint
+  nullable: true
+- name: STOPFORTAX
+  type: smallint
+  nullable: true
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+indexes:
+- name: I021_FAYEARSTOP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

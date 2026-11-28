@@ -1,0 +1,246 @@
+table: LG_XXX_FATRANS
+short: FATRANS
+level: firm
+desc_tr: Demirbaş zimmet hareketleri
+desc_en: Fixed asset assignment (custody) transactions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PERREF
+  type: int
+  nullable: true
+- name: EMPGRPREF
+  type: int
+  nullable: true
+- name: FAREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: curated
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: SPECODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: FACTORY
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: WAREHOUSE
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: FADEPARTMENT
+  type: varchar(17)
+  nullable: true
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: LASTTRANDATE
+  type: datetime
+  nullable: true
+- name: HAVEDATE
+  type: datetime
+  nullable: true
+- name: PLNDUEDATE
+  type: datetime
+  nullable: true
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: FASTATUS
+  type: smallint
+  nullable: true
+- name: EXP
+  type: varchar(81)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: ISEMPGRP
+  type: smallint
+  nullable: true
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: FATRANSREF
+  type: int
+  nullable: true
+- name: OLDAMNT
+  type: float
+  nullable: true
+- name: GROUPNR
+  type: int
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+indexes:
+- name: I021_FATRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_FATRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - FAREF
+- name: I021_FATRANS_I3
+  unique: false
+  primary: false
+  keys:
+  - PERREF
+- name: I021_FATRANS_I4
+  unique: true
+  primary: false
+  keys:
+  - FICHENO
+- name: I021_FATRANS_I5
+  unique: false
+  primary: false
+  keys:
+  - DATE_
+- name: I021_FATRANS_I6
+  unique: false
+  primary: false
+  keys:
+  - FATRANSREF

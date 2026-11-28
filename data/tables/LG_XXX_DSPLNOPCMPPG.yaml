@@ -1,0 +1,81 @@
+table: LG_XXX_DSPLNOPCMPPG
+short: DSPLNOPCMPPG
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: curated
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: DETLINE
+  type: smallint
+  nullable: true
+  desc_tr: Detay satırı
+  desc_en: Detail line
+  desc_source: curated
+- name: PARENTITEMREF
+  type: int
+  nullable: true
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: CONSUMPAMNT
+  type: float
+  nullable: true
+- name: WASTEAMNT
+  type: float
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_DSPLNOPCMPPG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DSPLNOPCMPPG_I2
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+- name: I021_DSPLNOPCMPPG_I3
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+- name: I021_DSPLNOPCMPPG_I4
+  unique: false
+  primary: false
+  keys:
+  - PARENTITEMREF
+  - LINENO_

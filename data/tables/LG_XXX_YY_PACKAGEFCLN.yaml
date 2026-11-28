@@ -1,0 +1,140 @@
+table: LG_XXX_YY_PACKAGEFCLN
+short: PACKAGEFCLN
+level: period
+desc_tr: Paketleme fişi satırları
+desc_en: Packaging slip lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PACKFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Paket fişi referansı
+  desc_en: Package slip reference
+  desc_source: curated
+- name: DATE_
+  type: int
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: PARENTPACKLNREF
+  type: int
+  nullable: true
+  desc_tr: Üst paket satırı referansı
+  desc_en: Parent package line reference
+  desc_source: curated
+- name: INGREDIENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Paket fişi içerik türü
+  desc_en: Package voucher content type
+  desc_source: curated
+- name: INGREDIENTREF
+  type: int
+  nullable: true
+  desc_tr: Paket içeriği referansı
+  desc_en: Package content reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: LINEBARCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Paket barkodu
+  desc_en: Packet barcode
+  desc_source: community
+- name: PACKAGENUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: Paket numarası
+  desc_en: Packet number
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: LINEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Paket seviyesi
+  desc_en: Packet level
+  desc_source: community
+- name: PACKUINFO1
+  type: float
+  nullable: true
+  desc_tr: Net ağırlık (paket)
+  desc_en: Net weight (packet)
+  desc_source: community
+- name: PACKUINFO2
+  type: float
+  nullable: true
+  desc_tr: Bürüt ağırlık (paket)
+  desc_en: Gross weight (packet)
+  desc_source: community
+- name: PACKUINFO3
+  type: float
+  nullable: true
+  desc_tr: Net hacim (paket)
+  desc_en: Net volume (packet)
+  desc_source: community
+- name: PACKUINFO4
+  type: float
+  nullable: true
+  desc_tr: Bürüt hacim (paket)
+  desc_en: Gross volume (packet)
+  desc_source: community
+- name: PACKUINFO5
+  type: float
+  nullable: true
+- name: PACKUINFO6
+  type: float
+  nullable: true
+- name: PACKUINFO7
+  type: float
+  nullable: true
+- name: PACKUINFO8
+  type: float
+  nullable: true
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: FILLEDRATE
+  type: float
+  nullable: true
+  desc_tr: Paket doluluk oranı
+  desc_en: Filled rate (packet)
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_06_PACKAGEFCLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

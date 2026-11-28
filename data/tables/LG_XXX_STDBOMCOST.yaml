@@ -1,0 +1,533 @@
+table: LG_XXX_STDBOMCOST
+short: STDBOMCOST
+level: firm
+desc_tr: Standart reçete maliyetleri
+desc_en: Standard BOM costs
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: PERIODREF
+  type: int
+  nullable: true
+  desc_tr: Periyot referansı
+  desc_en: Period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: BOMREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: BOM reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: CRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: NOT IN USE
+  desc_source: community
+- name: TRCURRDATE
+  type: float
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: NOT IN USE
+  desc_source: community
+- name: STDMTRCOSTLOCAL
+  type: float
+  nullable: true
+  desc_tr: Standart malzeme maliyeti (yerel para birimi)
+  desc_en: Standard material cost (local currency)
+  desc_source: curated
+- name: STDMTRCOSTTRCURR
+  type: float
+  nullable: true
+  desc_tr: Standart malzeme maliyeti (işlem dövizi)
+  desc_en: Standard material cost (transaction currency)
+  desc_source: curated
+- name: STDMTRCOSTREPCURR
+  type: float
+  nullable: true
+  desc_tr: Standart malzeme maliyeti (raporlama dövizi)
+  desc_en: Standard material cost (reporting currency)
+  desc_source: curated
+- name: STDLBRCOSTLOCAL
+  type: float
+  nullable: true
+  desc_tr: Standart işçilik maliyeti (yerel para birimi)
+  desc_en: Standard labor cost (local currency)
+  desc_source: curated
+- name: STDLBRCOSTTRCURR
+  type: float
+  nullable: true
+  desc_tr: Standart işçilik maliyeti (işlem dövizi)
+  desc_en: Standard labor cost (transaction currency)
+  desc_source: curated
+- name: STDLBRCOSTREPCURR
+  type: float
+  nullable: true
+  desc_tr: Standart işçilik maliyeti (raporlama dövizi)
+  desc_en: Standard labor cost (reporting currency)
+  desc_source: curated
+- name: STDWSCOSTLOCAL
+  type: float
+  nullable: true
+  desc_tr: Standart iş istasyonu maliyeti (yerel para birimi)
+  desc_en: Standard workstation cost (local currency)
+  desc_source: curated
+- name: STDWSCOSTTRCURR
+  type: float
+  nullable: true
+  desc_tr: Standart iş istasyonu maliyeti (işlem dövizi)
+  desc_en: Standard workstation cost (transaction currency)
+  desc_source: curated
+- name: STDWSCOSTREPCURR
+  type: float
+  nullable: true
+  desc_tr: Standart iş istasyonu maliyeti (raporlama dövizi)
+  desc_en: Standard workstation cost (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti (yerel para birimi)
+  desc_en: Standard overhead cost (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti (işlem dövizi)
+  desc_en: Standard overhead cost (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti (raporlama dövizi)
+  desc_en: Standard overhead cost (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü
+  desc_en: Overhead cost formula
+  desc_source: community
+- name: OVHDCOSTREPFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü (RD)
+  desc_en: Overhead cost formula (reporting currency)
+  desc_source: community
+- name: STDUNITCOSTLOCAL
+  type: float
+  nullable: true
+  desc_tr: Standart birim maliyet (yerel para birimi)
+  desc_en: Standard unit cost (local currency)
+  desc_source: curated
+- name: STDUNITCOSTTRCURR
+  type: float
+  nullable: true
+  desc_tr: Standart birim maliyet (işlem dövizi)
+  desc_en: Standard unit cost (transaction currency)
+  desc_source: curated
+- name: STDUNITCOSTREPCURR
+  type: float
+  nullable: true
+  desc_tr: Standart birim maliyet (raporlama dövizi)
+  desc_en: Standard unit cost (reporting currency)
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL2
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 2 (yerel para birimi)
+  desc_en: Standard overhead cost 2 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL3
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 3 (yerel para birimi)
+  desc_en: Standard overhead cost 3 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL4
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 4 (yerel para birimi)
+  desc_en: Standard overhead cost 4 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL5
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 5 (yerel para birimi)
+  desc_en: Standard overhead cost 5 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR2
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 2 (işlem dövizi)
+  desc_en: Standard overhead cost 2 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR3
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 3 (işlem dövizi)
+  desc_en: Standard overhead cost 3 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR4
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 4 (işlem dövizi)
+  desc_en: Standard overhead cost 4 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR5
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 5 (işlem dövizi)
+  desc_en: Standard overhead cost 5 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR2
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 2 (raporlama dövizi)
+  desc_en: Standard overhead cost 2 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR3
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 3 (raporlama dövizi)
+  desc_en: Standard overhead cost 3 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR4
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 4 (raporlama dövizi)
+  desc_en: Standard overhead cost 4 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR5
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 5 (raporlama dövizi)
+  desc_en: Standard overhead cost 5 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTFORMULA2
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 2
+  desc_en: Overhead cost formula 2
+  desc_source: curated
+- name: OVHDCOSTFORMULA3
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 3
+  desc_en: Overhead cost formula 3
+  desc_source: curated
+- name: OVHDCOSTFORMULA4
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 4
+  desc_en: Overhead cost formula 4
+  desc_source: curated
+- name: OVHDCOSTFORMULA5
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 5
+  desc_en: Overhead cost formula 5
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA2
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 2 (RD)
+  desc_en: Overhead cost formula 2 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA3
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 3 (RD)
+  desc_en: Overhead cost formula 3 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA4
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 4 (RD)
+  desc_en: Overhead cost formula 4 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA5
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 5 (RD)
+  desc_en: Overhead cost formula 5 (reporting currency)
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL6
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 6 (yerel para birimi)
+  desc_en: Standard overhead cost 6 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL7
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 7 (yerel para birimi)
+  desc_en: Standard overhead cost 7 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL8
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 8 (yerel para birimi)
+  desc_en: Standard overhead cost 8 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL9
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 9 (yerel para birimi)
+  desc_en: Standard overhead cost 9 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTLOCAL10
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 10 (yerel para birimi)
+  desc_en: Standard overhead cost 10 (local currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR6
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 6 (işlem dövizi)
+  desc_en: Standard overhead cost 6 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR7
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 7 (işlem dövizi)
+  desc_en: Standard overhead cost 7 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR8
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 8 (işlem dövizi)
+  desc_en: Standard overhead cost 8 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR9
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 9 (işlem dövizi)
+  desc_en: Standard overhead cost 9 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTTRCURR10
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 10 (işlem dövizi)
+  desc_en: Standard overhead cost 10 (transaction currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR6
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 6 (raporlama dövizi)
+  desc_en: Standard overhead cost 6 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR7
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 7 (raporlama dövizi)
+  desc_en: Standard overhead cost 7 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR8
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 8 (raporlama dövizi)
+  desc_en: Standard overhead cost 8 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR9
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 9 (raporlama dövizi)
+  desc_en: Standard overhead cost 9 (reporting currency)
+  desc_source: curated
+- name: STDOVHDCOSTREPCURR10
+  type: float
+  nullable: true
+  desc_tr: Standart genel gider maliyeti 10 (raporlama dövizi)
+  desc_en: Standard overhead cost 10 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTFORMULA6
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 6
+  desc_en: Overhead cost formula 6
+  desc_source: curated
+- name: OVHDCOSTFORMULA7
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 7
+  desc_en: Overhead cost formula 7
+  desc_source: curated
+- name: OVHDCOSTFORMULA8
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 8
+  desc_en: Overhead cost formula 8
+  desc_source: curated
+- name: OVHDCOSTFORMULA9
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 9
+  desc_en: Overhead cost formula 9
+  desc_source: curated
+- name: OVHDCOSTFORMULA10
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 10
+  desc_en: Overhead cost formula 10
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA6
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 6 (RD)
+  desc_en: Overhead cost formula 6 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA7
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 7 (RD)
+  desc_en: Overhead cost formula 7 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA8
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 8 (RD)
+  desc_en: Overhead cost formula 8 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA9
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 9 (RD)
+  desc_en: Overhead cost formula 9 (reporting currency)
+  desc_source: curated
+- name: OVHDCOSTREPFORMULA10
+  type: varchar(121)
+  nullable: true
+  desc_tr: Genel gider maliyet formülü 10 (RD)
+  desc_en: Overhead cost formula 10 (reporting currency)
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+indexes:
+- name: I021_STDBOMCOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STDBOMCOST_I2
+  unique: false
+  primary: false
+  keys:
+  - PERIODREF
+- name: I021_STDBOMCOST_I3
+  unique: false
+  primary: false
+  keys:
+  - FACTORYNR
+- name: I021_STDBOMCOST_I4
+  unique: false
+  primary: false
+  keys:
+  - BOMREF
+- name: I021_STDBOMCOST_I5
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF
+- name: I021_STDBOMCOST_I6
+  unique: false
+  primary: false
+  keys:
+  - PERIODREF
+  - STOCKREF
+  - VARIANTREF
+- name: I021_STDBOMCOST_I7
+  unique: true
+  primary: false
+  keys:
+  - STOCKREF
+  - VARIANTREF
+  - PERIODREF
+  - FACTORYNR
+  - BOMREF
+  - BOMREVREF
+  - BOMTYPE

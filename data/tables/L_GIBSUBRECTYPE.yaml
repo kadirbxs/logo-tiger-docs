@@ -1,0 +1,53 @@
+table: L_GIBSUBRECTYPE
+short: L_GIBSUBRECTYPE
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GIBCODE
+  type: varchar(21)
+  nullable: true
+  desc_tr: GİB kodu
+  desc_en: Revenue administration (GIB) code
+  desc_source: curated
+- name: GIBDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: GİB açıklaması
+  desc_en: Revenue administration (GIB) description
+  desc_source: curated
+- name: FCTYPE
+  type: smallint
+  nullable: true
+- name: RECGIBCODE
+  type: varchar(21)
+  nullable: true
+- name: GIBID
+  type: varchar(31)
+  nullable: true
+- name: GIBCLIENTID
+  type: varchar(21)
+  nullable: true
+- name: GIBRECTYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB kayıt türü referansı
+  desc_en: GIB record type reference
+  desc_source: curated
+- name: GIBUPDATE
+  type: smallint
+  nullable: true
+indexes:
+- name: GIBSUBRECTYPE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

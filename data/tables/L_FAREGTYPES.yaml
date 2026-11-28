@@ -1,0 +1,37 @@
+table: L_FAREGTYPES
+short: L_FAREGTYPES
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: RCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: RDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+indexes:
+- name: FAREGTYPES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: FAREGTYPES_I2
+  unique: true
+  primary: false
+  keys:
+  - RCODE

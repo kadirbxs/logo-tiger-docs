@@ -1,0 +1,142 @@
+table: LG_XXX_STOPTRANS
+short: STOPTRANS
+level: firm
+desc_tr: Duruş hareketleri
+desc_en: Stop transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: OPREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: CAUSEREF
+  type: int
+  nullable: true
+  desc_tr: Durma nedeni referansı
+  desc_en: Stop reason reference
+  desc_source: community
+  references:
+  - table: L_STOPCAUSE
+    field: LOGICALREF
+    source: community
+- name: STOPDATE
+  type: datetime
+  nullable: true
+  desc_tr: Durma tarihi
+  desc_en: Stop date
+  desc_source: community
+- name: STOPTIME
+  type: int
+  nullable: true
+  desc_tr: Durma zamanı
+  desc_en: Stop time
+  desc_source: community
+- name: STARTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: STARTTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç zamanı
+  desc_en: Start time
+  desc_source: community
+- name: STOPDURATION
+  type: float
+  nullable: true
+  desc_tr: Durma süresi
+  desc_en: Stop duration
+  desc_source: community
+- name: AFFECTSCOST
+  type: smallint
+  nullable: true
+  desc_tr: Maliyeti etkiler
+  desc_en: Affects cost
+  desc_source: community
+- name: AFFECTSPLAN
+  type: smallint
+  nullable: true
+  desc_tr: Planı etkiler
+  desc_en: Affects plan
+  desc_source: community
+- name: TRANSEXP
+  type: varchar(51)
+  nullable: true
+  desc_tr: Hareket açıklaması
+  desc_en: Stop transaction description
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: WSPARTREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu parçalı referansı
+  desc_en: Workstation partial reference
+  desc_source: community
+- name: ACTIVEPARTNUM
+  type: smallint
+  nullable: true
+  desc_tr: Aktif parça sayısı
+  desc_en: Number of active item
+  desc_source: community
+indexes:
+- name: I021_STOPTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STOPTRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - CAUSEREF

@@ -1,0 +1,68 @@
+table: LG_XXX_YY_APPROVERS
+short: APPROVERS
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: APPROVALREF
+  type: int
+  nullable: true
+  desc_tr: Onay referansı
+  desc_en: Approval reference
+  desc_source: curated
+- name: USERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: EXPLAIN
+  type: varchar(251)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: USERID
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı kimliği
+  desc_en: User ID
+  desc_source: curated
+indexes:
+- name: I021_06_APPROVERS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_APPROVERS_I2
+  unique: true
+  primary: false
+  keys:
+  - APPROVALREF
+  - USERID

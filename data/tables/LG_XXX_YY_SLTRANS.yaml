@@ -1,0 +1,602 @@
+table: LG_XXX_YY_SLTRANS
+short: SLTRANS
+level: period
+desc_tr: Seri/lot hareketleri
+desc_en: Serial/lot transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişi referansı
+  desc_en: Material voucher reference
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketi (satır) referansı
+  desc_en: Material transaction (line) reference
+  desc_source: curated
+  references:
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+- name: INTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Giriş malzeme hareket referansı
+  desc_en: Input item transaction reference
+  desc_source: community
+  references:
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+- name: INSLTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Giriş lot / seri / stok yeri hareket referansı
+  desc_en: Input lot / serial / location transaction reference
+  desc_source: community
+  references:
+  - table: L_SLTRANS
+    field: LOGICALREF
+    source: community
+- name: INSLAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar (giriş hareketi birimi)
+  desc_en: Quantity in the input transaction unit
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Material reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: IOCODE
+  type: smallint
+  nullable: true
+  desc_tr: Girdi / çıktı kodu
+  desc_en: Input / output code
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Girdi
+    en: Input
+    source: community
+  - code: 2
+    tr: Ambardan giriş
+    en: Input From Warehouse
+    source: community
+  - code: 3
+    tr: Ambardan çıkış
+    en: Output From Warehouse
+    source: community
+  - code: 4
+    tr: Çıktı
+    en: Output
+    source: community
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Bağlı fiş türü
+  desc_en: Linked slip type
+  desc_source: curated
+- name: SLTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Lot / seri türü
+  desc_en: Lot / serial type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Lot
+    en: Lot
+    source: community
+  - code: 2
+    tr: Seri
+    en: Serial
+    source: community
+- name: SLREF
+  type: int
+  nullable: true
+  desc_tr: Lot / seri kayıt referansı
+  desc_en: Lot / serial record reference
+  desc_source: community
+  references:
+  - table: L_SERILOTN
+    field: LOGICALREF
+    source: community
+- name: LOCREF
+  type: int
+  nullable: true
+  desc_tr: Stok yeri kaydı referansı
+  desc_en: Location record reference
+  desc_source: community
+  references:
+  - table: L_LOCATION
+    field: LOGICALREF
+    source: community
+- name: MAINAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar (ana birim)
+  desc_en: Quantity in main unit
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar (satır birimi)
+  desc_en: Quantity in line unit
+  desc_source: community
+- name: REMAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Ana birim kalan miktar
+  desc_en: Remaining quantity in main unit
+  desc_source: community
+- name: REMLNUNITAMNT
+  type: float
+  nullable: true
+  desc_tr: Satır birimi kalan miktar
+  desc_en: Remaining quantity in line unit
+  desc_source: community
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Birim çevrim katsayısı 1
+  desc_en: Unit conversion factor 1
+  desc_source: curated
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Birim çevrim katsayısı 2
+  desc_en: Unit conversion factor 2
+  desc_source: curated
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: EXPDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son kullanma tarihi
+  desc_en: Expiry date
+  desc_source: curated
+- name: RATESCORE
+  type: smallint
+  nullable: true
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: OUTCOST
+  type: float
+  nullable: true
+  desc_tr: Çıkış maliyeti
+  desc_en: Outgoing cost
+  desc_source: curated
+- name: OUTCOSTCURR
+  type: float
+  nullable: true
+  desc_tr: Çıkış maliyeti (raporlama dövizi)
+  desc_en: Outgoing cost (reporting currency)
+  desc_source: curated
+- name: DIFFPRCOST
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı maliyeti
+  desc_en: Price difference cost
+  desc_source: curated
+- name: DIFFPRCOSTCURR
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı maliyeti (raporlama dövizi)
+  desc_en: Price difference cost (reporting currency)
+  desc_source: curated
+- name: SERIQCOK
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol uygunluğu
+  desc_en: Quality control conformity
+  desc_source: curated
+- name: LPRODSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Durumu
+  desc_en: Status
+  desc_source: community
+- name: SOURCETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak türü
+  desc_en: Resource type
+  desc_source: curated
+- name: SOURCEWSREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak iş istasyonu referansı
+  desc_en: Resource workstation reference
+  desc_source: community
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: DISTORDREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım emri referansı
+  desc_en: Distribution order reference
+  desc_source: community
+  references:
+  - table: L_DISTORD
+    field: LOGICALREF
+    source: community
+- name: DISTORDLNREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım emri satırı referansı
+  desc_en: Distribution order line reference
+  desc_source: community
+  references:
+  - table: L_DISTORDLINE
+    field: LOGICALREF
+    source: community
+- name: INDORDSLTRNREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtımda lot / seri hareketi referansı
+  desc_en: Lot / serial transaction reference in distribution
+  desc_source: community
+- name: GROSSUINFO1
+  type: float
+  nullable: true
+  desc_tr: Brüt çevrim katsayısı 1
+  desc_en: Gross conversion factor 1
+  desc_source: curated
+- name: GROSSUINFO2
+  type: float
+  nullable: true
+  desc_tr: Brüt çevrim katsayısı 2
+  desc_en: Gross conversion factor 2
+  desc_source: curated
+- name: ATAXPRCOST
+  type: float
+  nullable: true
+  desc_tr: Ek vergi maliyeti
+  desc_en: Additional tax cost
+  desc_source: community
+- name: ATAXPRCOSTCURR
+  type: float
+  nullable: true
+  desc_tr: Ek vergi maliyeti (raporlama dövizi)
+  desc_en: Additional tax cost (reporting currency)
+  desc_source: community
+- name: INFIDX
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi
+  desc_en: Inflation index
+  desc_source: community
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: LINEEXP
+  type: varchar(31)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: EXIMFCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İthalat / ihracat fiş türü
+  desc_en: Import / export slip type
+  desc_source: curated
+- name: EXIMFILEREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMPROCNR
+  type: smallint
+  nullable: true
+  desc_tr: İthalat / ihracat hareket emri
+  desc_en: Foreign trade transaction order
+  desc_source: community
+- name: MAINSLLNREF
+  type: int
+  nullable: true
+  desc_tr: Ana lot / seri hareketi referansı
+  desc_en: Main lot / serial transaction reference
+  desc_source: curated
+- name: MADEOFSHRED
+  type: smallint
+  nullable: true
+  desc_tr: Parçalama yoluyla oluşmuş
+  desc_en: Generated by splitting
+  desc_source: curated
+  enum:
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: GRPBEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Grup başlangıç kodu
+  desc_en: Group start code
+  desc_source: curated
+- name: GRPENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Grup bitiş kodu
+  desc_en: Group end code
+  desc_source: curated
+- name: OUTCOSTUFRS
+  type: float
+  nullable: true
+  desc_tr: Çıkış maliyeti (UFRS)
+  desc_en: Output cost (IFRS)
+  desc_source: curated
+- name: OUTCOSTCURRUFRS
+  type: float
+  nullable: true
+  desc_tr: Çıkış maliyeti (raporlama dövizi, UFRS)
+  desc_en: Outgoing cost (reporting currency, IFRS)
+  desc_source: curated
+- name: DIFFPRCOSTUFRS
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı maliyeti (UFRS)
+  desc_en: Price difference cost (IFRS)
+  desc_source: curated
+- name: DIFFPRCOSTCURRUFRS
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı maliyeti (raporlama dövizi, UFRS)
+  desc_en: Price difference cost (reporting currency, IFRS)
+  desc_source: curated
+- name: INFIDXUFRS
+  type: float
+  nullable: true
+  desc_tr: UFRS enflasyon endeksi
+  desc_en: IFRS inflation index
+  desc_source: curated
+- name: ADJPRCOSTUFRS
+  type: float
+  nullable: true
+- name: ADJPRCOSTCURRUFRS
+  type: float
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PRDORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: curated
+- name: PRDORDSLPLNRESERVE
+  type: smallint
+  nullable: true
+- name: INPLNSLTRANSREF
+  type: int
+  nullable: true
+- name: NOTSHIPPED
+  type: smallint
+  nullable: true
+  desc_tr: Sevk edilmedi
+  desc_en: Not shipped
+  desc_source: curated
+- name: QCTRANSFERREF
+  type: int
+  nullable: true
+- name: QCTRANSFERAMNT
+  type: float
+  nullable: true
+- name: SPECODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: SPECODE2
+  type: varchar(41)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: QCTRANSFERREF2
+  type: int
+  nullable: true
+- name: QCTRANSFERAMNT2
+  type: float
+  nullable: true
+- name: TIBBICIHAZURTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Tıbbi cihaz üretim tarihi
+  desc_en: Medical device production date
+  desc_source: curated
+indexes:
+- name: I021_06_SLTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_SLTRANS_I10
+  unique: false
+  primary: false
+  keys:
+  - INTRANSREF
+- name: I021_06_SLTRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - STTRANSREF
+  - LINENR
+- name: I021_06_SLTRANS_I3
+  unique: false
+  primary: false
+  keys:
+  - SLREF
+- name: I021_06_SLTRANS_I4
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - INVENNO
+  - IOCODE
+  - DATE_
+- name: I021_06_SLTRANS_I5
+  unique: false
+  primary: false
+  keys:
+  - INSLTRANSREF
+- name: I021_06_SLTRANS_I6
+  unique: false
+  primary: false
+  keys:
+  - DISTORDLNREF
+  - LINENR
+- name: I021_06_SLTRANS_I7
+  unique: true
+  primary: false
+  keys:
+  - SITEID
+  - ORGLOGICREF
+  - LOGICALREF
+- name: I021_06_SLTRANS_I8
+  unique: false
+  primary: false
+  keys:
+  - STFICHEREF
+- name: I021_06_SLTRANS_I9
+  unique: false
+  primary: false
+  keys:
+  - GUID

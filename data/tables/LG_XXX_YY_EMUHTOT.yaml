@@ -1,0 +1,136 @@
+table: LG_XXX_YY_EMUHTOT
+short: EMUHTOT
+level: period
+desc_tr: Muhasebe hesapları aylık toplamları
+desc_en: Monthly general ledger totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: TRANCOUNT
+  type: int
+  nullable: true
+  desc_tr: Hareket sayısı
+  desc_en: Transaction count
+  desc_source: community
+- name: TOTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hesap özeti toplam türü
+  desc_en: Account summary total type
+  desc_source: community
+- name: MONTH_
+  type: smallint
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: community
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: community
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: community
+- name: DEBITREM
+  type: float
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: CREDITREM
+  type: float
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: DEBITINFL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon borç toplamı
+  desc_en: Inflation debit total
+  desc_source: community
+- name: CREDITINFL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon alacak toplamı
+  desc_en: Inflation credit total
+  desc_source: community
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: DEBITRESRV
+  type: float
+  nullable: true
+- name: CREDITRESRV
+  type: float
+  nullable: true
+- name: CURRTYP
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+indexes:
+- name: I021_06_EMUHTOT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EMUHTOT_I2
+  unique: true
+  primary: false
+  keys:
+  - ACCOUNTREF
+  - TOTTYPE
+  - YEAR_
+  - MONTH_
+  - BRANCH
+  - DEPARTMENT
+  - CURRTYP
+- name: I021_06_EMUHTOT_I3
+  unique: true
+  primary: false
+  keys:
+  - ACCOUNTREF
+  - TOTTYPE
+  - DEPARTMENT
+  - BRANCH
+  - CURRTYP
+  - YEAR_
+  - MONTH_

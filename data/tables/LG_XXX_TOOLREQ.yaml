@@ -1,0 +1,86 @@
+table: LG_XXX_TOOLREQ
+short: TOOLREQ
+level: firm
+desc_tr: Operasyon araç gereç gereksinimleri
+desc_en: Operation tool requirements
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+  references:
+  - table: L_OPRTREQ
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: TOOLREF
+  type: int
+  nullable: true
+  desc_tr: Araç referansı
+  desc_en: Tool reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+- name: TOOLTYPE
+  type: smallint
+  nullable: true
+- name: REVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+indexes:
+- name: I021_TOOLREQ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_TOOLREQ_I2
+  unique: true
+  primary: false
+  keys:
+  - OPREQREF
+  - LINENO_
+  - TOOLTYPE
+  - REVREF
+  - TOOLREF

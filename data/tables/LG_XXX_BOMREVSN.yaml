@@ -1,0 +1,374 @@
+table: LG_XXX_BOMREVSN
+short: BOMREVSN
+level: firm
+desc_tr: Reçete revizyonları
+desc_en: Bill of materials revisions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Ürün reçetesi revizyon kodu
+  desc_en: Bill of material revision code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ürün reçetesi revizyon açıklaması
+  desc_en: Bill of material revision description
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: ROUTINGREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rotası referansı
+  desc_en: Production route reference
+  desc_source: community
+  references:
+  - table: L_ROUTING
+    field: LOGICALREF
+    source: community
+- name: ENGCHGREF
+  type: int
+  nullable: true
+  desc_tr: Mühendislik değişikliği hareketleri referansı
+  desc_en: Engineering change transaction reference
+  desc_source: community
+  references:
+  - table: L_ENGCLINE
+    field: LOGICALREF
+    source: community
+- name: REVDATE
+  type: datetime
+  nullable: true
+  desc_tr: Geçerlilik tarihi
+  desc_en: Validation date
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: QTYDEPTTIME
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: QTYUNDEPTTIME
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: STDOVHDFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü
+  desc_en: Standard overhead cost formula
+  desc_source: curated
+- name: STDOVHDRPFORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü (raporlama dövizi)
+  desc_en: Standard overhead cost formula (reporting currency)
+  desc_source: curated
+- name: QTYDEPDURATION
+  type: float
+  nullable: true
+  desc_tr: Zamana bağımlı miktar (saat)
+  desc_en: Quantity related time (hour)
+  desc_source: community
+- name: QTYINDEPDURATION
+  type: float
+  nullable: true
+  desc_tr: Zaman bağımsız miktar (saat)
+  desc_en: Quantity non related time (hour)
+  desc_source: community
+- name: OVERLAPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Örtüşme tipi
+  desc_en: Overlapping type
+  desc_source: community
+- name: OVERLAPAMNT
+  type: float
+  nullable: true
+  desc_tr: Örtüşme miktarı
+  desc_en: Overlapping amount
+  desc_source: community
+- name: OVERLAPPERC
+  type: float
+  nullable: true
+  desc_tr: Örtüşme oranı
+  desc_en: Overlapping rate
+  desc_source: community
+- name: STDOVHDFORMULA2
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 2
+  desc_en: Standard overhead cost formula 2
+  desc_source: curated
+- name: STDOVHDRPFORMULA2
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 2 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 2 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA3
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 3
+  desc_en: Standard overhead cost formula 3
+  desc_source: curated
+- name: STDOVHDRPFORMULA3
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 3 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 3 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA4
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 4
+  desc_en: Standard overhead cost formula 4
+  desc_source: curated
+- name: STDOVHDRPFORMULA4
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 4 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 4 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA5
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 5
+  desc_en: Standard overhead cost formula 5
+  desc_source: curated
+- name: STDOVHDRPFORMULA5
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 5 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 5 (reporting currency)
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: WITHOUTROUTING
+  type: smallint
+  nullable: true
+- name: USEDEPTTIMEFORPRD
+  type: smallint
+  nullable: true
+- name: PEGTYPE
+  type: smallint
+  nullable: true
+- name: PEGGUID
+  type: varchar(37)
+  nullable: true
+- name: LOWLEVELCODES1
+  type: int
+  nullable: true
+- name: LOWLEVELCODES2
+  type: int
+  nullable: true
+- name: LOWLEVELCODES3
+  type: int
+  nullable: true
+- name: LOWLEVELCODES4
+  type: int
+  nullable: true
+- name: LOWLEVELCODES5
+  type: int
+  nullable: true
+- name: LOWLEVELCODES6
+  type: int
+  nullable: true
+- name: LOWLEVELCODES7
+  type: int
+  nullable: true
+- name: LOWLEVELCODES8
+  type: int
+  nullable: true
+- name: LOWLEVELCODES9
+  type: int
+  nullable: true
+- name: LOWLEVELCODES10
+  type: int
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: USEWSFORPRD
+  type: smallint
+  nullable: true
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: WSTYPE
+  type: smallint
+  nullable: true
+- name: STDOVHDFORMULA6
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 6
+  desc_en: Standard overhead cost formula 6
+  desc_source: curated
+- name: STDOVHDRPFORMULA6
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 6 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 6 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA7
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 7
+  desc_en: Standard overhead cost formula 7
+  desc_source: curated
+- name: STDOVHDRPFORMULA7
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 7 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 7 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA8
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 8
+  desc_en: Standard overhead cost formula 8
+  desc_source: curated
+- name: STDOVHDRPFORMULA8
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 8 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 8 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA9
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 9
+  desc_en: Standard overhead cost formula 9
+  desc_source: curated
+- name: STDOVHDRPFORMULA9
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 9 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 9 (reporting currency)
+  desc_source: curated
+- name: STDOVHDFORMULA10
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 10
+  desc_en: Standard overhead cost formula 10
+  desc_source: curated
+- name: STDOVHDRPFORMULA10
+  type: varchar(121)
+  nullable: true
+  desc_tr: Standart genel gider maliyet formülü 10 (raporlama dövizi)
+  desc_en: Standard overhead cost formula 10 (reporting currency)
+  desc_source: curated
+indexes:
+- name: I021_BOMREVSN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BOMREVSN_I2
+  unique: true
+  primary: false
+  keys:
+  - BOMMASTERREF
+  - CODE
+- name: I021_BOMREVSN_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_BOMREVSN_I4
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - BOMMASTERREF
+  - CODE
+- name: I021_BOMREVSN_I5
+  unique: false
+  primary: false
+  keys:
+  - BOMMASTERREF
+  - CODE

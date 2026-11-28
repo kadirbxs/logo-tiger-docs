@@ -1,0 +1,133 @@
+table: L_MESSAGES
+short: L_MESSAGES
+level: system
+desc_tr: Kullanıcı mesajları
+desc_en: User messages
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: curated
+- name: READFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Okundu
+  desc_en: Read
+  desc_source: curated
+- name: SENDEDCOPY
+  type: smallint
+  nullable: true
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: FROMUSERNR
+  type: smallint
+  nullable: true
+  desc_tr: Gönderen kullanıcı numarası
+  desc_en: Sender user number
+  desc_source: curated
+- name: FROMUSER
+  type: varchar(201)
+  nullable: true
+  desc_tr: Gönderen kullanıcı
+  desc_en: Sender user
+  desc_source: curated
+- name: TOUSERNR
+  type: smallint
+  nullable: true
+  desc_tr: Alıcı kullanıcı numarası
+  desc_en: Recipient user number
+  desc_source: curated
+- name: TOUSER
+  type: varchar(201)
+  nullable: true
+  desc_tr: Alıcı kullanıcı
+  desc_en: Recipient user
+  desc_source: curated
+- name: SUBJECT
+  type: varchar(201)
+  nullable: true
+  desc_tr: Konu
+  desc_en: Subject
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+- name: RELATEDNO
+  type: varchar(33)
+  nullable: true
+  desc_tr: İlgili belge numarası
+  desc_en: Related document number
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: RELATEDTYP
+  type: smallint
+  nullable: true
+  desc_tr: İlgili kayıt türü
+  desc_en: Related record type
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+- name: RELATEDREF
+  type: int
+  nullable: true
+  desc_tr: İlgili kayıt referansı
+  desc_en: Related record reference
+  desc_source: curated
+- name: OPERATIONMSG
+  type: varchar(201)
+  nullable: true
+- name: OPERATIONTYP
+  type: smallint
+  nullable: true
+indexes:
+- name: MESSAGES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: MESSAGES_I2
+  unique: false
+  primary: false
+  keys:
+  - FROMUSERNR
+- name: MESSAGES_I3
+  unique: false
+  primary: false
+  keys:
+  - TOUSERNR
+- name: MESSAGES_I4
+  unique: false
+  primary: false
+  keys:
+  - DATE_
+  - TIME_
+  - PRIORITY

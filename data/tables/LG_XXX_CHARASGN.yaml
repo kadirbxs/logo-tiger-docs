@@ -1,0 +1,111 @@
+table: LG_XXX_CHARASGN
+short: CHARASGN
+level: firm
+desc_tr: Malzeme özellik atamaları
+desc_en: Item characteristic assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: CHARCODEREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme özellik kodu referansı
+  desc_en: Item characteristic code reference
+  desc_source: community
+  references:
+  - table: L_CHARCODE
+    field: LOGICALREF
+    source: community
+- name: CHARVALREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme özellik değeri referansı
+  desc_en: Item characteristic value reference
+  desc_source: community
+  references:
+  - table: L_CHARVAL
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: MATRIXLOC
+  type: smallint
+  nullable: true
+  desc_tr: Matris stok yeri bilgisi
+  desc_en: Matrix location info
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Satır
+    en: Line
+    source: community
+  - code: 1
+    tr: Sütun
+    en: Column
+    source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+indexes:
+- name: I021_CHARASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CHARASGN_I2
+  unique: true
+  primary: false
+  keys:
+  - ITEMREF
+  - CHARCODEREF
+  - CHARVALREF
+- name: I021_CHARASGN_I3
+  unique: true
+  primary: false
+  keys:
+  - CHARCODEREF
+  - CHARVALREF
+  - ITEMREF
+- name: I021_CHARASGN_I4
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - LINENR
+- name: I021_CHARASGN_I5
+  unique: true
+  primary: false
+  keys:
+  - CHARVALREF
+  - CHARCODEREF
+  - ITEMREF
+- name: I021_CHARASGN_I6
+  unique: true
+  primary: false
+  keys:
+  - CHARCODEREF
+  - ITEMREF
+  - CHARVALREF

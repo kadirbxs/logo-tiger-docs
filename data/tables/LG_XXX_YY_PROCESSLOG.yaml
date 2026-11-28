@@ -1,0 +1,53 @@
+table: LG_XXX_YY_PROCESSLOG
+short: PROCESSLOG
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CURRENTDATE
+  type: datetime
+  nullable: true
+- name: CURRENTTIME
+  type: int
+  nullable: true
+- name: DATATYPE
+  type: smallint
+  nullable: true
+- name: GENEXP
+  type: smallint
+  nullable: true
+- name: ACTION_
+  type: smallint
+  nullable: true
+- name: MAINDOC
+  type: smallint
+  nullable: true
+- name: MAINREF
+  type: int
+  nullable: true
+- name: MESSSAGESTR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Mesaj metni
+  desc_en: Message text
+  desc_source: curated
+- name: DETAILSTR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ayrıntı
+  desc_en: Details
+  desc_source: curated
+indexes:
+- name: I021_06_PROCESSLOG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

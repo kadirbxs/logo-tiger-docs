@@ -1,0 +1,35 @@
+table: L_LBSLOADGRPRIGHTS
+short: L_LBSLOADGRPRIGHTS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GRPNR
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı grubu numarası
+  desc_en: User group number
+  desc_source: curated
+- name: DLLNM
+  type: varchar(31)
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+indexes:
+- name: LBSLOADGRPRIGHTS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

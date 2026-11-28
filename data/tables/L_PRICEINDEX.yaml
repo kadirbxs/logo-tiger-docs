@@ -1,0 +1,41 @@
+table: L_PRICEINDEX
+short: L_PRICEINDEX
+level: system
+desc_tr: Fiyat endeksleri
+desc_en: Price indices
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: IDXTYPREF
+  type: int
+  nullable: true
+- name: IDXDATE
+  type: datetime
+  nullable: true
+  desc_tr: Endeks tarihi
+  desc_en: Index date
+  desc_source: curated
+- name: PRICEIDX
+  type: float
+  nullable: true
+  desc_tr: Fiyat endeksi
+  desc_en: Price index
+  desc_source: curated
+indexes:
+- name: PRICEINDEX_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: PRICEINDEX_I2
+  unique: true
+  primary: false
+  keys:
+  - IDXTYPREF
+  - IDXDATE

@@ -1,0 +1,48 @@
+table: LG_XXX_AVGCURRS
+short: AVGCURRS
+level: firm
+desc_tr: Dönem ortalama döviz kurları
+desc_en: Period average exchange rates
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: community
+- name: PERIODREF
+  type: int
+  nullable: true
+  desc_tr: Periyot referansı
+  desc_en: Period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: AVGCURRVAL
+  type: float
+  nullable: true
+  desc_tr: Ortalama döviz değeri
+  desc_en: Average currency value
+  desc_source: community
+indexes:
+- name: I021_AVGCURRS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_AVGCURRS_I2
+  unique: true
+  primary: false
+  keys:
+  - CURRTYPE
+  - PERIODREF

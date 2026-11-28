@@ -1,0 +1,110 @@
+table: LG_XXX_REPAYPLAN
+short: REPAYPLAN
+level: firm
+desc_tr: null
+desc_en: LG_REPAYPLAN
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: DEALINGTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme türü
+  desc_en: Dealing type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Nakit
+    en: . Cash
+    source: community
+  - code: 1
+    tr: Taksit
+    en: . Installment
+    source: community
+  - code: 2
+    tr: Hepsi
+    en: . All
+    source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: FIRSTPAYTERM
+  type: varchar(8)
+  nullable: true
+  desc_tr: Erken ödeme vadesi
+  desc_en: Prepayment due date
+  desc_source: community
+- name: REMPAYTERM
+  type: varchar(8)
+  nullable: true
+  desc_tr: Diğer ödeme vadesi
+  desc_en: Other payment due date
+  desc_source: community
+- name: BANKACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: POSCOMSN
+  type: float
+  nullable: true
+  desc_tr: Hizmet komisyonu
+  desc_en: Service commission
+  desc_source: community
+- name: POINTCOMSN
+  type: float
+  nullable: true
+  desc_tr: Komisyon puanı
+  desc_en: Point commission
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICALREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_REPAYPLAN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_REPAYPLAN_I2
+  unique: false
+  primary: false
+  keys:
+  - REMPAYTERM

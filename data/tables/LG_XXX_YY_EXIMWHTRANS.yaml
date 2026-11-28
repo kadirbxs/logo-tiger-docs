@@ -1,0 +1,432 @@
+table: LG_XXX_YY_EXIMWHTRANS
+short: EXIMWHTRANS
+level: period
+desc_tr: Antrepo fişi satırları
+desc_en: Bonded warehouse slip lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: EXIMWHFCREF
+  type: int
+  nullable: true
+  desc_tr: İthalat / ihracat ambar fişi referansı
+  desc_en: Import / export warehouse slip reference
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartları referansı
+  desc_en: Item cards reference
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Saat
+  desc_en: Hour
+  desc_source: community
+- name: FACTORY
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: DESTINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Hedef ambar numarası
+  desc_en: Target warehouse number
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Hareket miktarı
+  desc_en: Transaction quantity
+  desc_source: community
+- name: PRICE
+  type: float
+  nullable: true
+  desc_tr: Birim fiyat
+  desc_en: Unit price with cost
+  desc_source: community
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: SPECODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(51)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: AVAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Kullanılabilir miktar
+  desc_en: Available quantity
+  desc_source: community
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 1
+  desc_en: Conversion factor 1
+  desc_source: community
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 2
+  desc_en: Conversion factor 2
+  desc_source: community
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 3
+  desc_en: Dimension factor 3
+  desc_source: community
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 4
+  desc_en: Dimension factor 4
+  desc_source: community
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 5
+  desc_en: Dimension factor 5
+  desc_source: community
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 6
+  desc_en: Dimension factor 6
+  desc_source: community
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 7
+  desc_en: Dimension factor 7
+  desc_source: community
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı 8
+  desc_en: Dimension factor 8
+  desc_source: community
+- name: GROSSUINFO1
+  type: float
+  nullable: true
+  desc_tr: Bürüt çevrim katsayısı 1
+  desc_en: Gross conversion factor 1
+  desc_source: community
+- name: GROSSUINFO2
+  type: float
+  nullable: true
+  desc_tr: Bürüt çevrim katsayısı 2
+  desc_en: Gross conversion factor 2
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Malzeme
+    en: Material
+    source: community
+  - code: 1
+    tr: Promosyon
+    en: Promotion
+    source: community
+  - code: 2
+    tr: İndirim
+    en: Discount
+    source: community
+  - code: 3
+    tr: Masraf
+    en: Surcharge
+    source: community
+  - code: 4
+    tr: Hizmet
+    en: Service
+    source: community
+  - code: 5
+    tr: Depozito
+    en: Deposit
+    source: community
+  - code: 6
+    tr: Karma koli
+    en: Mixed Case
+    source: community
+  - code: 7
+    tr: Karma koli satırı
+    en: Mixed Case Line
+    source: community
+  - code: 8
+    tr: Sabit kıymet
+    en: Fixed Asset
+    source: community
+  - code: 9
+    tr: Ek malzeme
+    en: Optional Material
+    source: community
+  - code: 10
+    tr: Malzeme sınıfı
+    en: Material Class
+    source: community
+  - code: 11
+    tr: Fason
+    en: Subcontracting
+    source: community
+- name: PREVLINEREF
+  type: int
+  nullable: true
+  desc_tr: İthalat / ihracat ambar hareketi referansı
+  desc_en: EXIMWHTRANS reference
+  desc_source: community
+- name: PREVLINENO
+  type: smallint
+  nullable: true
+  desc_tr: Üst malzeme sınıfı satır numarası
+  desc_en: Parent material class line number
+  desc_source: community
+- name: DETLINE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme sınıfı satır ayrıntısı
+  desc_en: Material class detail line
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: Evet
+    en: null
+    source: community
+  - code: 0
+    tr: Hayır
+    en: null
+    source: community
+- name: PRCURR
+  type: smallint
+  nullable: true
+  desc_tr: Fiyatlandırma dövizi türü
+  desc_en: Pricing currency
+  desc_source: curated
+- name: PRRATE
+  type: float
+  nullable: true
+  desc_tr: Fiyatlandırma dövizi kuru
+  desc_en: Pricing currency exchange rate
+  desc_source: community
+- name: PRPRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat (fiyatlandırma dövizi)
+  desc_en: Price of pricing currency
+  desc_source: community
+- name: SRCACCREF
+  type: int
+  nullable: true
+  desc_tr: İthalat / ihracat ambar hareketi referansı
+  desc_en: EXIMWHTRANS reference
+  desc_source: community
+- name: SRCCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: DSTACCREF
+  type: int
+  nullable: true
+  desc_tr: Genel muhasebe hesapları referansı
+  desc_en: General ledger accounts reference
+  desc_source: community
+- name: DSTCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: IMPPRICE
+  type: float
+  nullable: true
+- name: UNITEXPENSE
+  type: float
+  nullable: true
+  desc_tr: Birim masraf
+  desc_en: Unit expense
+  desc_source: curated
+- name: IMPCURR
+  type: smallint
+  nullable: true
+- name: IMPRATE
+  type: float
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: ADJPRICEUFRS
+  type: float
+  nullable: true
+- name: ADJREPPRICEUFRS
+  type: float
+  nullable: true
+- name: SPECODE2
+  type: varchar(41)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: EXIMFILEREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMPROCNR
+  type: smallint
+  nullable: true
+- name: ORIGINCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Menşe ülke referansı
+  desc_en: Country of origin reference
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: SRCEXPACCREF
+  type: int
+  nullable: true
+- name: SRCEXPCENREF
+  type: int
+  nullable: true
+- name: DSTEXPACCREF
+  type: int
+  nullable: true
+- name: DSTEXPCENREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_EXIMWHTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EXIMWHTRANS_I2
+  unique: true
+  primary: false
+  keys:
+  - LOGICALREF
+  - LINENO_

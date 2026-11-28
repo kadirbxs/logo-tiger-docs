@@ -1,0 +1,127 @@
+table: LG_XXX_SUPPEVALTRANS
+short: SUPPEVALTRANS
+level: firm
+desc_tr: Tedarikçi değerlendirme hareketleri
+desc_en: Supplier evaluation transactions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SPEVALFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme fişi referansı
+  desc_en: Supplier evaluation slip reference
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: SPEVALCRSETREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter seti referansı
+  desc_en: Supplier evaluation criteria set reference
+  desc_source: curated
+- name: SCORE
+  type: float
+  nullable: true
+  desc_tr: Puan
+  desc_en: Score
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_SUPPEVALTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SUPPEVALTRANS_I2
+  unique: true
+  primary: false
+  keys:
+  - FICHENO

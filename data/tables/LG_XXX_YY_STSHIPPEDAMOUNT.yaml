@@ -1,0 +1,44 @@
+table: LG_XXX_YY_STSHIPPEDAMOUNT
+short: STSHIPPEDAMOUNT
+level: period
+desc_tr: Sipariş satırı sevk miktarları
+desc_en: Order line shipped quantities
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TRANSREF
+  type: int
+  nullable: true
+- name: ORDTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş satırı referansı
+  desc_en: Order line reference
+  desc_source: curated
+- name: SHIPPEDAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Sevk edilen miktar
+  desc_en: Shipped quantity
+  desc_source: curated
+- name: SHIPPEDRSRVAMT
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_STSHIPPEDAMOUNT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_STSHIPPEDAMOUNT_I2
+  unique: false
+  primary: false
+  keys:
+  - TRANSREF
+  - ORDTRANSREF

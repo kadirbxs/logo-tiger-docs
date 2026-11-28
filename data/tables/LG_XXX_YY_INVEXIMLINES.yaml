@@ -1,0 +1,209 @@
+table: LG_XXX_YY_INVEXIMLINES
+short: INVEXIMLINES
+level: period
+desc_tr: Fatura satırı dış ticaret bilgileri
+desc_en: Invoice line import/export information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVOICEREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoices reference
+  desc_source: community
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketleri referansı
+  desc_en: Item transactions reference
+  desc_source: community
+- name: DIIBLINEREF
+  type: int
+  nullable: true
+  desc_tr: DİİB satırı referansı
+  desc_en: Inward processing license line reference
+  desc_source: curated
+- name: EXIMCREDITREF
+  type: int
+  nullable: true
+  desc_tr: İhracat kredisi referansı
+  desc_en: Export credit reference
+  desc_source: curated
+- name: PRODCLREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Accounts receivable / payable reference
+  desc_source: community
+- name: CUSTOMREF
+  type: int
+  nullable: true
+  desc_tr: Gümrük idaresi referansı
+  desc_en: Customs office reference
+  desc_source: curated
+- name: CUSTDOCNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: GGB formu numarası
+  desc_en: Customs declaration form (import) number
+  desc_source: community
+- name: CUSTDOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: GGB formu tarihi
+  desc_en: Customs declaration form (import) date
+  desc_source: community
+- name: EXIMCREPAR
+  type: float
+  nullable: true
+  desc_tr: Eximbank paritesi
+  desc_en: Eximbank parity
+  desc_source: community
+- name: DIIBPAR
+  type: float
+  nullable: true
+  desc_tr: DİİB paritesi
+  desc_en: IPL parity
+  desc_source: community
+- name: COUNTRYTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Varış ülke tipi
+  desc_en: Destination country type
+  desc_source: community
+- name: COUNTRYREF
+  type: int
+  nullable: true
+  desc_tr: Ülke referansı
+  desc_en: Country reference
+  desc_source: curated
+- name: PRESTATDOCNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Ön statü belge no
+  desc_en: Pre-status document number
+  desc_source: community
+- name: FZONEOUTDOCNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Serbest bölge belge kodu
+  desc_en: Free zone origin document code
+  desc_source: community
+- name: ORIGINCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Menşe ülke referansı
+  desc_en: Country of origin reference
+  desc_source: curated
+- name: CIFTOTAL
+  type: float
+  nullable: true
+  desc_tr: CIF tutar
+  desc_en: CIF amount
+  desc_source: community
+- name: TMPALINEREF
+  type: int
+  nullable: true
+  desc_tr: DİİB satırı referansı
+  desc_en: DIIB line reference
+  desc_source: curated
+  references:
+  - table: L_DIIBLINE
+    field: LOGICALREF
+    source: community
+- name: TMPAPAR
+  type: float
+  nullable: true
+  desc_tr: Geçici kabul paritesi
+  desc_en: Temporary acceptance parity
+  desc_source: community
+- name: TMPAREF
+  type: int
+  nullable: true
+- name: LINEFREIGHT
+  type: float
+  nullable: true
+  desc_tr: Satır navlun tutarı
+  desc_en: Line freight amount
+  desc_source: curated
+- name: LINEINSURANCE
+  type: float
+  nullable: true
+  desc_tr: Satır sigorta tutarı
+  desc_en: Line insurance amount
+  desc_source: curated
+- name: TAXRATE1
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 1
+  desc_en: Tax rate 1
+  desc_source: curated
+- name: TAXRATE2
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 2
+  desc_en: Tax rate 2
+  desc_source: curated
+- name: TAXRATE3
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 3
+  desc_en: Tax rate 3
+  desc_source: curated
+- name: TAXRATE4
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 4
+  desc_en: Tax rate 4
+  desc_source: curated
+- name: TAXRATE5
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 5
+  desc_en: Tax rate 5
+  desc_source: curated
+- name: TRACKNR
+  type: varchar(65)
+  nullable: true
+  desc_tr: Paket/koli numarası
+  desc_en: Parcel number
+  desc_source: curated
+- name: PCKCODESREF
+  type: int
+  nullable: true
+  desc_tr: Kap cinsi referansı
+  desc_en: Package type reference
+  desc_source: curated
+- name: CAPEUNIT
+  type: float
+  nullable: true
+- name: GTIPCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: GTİP kodu
+  desc_en: Customs tariff (GTIP) code
+  desc_source: curated
+indexes:
+- name: I021_06_INVEXIMLINES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_INVEXIMLINES_I2
+  unique: true
+  primary: false
+  keys:
+  - INVOICEREF
+  - STTRANSREF
+- name: I021_06_INVEXIMLINES_I4
+  unique: false
+  primary: false
+  keys:
+  - STTRANSREF

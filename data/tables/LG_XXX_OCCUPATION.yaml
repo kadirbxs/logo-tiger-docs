@@ -1,0 +1,234 @@
+table: LG_XXX_OCCUPATION
+short: OCCUPATION
+level: firm
+desc_tr: Üretim kaynak kullanımları
+desc_en: Production resource usages
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: OCCSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak durumu
+  desc_en: Resource status
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Planlanan
+    en: Planned
+    source: community
+  - code: 2
+    tr: Gerçekleşen
+    en: Actual
+    source: community
+- name: OCCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak tipi
+  desc_en: Resource type
+  desc_source: community
+- name: LABORREQREF
+  type: int
+  nullable: true
+  desc_tr: İşgücü ihtiyacı referansı
+  desc_en: Labor requirement reference
+  desc_source: community
+  references:
+  - table: L_LABORREQ
+    field: LOGICALREF
+    source: community
+- name: EMPREF
+  type: int
+  nullable: true
+  desc_tr: Çalışan referansı
+  desc_en: Employee reference
+  desc_source: community
+  references:
+  - table: L_EMPLOYEE
+    field: LOGICALREF
+    source: community
+- name: TOOLREQREF
+  type: int
+  nullable: true
+  desc_tr: Araç gereksinimi referansı
+  desc_en: Tool requirement reference
+  desc_source: curated
+  references:
+  - table: L_TOOLREQ
+    field: LOGICALREF
+    source: community
+- name: TOOLREF
+  type: int
+  nullable: true
+  desc_tr: Araç referansı
+  desc_en: Tool reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç saati
+  desc_en: Start time
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: ENDTIME
+  type: int
+  nullable: true
+  desc_tr: Bitiş saati
+  desc_en: End time
+  desc_source: curated
+- name: DURATION
+  type: float
+  nullable: true
+  desc_tr: Süre
+  desc_en: Duration
+  desc_source: curated
+- name: WIZENTRY
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı girişi
+  desc_en: User entry
+  desc_source: community
+- name: COSTFACTOR
+  type: float
+  nullable: true
+  desc_tr: Maliyet katsayısı
+  desc_en: Cost factor
+  desc_source: community
+- name: OPDURATION
+  type: float
+  nullable: true
+  desc_tr: İşlem süresi
+  desc_en: Operation duration
+  desc_source: community
+- name: OPAMOUNT
+  type: float
+  nullable: true
+  desc_tr: İşlem miktarı
+  desc_en: Operation quantity
+  desc_source: community
+- name: SETUPTIME
+  type: int
+  nullable: true
+  desc_tr: Kurulum zamanı
+  desc_en: Fixed setup duration
+  desc_source: community
+- name: RUNBATCH
+  type: float
+  nullable: true
+  desc_tr: İşlem partisi
+  desc_en: Operation batch
+  desc_source: community
+- name: RUNTIME
+  type: int
+  nullable: true
+  desc_tr: İşlem süresi
+  desc_en: Operation duration
+  desc_source: community
+- name: MOVEBATCH
+  type: float
+  nullable: true
+  desc_tr: Taşıma partisi
+  desc_en: Transport batch
+  desc_source: community
+- name: MOVETIME
+  type: int
+  nullable: true
+  desc_tr: Taşıma süresi
+  desc_en: Transport duration
+  desc_source: community
+- name: CALCTYP
+  type: smallint
+  nullable: true
+  desc_tr: İşlem süresi hesaplama türü
+  desc_en: Operation duration calculation type
+  desc_source: community
+- name: WAITBATCH
+  type: float
+  nullable: true
+- name: WAITTIME
+  type: int
+  nullable: true
+indexes:
+- name: I021_OCCUPATION_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OCCUPATION_I2
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+- name: I021_OCCUPATION_I3
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+- name: I021_OCCUPATION_I4
+  unique: false
+  primary: false
+  keys:
+  - EMPREF
+- name: I021_OCCUPATION_I5
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - DISPLINEREF
+- name: I021_OCCUPATION_I6
+  unique: false
+  primary: false
+  keys:
+  - OCCTYPE
+  - EMPREF
+  - OCCSTATUS
+  - WIZENTRY
+  - PRODORDREF
+  - DISPLINEREF

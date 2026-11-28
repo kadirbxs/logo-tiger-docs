@@ -1,0 +1,49 @@
+table: L_TRADGRP
+short: L_TRADGRP
+level: system
+desc_tr: Ticari işlem grupları
+desc_en: Trading groups
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu kodu
+  desc_en: Trading group code
+  desc_source: curated
+- name: GDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ticari işlem grubu açıklaması
+  desc_en: Trading group description
+  desc_source: curated
+- name: GATTRIB
+  type: int
+  nullable: true
+- name: TRDGRPTYPE
+  type: smallint
+  nullable: true
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: curated
+indexes:
+- name: TRADGRP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: TRADGRP_I2
+  unique: true
+  primary: false
+  keys:
+  - GCODE

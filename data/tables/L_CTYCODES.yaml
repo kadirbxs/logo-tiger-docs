@@ -1,0 +1,31 @@
+table: L_CTYCODES
+short: L_CTYCODES
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CPHCODE
+  type: varchar(9)
+  nullable: true
+- name: CNAME
+  type: varchar(51)
+  nullable: true
+indexes:
+- name: CTYCODES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CTYCODES_I2
+  unique: true
+  primary: false
+  keys:
+  - CPHCODE

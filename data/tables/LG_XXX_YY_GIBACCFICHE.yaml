@@ -1,0 +1,161 @@
+table: LG_XXX_YY_GIBACCFICHE
+short: GIBACCFICHE
+level: period
+desc_tr: İşletme defteri fişleri
+desc_en: Business ledger slips
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: VATTOTAL
+  type: float
+  nullable: true
+  desc_tr: KDV toplamı
+  desc_en: VAT total
+  desc_source: curated
+- name: GROSSTOTAL
+  type: float
+  nullable: true
+  desc_tr: Brüt toplam
+  desc_en: Gross total
+  desc_source: curated
+- name: NETTOTAL
+  type: float
+  nullable: true
+  desc_tr: Net toplam
+  desc_en: Net total
+  desc_source: curated
+- name: GENEXP
+  type: varchar(251)
+  nullable: true
+  desc_tr: Genel açıklama
+  desc_en: General explanation
+  desc_source: curated
+- name: TOTALACTIVE
+  type: float
+  nullable: true
+  desc_tr: Toplam aktif
+  desc_en: Total active
+  desc_source: curated
+- name: TOTALPASSIVE
+  type: float
+  nullable: true
+  desc_tr: Toplam pasif
+  desc_en: Total passive
+  desc_source: curated
+- name: GIBDOCTYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB belge türü referansı
+  desc_en: GIB document type reference
+  desc_source: curated
+- name: GIBDOCSERIALNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Belge seri numarası
+  desc_en: Document serial number
+  desc_source: curated
+- name: GIBDOCROWNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Belge sıra numarası
+  desc_en: Document sequence number
+  desc_source: curated
+- name: GIBCLCARDTYPE
+  type: smallint
+  nullable: true
+- name: GIBCLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: GIBCLCARDNAME
+  type: varchar(256)
+  nullable: true
+  desc_tr: Cari hesap adı
+  desc_en: Account name
+  desc_source: curated
+- name: GIBCLCARDSURNAME
+  type: varchar(256)
+  nullable: true
+  desc_tr: Cari hesap soyadı
+  desc_en: Account surname
+  desc_source: curated
+- name: GIBCREDITCARDTOTAL
+  type: float
+  nullable: true
+  desc_tr: Kredi kartı toplamı
+  desc_en: Credit card total
+  desc_source: curated
+- name: GIBCOUNTRYREF
+  type: int
+  nullable: true
+- name: GIBID
+  type: varchar(31)
+  nullable: true
+- name: GIBSTATUS
+  type: smallint
+  nullable: true
+- name: SOURCEFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak fiş referansı
+  desc_en: Source slip reference
+  desc_source: curated
+- name: SOURCEFICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kaynak fiş türü
+  desc_en: Source slip type
+  desc_source: curated
+- name: PERIODICITYDOCREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_GIBACCFICHE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,281 @@
+table: LG_XXX_BNCARD
+short: BNCARD
+level: firm
+desc_tr: Banka kartları
+desc_en: Bank cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CODE
+  type: varchar(7)
+  nullable: true
+  desc_tr: Banka kodu
+  desc_en: Bank code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı
+  desc_en: Bank name
+  desc_source: community
+- name: BRANCH
+  type: varchar(21)
+  nullable: true
+  desc_tr: Banka şubesi
+  desc_en: Bank branch
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BRANCHNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Şube numarası
+  desc_en: Branch number
+  desc_source: community
+- name: ADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: community
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: community
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Zip code
+  desc_source: community
+- name: TELNRS1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: community
+- name: TELNRS2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: community
+- name: FAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: community
+- name: INCHARGE
+  type: varchar(21)
+  nullable: true
+  desc_tr: İlgili kişi
+  desc_en: Contact person
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Posta adresi
+  desc_en: E-Mail address
+  desc_source: community
+- name: WEBADDR
+  type: varchar(101)
+  nullable: true
+  desc_tr: Web adresi
+  desc_en: Web address
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: CNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: community
+- name: TOWN
+  type: varchar(21)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: community
+- name: DISTRICT
+  type: varchar(21)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: community
+- name: CORRPACC
+  type: varchar(51)
+  nullable: true
+  desc_tr: Muhabir hesap
+  desc_en: Correspondent account
+  desc_source: curated
+- name: VOEN
+  type: varchar(51)
+  nullable: true
+  desc_tr: VÖEN (azerbaycan vergi numarası)
+  desc_en: VOEN (azerbaijan tax ID)
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_BNCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BNCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_BNCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - DEFINITION_
+- name: I021_BNCARD_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_BNCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - DEFINITION_
+- name: I021_BNCARD_I6
+  unique: false
+  primary: false
+  keys:
+  - GUID

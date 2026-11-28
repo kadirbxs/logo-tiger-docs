@@ -1,0 +1,134 @@
+table: LG_XXX_YY_EMFLNINFCOEF
+short: EMFLNINFCOEF
+level: period
+desc_tr: Muhasebe hareketleri enflasyon katsayıları
+desc_en: GL transaction inflation coefficients
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: INVREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoice reference
+  desc_source: curated
+- name: LINEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi satırı referansı
+  desc_en: GL voucher line reference
+  desc_source: curated
+- name: FICHEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Fiş tarihi
+  desc_en: Voucher date
+  desc_source: curated
+- name: COEFARR0
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 0
+  desc_en: Inflation coefficient 0
+  desc_source: community
+- name: COEFARR1
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 1
+  desc_en: Inflation coefficient 1
+  desc_source: community
+- name: COEFARR2
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 2
+  desc_en: Inflation coefficient 2
+  desc_source: community
+- name: COEFARR3
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 3
+  desc_en: Inflation coefficient 3
+  desc_source: community
+- name: COEFARR4
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 4
+  desc_en: Inflation coefficient 4
+  desc_source: community
+- name: COEFARR5
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 5
+  desc_en: Inflation coefficient 5
+  desc_source: community
+- name: COEFARR6
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 6
+  desc_en: Inflation coefficient 6
+  desc_source: community
+- name: COEFARR7
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 7
+  desc_en: Inflation coefficient 7
+  desc_source: community
+- name: COEFARR8
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 8
+  desc_en: Inflation coefficient 8
+  desc_source: community
+- name: COEFARR9
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 9
+  desc_en: Inflation coefficient 9
+  desc_source: community
+- name: COEFARR10
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 10
+  desc_en: Inflation coefficient 10
+  desc_source: community
+- name: COEFARR11
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 11
+  desc_en: Inflation coefficient 11
+  desc_source: community
+- name: COEFARR12
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 12
+  desc_en: Inflation coefficient 12
+  desc_source: community
+- name: COEFARR13
+  type: float
+  nullable: true
+  desc_tr: Enflasyon katsayısı 13
+  desc_en: Inflation coefficient 13
+  desc_source: community
+indexes:
+- name: I021_06_EMFLNINFCOEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EMFLNINFCOEF_I2
+  unique: false
+  primary: false
+  keys:
+  - FICHEREF
+  - LINEREF

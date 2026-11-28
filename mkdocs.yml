@@ -1,0 +1,86 @@
+site_name: Logo Tiger 3 Veritabanı Rehberi
+site_description: Logo Tiger 3 veritabanı tabloları, alanları ve fiş türü kodları
+copyright: 'İçerik CC BY 4.0. Alan açıklamalarının bir bölümü <a href="https://github.com/ugurozpinar/Logo">ugurozpinar/Logo</a> (Apache-2.0) çalışmasından uyarlanmıştır.'
+site_url: https://kadirbxs.github.io/logo-tiger-docs/
+repo_url: https://github.com/kadirbxs/logo-tiger-docs
+repo_name: kadirbxs/logo-tiger-docs
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: tr
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  font:
+    text: Atkinson Hyperlegible
+    code: IBM Plex Mono
+  icon:
+    repo: material/source-repository
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Koyu temaya geç }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Açık temaya geç }
+
+extra_css:
+  - assets/site.css
+extra_javascript:
+  - assets/filter.js
+
+plugins:
+  - search:
+      lang: [tr, en]
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: tr
+          default: true
+          name: Türkçe
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            Ana Sayfa: Home
+            Fiş Türleri: Voucher Types
+            Kavramlar: Concepts
+            Tablo Adlandırma: Table Naming
+            Tablolar: Tables
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Ana Sayfa: index.md
+  - Fiş Türleri: fis-turleri.md
+  - Kavramlar:
+      - Tablo Adlandırma: kavramlar/adlandirma.md
+  - Tablolar: tablolar/index.md

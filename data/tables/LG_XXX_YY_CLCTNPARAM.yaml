@@ -1,0 +1,95 @@
+table: LG_XXX_YY_CLCTNPARAM
+short: CLCTNPARAM
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLLOGOID
+  type: varchar(25)
+  nullable: true
+- name: CLREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: OPTYPE
+  type: smallint
+  nullable: true
+- name: ISGRP
+  type: smallint
+  nullable: true
+- name: EINVTYPE1
+  type: smallint
+  nullable: true
+- name: EINVTYPE2
+  type: smallint
+  nullable: true
+- name: EINVTYPE3
+  type: smallint
+  nullable: true
+- name: EINVTYPE4
+  type: smallint
+  nullable: true
+- name: EINVTYPE5
+  type: smallint
+  nullable: true
+- name: EINVTYPE6
+  type: smallint
+  nullable: true
+- name: EINVTYPE7
+  type: smallint
+  nullable: true
+- name: EINVTYPE8
+  type: smallint
+  nullable: true
+- name: EINVTYPE9
+  type: smallint
+  nullable: true
+- name: EINVTYPE10
+  type: smallint
+  nullable: true
+- name: EINVTYPE11
+  type: smallint
+  nullable: true
+- name: EINVTYPE12
+  type: smallint
+  nullable: true
+- name: EINVTYPE13
+  type: smallint
+  nullable: true
+- name: EINVTYPE14
+  type: smallint
+  nullable: true
+- name: EINVTYPE15
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_CLCTNPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

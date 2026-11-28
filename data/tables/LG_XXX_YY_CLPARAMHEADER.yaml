@@ -1,0 +1,124 @@
+table: LG_XXX_YY_CLPARAMHEADER
+short: CLPARAMHEADER
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLLOGOID
+  type: varchar(25)
+  nullable: true
+- name: ISDEFAULT
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+- name: INACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Pasif
+  desc_en: Inactive
+  desc_source: curated
+- name: GROUPED
+  type: smallint
+  nullable: true
+- name: GROUPTYPE
+  type: smallint
+  nullable: true
+- name: BCINITIALIZED
+  type: smallint
+  nullable: true
+- name: BCBARCODETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Barkod türü
+  desc_en: Barcode type
+  desc_source: curated
+- name: BCCODE128SUBSET
+  type: smallint
+  nullable: true
+  desc_tr: Code 128 alt kümesi
+  desc_en: Code 128 subset
+  desc_source: curated
+- name: BCROTATION
+  type: smallint
+  nullable: true
+  desc_tr: Barkod döndürme açısı
+  desc_en: Barcode rotation
+  desc_source: curated
+- name: BCSHOWCODE
+  type: smallint
+  nullable: true
+  desc_tr: Barkod metni gösterilir
+  desc_en: Show barcode text
+  desc_source: curated
+- name: BCBARWIDTH
+  type: smallint
+  nullable: true
+  desc_tr: Barkod çubuk genişliği
+  desc_en: Barcode bar width
+  desc_source: curated
+- name: BCBACKCOLOR
+  type: int
+  nullable: true
+  desc_tr: Barkod arka plan rengi
+  desc_en: Barcode background color
+  desc_source: curated
+- name: BCBARCOLOR
+  type: int
+  nullable: true
+  desc_tr: Barkod çubuk rengi
+  desc_en: Barcode bar color
+  desc_source: curated
+- name: BCFONTCOLOR
+  type: int
+  nullable: true
+  desc_tr: Barkod yazı rengi
+  desc_en: Barcode font color
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDEA
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDDE
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDQR
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDQRMM
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDQREI
+  type: smallint
+  nullable: true
+- name: BCINITIALIZEDQREA
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_CLPARAMHEADER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLPARAMHEADER_I2
+  unique: true
+  primary: false
+  keys:
+  - CLLOGOID
+  - GROUPED
+- name: I021_06_CLPARAMHEADER_I3
+  unique: false
+  primary: false
+  keys:
+  - ISDEFAULT

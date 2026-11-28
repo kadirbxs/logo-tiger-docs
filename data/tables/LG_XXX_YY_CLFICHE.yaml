@@ -1,0 +1,523 @@
+table: LG_XXX_YY_CLFICHE
+short: CLFICHE
+level: period
+desc_tr: Cari hesap fişleri
+desc_en: Customer/vendor account slips
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: community
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: SPECCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: GENEXP1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 1
+  desc_en: General explanation 1
+  desc_source: curated
+- name: GENEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 2
+  desc_en: General explanation 2
+  desc_source: curated
+- name: GENEXP3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 3
+  desc_en: General explanation 3
+  desc_source: curated
+- name: GENEXP4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 4
+  desc_en: General explanation 4
+  desc_source: curated
+- name: GENEXP5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 5
+  desc_en: General explanation 5
+  desc_source: curated
+- name: GENEXP6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 6
+  desc_en: General explanation 6
+  desc_source: curated
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: community
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: community
+- name: REPDEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç (RD)
+  desc_en: Debit (reporting currency)
+  desc_source: community
+- name: REPCREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak (RD)
+  desc_en: Credit (reporting currency)
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: INVOREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap hareketi referansı
+  desc_en: Account transaction reference
+  desc_source: curated
+  references:
+  - table: L_CLFLINE
+    field: LOGICALREF
+    source: community
+- name: CASHACCREF
+  type: int
+  nullable: true
+  desc_tr: Kasa muhasebe hesabı referansı
+  desc_en: Cash register general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CASHCENREF
+  type: int
+  nullable: true
+  desc_tr: Kasa masraf merkezi referansı
+  desc_en: Cash register cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: CANCELLEDACC
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirme iptal edildi
+  desc_en: Accounting posting cancelled
+  desc_source: curated
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: GENEXCTYP
+  type: smallint
+  nullable: true
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: TIME
+  type: int
+  nullable: true
+  desc_tr: Fiş saati
+  desc_en: Voucher time
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: BANKACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka muhasebe hesabı referansı
+  desc_en: Bank GL account reference
+  desc_source: curated
+- name: BNCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Banka masraf merkezi referansı
+  desc_en: Bank cost center reference
+  desc_source: curated
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: POSCOMMACCREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet komisyonu muhasebe hesabı referansı
+  desc_en: Service commission GL account reference
+  desc_source: curated
+- name: POSCOMMCENREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet komisyonu masraf merkezi referansı
+  desc_en: Service commission cost center reference
+  desc_source: curated
+- name: POINTCOMMACCREF
+  type: int
+  nullable: true
+  desc_tr: Puan komisyonu muhasebe hesabı referansı
+  desc_en: Point commission GL account reference
+  desc_source: curated
+- name: POINTCOMMCENREF
+  type: int
+  nullable: true
+  desc_tr: Puan komisyonu masraf merkezi referansı
+  desc_en: Point commission cost center reference
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: WFLOWCRDREF
+  type: int
+  nullable: true
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: AFFECTCOLLATRL
+  type: smallint
+  nullable: true
+  desc_tr: Teminat riskini etkiler
+  desc_en: Affects collateral risk
+  desc_source: curated
+- name: GRPFIRMTRANS
+  type: smallint
+  nullable: true
+  desc_tr: Grup şirketleri arası işlem
+  desc_en: Intercompany (group company) transaction
+  desc_source: curated
+- name: AFFECTRISK
+  type: smallint
+  nullable: true
+  desc_tr: Riski etkiler
+  desc_en: Affects risk
+  desc_source: curated
+- name: POSTERMINALNR
+  type: int
+  nullable: true
+  desc_tr: POS terminal numarası
+  desc_en: POS terminal number
+  desc_source: curated
+- name: POSTERMINALNUM
+  type: varchar(31)
+  nullable: true
+  desc_tr: POS terminal numarası
+  desc_en: POS terminal number
+  desc_source: curated
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+- name: CSTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Çek/senet hareketi referansı
+  desc_en: Cheque/promissory note transaction reference
+  desc_source: curated
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir
+  desc_en: Carry-over
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: FOREXIM
+  type: smallint
+  nullable: true
+- name: TYPECODE
+  type: varchar(5)
+  nullable: true
+- name: EINVOICE
+  type: smallint
+  nullable: true
+  desc_tr: E-Fatura
+  desc_en: E-Invoice
+  desc_source: curated
+- name: HOUR_
+  type: smallint
+  nullable: true
+  desc_tr: Saat
+  desc_en: Hour
+  desc_source: curated
+- name: MINUTE_
+  type: smallint
+  nullable: true
+  desc_tr: Dakika
+  desc_en: Minute
+  desc_source: curated
+- name: DEDUCTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Tevkifat kodu
+  desc_en: Withholding code
+  desc_source: curated
+- name: ELECTDOC
+  type: smallint
+  nullable: true
+  desc_tr: Elektronik belge
+  desc_en: Electronic document
+  desc_source: curated
+- name: NOTIFYCRDREF
+  type: int
+  nullable: true
+- name: GIBACCFICHEREF
+  type: int
+  nullable: true
+- name: PARTIALCSPAYREF
+  type: int
+  nullable: true
+- name: GIBINCMTAXREF
+  type: int
+  nullable: true
+- name: EXIMVAT
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_CLFICHE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLFICHE_I2
+  unique: true
+  primary: false
+  keys:
+  - TRCODE
+  - FICHENO
+- name: I021_06_CLFICHE_I3
+  unique: false
+  primary: false
+  keys:
+  - DATE_
+  - TRCODE
+  - FICHENO
+- name: I021_06_CLFICHE_I4
+  unique: false
+  primary: false
+  keys:
+  - ACCFICHEREF
+- name: I021_06_CLFICHE_I5
+  unique: false
+  primary: false
+  keys:
+  - BANKACCREF
+- name: I021_06_CLFICHE_I6
+  unique: false
+  primary: false
+  keys:
+  - GUID

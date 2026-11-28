@@ -1,0 +1,113 @@
+table: LG_XXX_YY_REMINDHIST
+short: REMINDHIST
+level: period
+desc_tr: Ödeme hatırlatma geçmişi
+desc_en: Payment reminder history
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Accounts receivable / payable reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: SENTDATE
+  type: datetime
+  nullable: true
+  desc_tr: İhtar gönderim tarihi
+  desc_en: Reminder sending date
+  desc_source: community
+- name: REMLEVEL
+  type: smallint
+  nullable: true
+  desc_tr: İhtar gönderim seviyesi
+  desc_en: Reminder sending level
+  desc_source: community
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Cari hesap borç
+  desc_en: AR/AP debit
+  desc_source: community
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Cari hesap alacak
+  desc_en: AR/AP credit
+  desc_source: community
+- name: PAYTRANSDATE
+  type: datetime
+  nullable: true
+  desc_tr: Ödeme hareket günü
+  desc_en: Payment transaction date
+  desc_source: community
+- name: PAYTRANSTOTAL
+  type: float
+  nullable: true
+  desc_tr: Ödeme hareket toplamı
+  desc_en: Payment transaction total
+  desc_source: community
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişleri referansı
+  desc_en: Item vouchers reference
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+- name: PAYTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme / tahsilat hareket referansı
+  desc_en: Payment/Collection transaction reference
+  desc_source: community
+  references:
+  - table: L_PAYTRANS
+    field: LOGICALREF
+    source: community
+- name: PAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: PAYTRCURR
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme hareketi döviz türü
+  desc_en: Payment transaction currency
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+indexes:
+- name: I021_06_REMINDHIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_REMINDHIST_I2
+  unique: false
+  primary: false
+  keys:
+  - CLIENTREF

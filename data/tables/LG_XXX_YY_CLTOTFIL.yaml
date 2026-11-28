@@ -1,0 +1,82 @@
+table: LG_XXX_YY_CLTOTFIL
+short: CLTOTFIL
+level: period
+desc_tr: Cari hesap aylık toplamları
+desc_en: Monthly account totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: TOTTYP
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap toplam türü
+  desc_en: AR/AP total type
+  desc_source: community
+- name: MONTH_
+  type: smallint
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: community
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: community
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: community
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+indexes:
+- name: I021_06_CLTOTFIL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLTOTFIL_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDREF
+  - TOTTYP
+  - MONTH_
+  - YEAR_
+  - BRANCH
+  - DEPARTMENT

@@ -1,0 +1,44 @@
+table: LG_XXX_YY_ORDCMFINTRANS
+short: ORDCMFINTRANS
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TRANSREF
+  type: int
+  nullable: true
+- name: ORDFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fişi referansı
+  desc_en: Order reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_ORDCMFINTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,32 @@
+table: LG_XXX_PAASDASH
+short: PAASDASH
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PANELNAME
+  type: varchar(101)
+  nullable: true
+- name: ID
+  type: int
+  nullable: true
+- name: SENDDATE
+  type: int
+  nullable: true
+- name: SENDTIME
+  type: int
+  nullable: true
+indexes:
+- name: I021_PAASDASH_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

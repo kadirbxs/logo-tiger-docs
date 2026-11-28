@@ -1,0 +1,199 @@
+table: LG_XXX_FINTABLEITEM
+short: FINTABLEITEM
+level: firm
+desc_tr: Mali tablo satırları
+desc_en: Financial statement lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SIDE
+  type: smallint
+  nullable: true
+- name: ITEMLEVEL
+  type: smallint
+  nullable: true
+  desc_tr: Hesabın hangi seviyesi
+  desc_en: Which level of account
+  desc_source: community
+- name: CALCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: REMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ters bakiye
+  desc_en: Inverse balance
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+- name: ITEMTYPE
+  type: smallint
+  nullable: true
+  enum:
+  - code: 1
+    tr: Grup
+    en: Group
+    source: community
+  - code: 2
+    tr: Hesap
+    en: Account
+    source: community
+  - code: 3
+    tr: Hesap aralığı
+    en: Account Range
+    source: community
+  - code: 4
+    tr: Ara toplam
+    en: Subtotal
+    source: community
+  - code: 6
+    tr: Kar /Zarar
+    en: Profit / Loss
+    source: community
+  - code: 8
+    tr: Sayfa düzeni
+    en: Page Setup
+    source: community
+  - code: 9
+    tr: Formül
+    en: Formula
+    source: community
+- name: TOTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hesap türü
+  desc_en: Account type
+  desc_source: community
+- name: ACCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hesap türü
+  desc_en: Account characteristic
+  desc_source: community
+- name: PRINTINREPORT
+  type: smallint
+  nullable: true
+  desc_tr: Rapor basımı
+  desc_en: Print in report
+  desc_source: community
+- name: CURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: F. currency type
+  desc_source: community
+- name: TOTALTL
+  type: float
+  nullable: true
+  desc_tr: Toplam TL
+  desc_en: Total TL
+  desc_source: community
+- name: TOTALCURR
+  type: float
+  nullable: true
+  desc_tr: Toplam döviz
+  desc_en: Total currency
+  desc_source: community
+- name: ITEMNAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Kalem adı
+  desc_en: Line item name
+  desc_source: curated
+- name: ITEMCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Hesap kodu
+  desc_en: Account code
+  desc_source: community
+- name: BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı başlangıç kodu
+  desc_en: Start code of account range
+  desc_source: community
+- name: ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı bitiş kodu
+  desc_en: End code of account range
+  desc_source: community
+- name: FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: RATES1
+  type: varchar(25)
+  nullable: true
+  desc_tr: (Bayi kullanımı için)
+  desc_en: Internal usage
+  desc_source: community
+- name: RATES2
+  type: varchar(25)
+  nullable: true
+  desc_tr: (Bayi kullanımı için)
+  desc_en: Internal usage
+  desc_source: community
+- name: RATES3
+  type: varchar(25)
+  nullable: true
+  desc_tr: (Bayi kullanımı için)
+  desc_en: Internal usage
+  desc_source: community
+- name: RATES4
+  type: varchar(25)
+  nullable: true
+  desc_tr: (Bayi kullanımı için)
+  desc_en: Internal usage
+  desc_source: community
+- name: TABLEREF
+  type: int
+  nullable: true
+  desc_tr: Finans tablosu referansı
+  desc_en: Financial table reference
+  desc_source: community
+- name: TAXDECLLNREF
+  type: int
+  nullable: true
+  desc_tr: Beyanname satırı referansı
+  desc_en: Tax declaration line reference
+  desc_source: curated
+- name: FIELDNR
+  type: smallint
+  nullable: true
+  desc_tr: Alan numarası
+  desc_en: Field number
+  desc_source: curated
+- name: TAXDECLTYP
+  type: smallint
+  nullable: true
+- name: KDV1TXT
+  type: varchar(201)
+  nullable: true
+indexes:
+- name: I021_FINTABLEITEM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

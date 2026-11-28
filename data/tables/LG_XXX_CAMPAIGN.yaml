@@ -1,0 +1,388 @@
+table: LG_XXX_CAMPAIGN
+short: CAMPAIGN
+level: firm
+desc_tr: Kampanya kartları
+desc_en: Campaign cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Satınalma
+    en: Satınalma
+    source: community
+  - code: 2
+    tr: Satış
+    en: Satış
+    source: community
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kampanya başlangıç tarihi
+  desc_en: Start date of campaign
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kampanya bitiş tarihi
+  desc_en: End date of campaign
+  desc_source: community
+- name: PRIORITYGRP
+  type: varchar(11)
+  nullable: true
+  desc_tr: Öncelik grubu
+  desc_en: Priority group
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: DONTFIXLINES
+  type: smallint
+  nullable: true
+  desc_tr: Kampanya koşullarını sağlayan malzeme satırları dağıtılabilir
+  desc_en: Material lines that realize campaign conditions can be distributed
+  desc_source: community
+- name: CLIENTCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap kodu
+  desc_en: Account receivable / payable code
+  desc_source: community
+- name: CLSPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu
+  desc_en: Account receivable / payable aux. code
+  desc_source: community
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: PAYPLANCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ödeme planı kodu
+  desc_en: Payment plan code
+  desc_source: community
+- name: PPGROUPCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Ödeme planı grup kodu
+  desc_en: Payment plan group code
+  desc_source: community
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: community
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: community
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: community
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: community
+- name: VARIABLEDEFS1
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 1
+  desc_en: Variable definition 1
+  desc_source: community
+- name: VARIABLEDEFS2
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 2
+  desc_en: Variable definition 2
+  desc_source: community
+- name: VARIABLEDEFS3
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 3
+  desc_en: Variable definition 3
+  desc_source: community
+- name: VARIABLEDEFS4
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 4
+  desc_en: Variable definition 4
+  desc_source: community
+- name: VARIABLEDEFS5
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 5
+  desc_en: Variable definition 5
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: DOCDOCODE
+  type: varchar(33)
+  nullable: true
+- name: DOCSPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Belge özel kodu
+  desc_en: Document special code
+  desc_source: curated
+- name: DOCCYPHCODE
+  type: varchar(11)
+  nullable: true
+- name: CLSPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 2
+  desc_en: Account special code 2
+  desc_source: curated
+- name: CLSPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 3
+  desc_en: Account special code 3
+  desc_source: curated
+- name: CLSPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 4
+  desc_en: Account special code 4
+  desc_source: curated
+- name: CLSPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 5
+  desc_en: Account special code 5
+  desc_source: curated
+- name: CLCYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap yetki kodu
+  desc_en: Account authorization code
+  desc_source: curated
+- name: VARIABLEDEFS21
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS22
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS23
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS24
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS25
+  type: varchar(251)
+  nullable: true
+- name: CLAPPLYCOUNT
+  type: smallint
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: VARIABLEDEFS37
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS36
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS38
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS310
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS39
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS32
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS31
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS33
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS35
+  type: varchar(251)
+  nullable: true
+- name: VARIABLEDEFS34
+  type: varchar(251)
+  nullable: true
+indexes:
+- name: I021_CAMPAIGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CAMPAIGN_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CODE
+- name: I021_CAMPAIGN_I3
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - NAME
+- name: I021_CAMPAIGN_I4
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - CODE
+- name: I021_CAMPAIGN_I5
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - NAME

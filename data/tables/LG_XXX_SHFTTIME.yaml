@@ -1,0 +1,77 @@
+table: LG_XXX_SHFTTIME
+short: SHFTTIME
+level: firm
+desc_tr: Vardiya saatleri
+desc_en: Shift times
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SHIFTREF
+  type: int
+  nullable: true
+  desc_tr: Vardiya referansı
+  desc_en: Shift reference
+  desc_source: community
+  references:
+  - table: L_SHIFT
+    field: LOGICALREF
+    source: community
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç zamanı
+  desc_en: Beginning time
+  desc_source: community
+- name: ENDTIME
+  type: int
+  nullable: true
+  desc_tr: Bitiş saati
+  desc_en: End time
+  desc_source: curated
+- name: SITEID
+  type: int
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: COSTFACTOR
+  type: float
+  nullable: true
+  desc_tr: Maliyet katsayısı
+  desc_en: Cost factor
+  desc_source: curated
+indexes:
+- name: I021_SHFTTIME_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SHFTTIME_I2
+  unique: false
+  primary: false
+  keys:
+  - SHIFTREF
+- name: I021_SHFTTIME_I3
+  unique: false
+  primary: false
+  keys:
+  - SITEID
+  - ORGLOGICREF

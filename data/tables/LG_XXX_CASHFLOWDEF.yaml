@@ -1,0 +1,41 @@
+table: LG_XXX_CASHFLOWDEF
+short: CASHFLOWDEF
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+indexes:
+- name: I021_CASHFLOWDEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

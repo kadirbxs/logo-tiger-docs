@@ -1,0 +1,94 @@
+table: LG_XXX_YY_CASHFLOWCARD
+short: CASHFLOWCARD
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REPCODE
+  type: varchar(51)
+  nullable: true
+- name: REPDESC
+  type: varchar(201)
+  nullable: true
+- name: SDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: FDATE
+  type: datetime
+  nullable: true
+- name: INCEXPTYP
+  type: smallint
+  nullable: true
+  desc_tr: Gelir / gider türü
+  desc_en: Income / expense type
+  desc_source: curated
+- name: BANKDTYP
+  type: smallint
+  nullable: true
+- name: BANKCTYP
+  type: smallint
+  nullable: true
+- name: CSTCHCKS
+  type: smallint
+  nullable: true
+- name: CSTPNOTES
+  type: smallint
+  nullable: true
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: BRNCHSTRG1
+  type: varchar(256)
+  nullable: true
+- name: BRNCHSTRG2
+  type: varchar(256)
+  nullable: true
+- name: BRNCHSTRG3
+  type: varchar(256)
+  nullable: true
+- name: BRNCHSTRG4
+  type: varchar(256)
+  nullable: true
+- name: BRNCHSTRG5
+  type: varchar(256)
+  nullable: true
+- name: BRNCHSTRCAP
+  type: varchar(251)
+  nullable: true
+- name: USRNR
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: STRMDATE
+  type: datetime
+  nullable: true
+- name: FTRMDATE
+  type: datetime
+  nullable: true
+indexes:
+- name: I021_06_CASHFLOWCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CASHFLOWCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - REPCODE

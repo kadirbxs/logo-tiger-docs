@@ -1,0 +1,143 @@
+table: LG_XXX_RETTAXPEGG
+short: RETTAXPEGG
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TAXDECLREF
+  type: int
+  nullable: true
+  desc_tr: Beyanname referansı
+  desc_en: Tax declaration reference
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: RETTYPE
+  type: smallint
+  nullable: true
+- name: PINVREF
+  type: int
+  nullable: true
+- name: PLINEREF
+  type: int
+  nullable: true
+- name: SINVREF
+  type: int
+  nullable: true
+- name: SLINEREF
+  type: int
+  nullable: true
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: curated
+- name: TOTALVAT
+  type: float
+  nullable: true
+  desc_tr: Toplam KDV
+  desc_en: Total VAT
+  desc_source: curated
+- name: PINVDATE
+  type: datetime
+  nullable: true
+- name: PINVDOCODE
+  type: varchar(33)
+  nullable: true
+- name: PINVFICHENO
+  type: varchar(17)
+  nullable: true
+- name: PPERIODNR
+  type: int
+  nullable: true
+- name: SPERIODNR
+  type: int
+  nullable: true
+- name: EXPORTVATAMNT
+  type: float
+  nullable: true
+- name: CUSTDOCNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Gümrük beyannamesi numarası
+  desc_en: Customs declaration number
+  desc_source: curated
+- name: RETTRANSCODE
+  type: varchar(11)
+  nullable: true
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: PEXIMFCTYPE
+  type: smallint
+  nullable: true
+- name: SEXIMFCTYPE
+  type: smallint
+  nullable: true
+- name: PLINETYPE
+  type: smallint
+  nullable: true
+- name: UPLOADTYPE
+  type: varchar(11)
+  nullable: true
+- name: DOCDISPER
+  type: int
+  nullable: true
+- name: DOCUPLPER
+  type: int
+  nullable: true
+- name: SMAINAMNT
+  type: float
+  nullable: true
+- name: VIDENNUMBER
+  type: varchar(51)
+  nullable: true
+- name: VREGNUMBER
+  type: varchar(51)
+  nullable: true
+- name: PAMOUNT
+  type: float
+  nullable: true
+- name: TOTALVATBASEDSLP
+  type: float
+  nullable: true
+- name: TOTALBASEDSLP
+  type: float
+  nullable: true
+indexes:
+- name: I021_RETTAXPEGG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

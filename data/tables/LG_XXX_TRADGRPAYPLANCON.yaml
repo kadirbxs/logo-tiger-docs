@@ -1,0 +1,35 @@
+table: LG_XXX_TRADGRPAYPLANCON
+short: TRADGRPAYPLANCON
+level: firm
+desc_tr: Ticari işlem grubu - ödeme planı bağlantıları
+desc_en: Trading group to payment plan links
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: TRDGRPREF
+  type: int
+  nullable: true
+- name: PAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+indexes:
+- name: I021_TRADGRPAYPLANCON_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

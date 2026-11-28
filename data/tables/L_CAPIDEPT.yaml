@@ -1,0 +1,74 @@
+table: L_CAPIDEPT
+short: L_CAPIDEPT
+level: system
+desc_tr: Bölüm tanımları
+desc_en: Department definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: NAME
+  type: varchar(61)
+  nullable: true
+  desc_tr: Bölüm adı
+  desc_en: Department name
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: MODDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: MODTIME
+  type: int
+  nullable: true
+  desc_tr: Son değişiklik zamanı
+  desc_en: Last modification time
+  desc_source: curated
+- name: PASSIVE
+  type: smallint
+  nullable: true
+  desc_tr: Pasif
+  desc_en: Passive (inactive)
+  desc_source: curated
+- name: NETFLAG
+  type: varchar(37)
+  nullable: true
+indexes:
+- name: CAPIDEPT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIDEPT_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - NR
+- name: CAPIDEPT_I3
+  unique: false
+  primary: false
+  keys:
+  - FIRMNR
+  - NAME

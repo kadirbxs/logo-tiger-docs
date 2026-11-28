@@ -1,0 +1,66 @@
+table: LG_XXX_YY_SRVNUMS
+short: SRVNUMS
+level: period
+desc_tr: Hizmet sipariş/sevk toplamları
+desc_en: Service order/shipment totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet kartı referansı
+  desc_en: Service card reference
+  desc_source: community
+  references:
+  - table: L_SRVCARD
+    field: LOGICALREF
+    source: community
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: DURATION
+  type: smallint
+  nullable: true
+  desc_tr: Süre
+  desc_en: Duration
+  desc_source: community
+- name: ORDERED
+  type: float
+  nullable: true
+  desc_tr: Verilen sipariş miktarı
+  desc_en: Purchase ordered quantity
+  desc_source: community
+- name: SHIPPED
+  type: float
+  nullable: true
+  desc_tr: Sevkedilen miktar
+  desc_en: Delivered quantity
+  desc_source: community
+- name: LASTTRDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son hareket tarihi
+  desc_en: Last transaction date
+  desc_source: community
+indexes:
+- name: I021_06_SRVNUMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_SRVNUMS_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDREF
+  - INVENNO

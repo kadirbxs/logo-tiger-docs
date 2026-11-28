@@ -1,0 +1,45 @@
+table: LG_XXX_YY_JOURNAL
+short: JOURNAL
+level: period
+desc_tr: İşyeri bazında son yevmiye bilgileri
+desc_en: Last journal entry information by branch
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BRANCHNR
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: LSTJNDATE
+  type: int
+  nullable: true
+  desc_tr: Son yevmiye tarihi
+  desc_en: Last journal date
+  desc_source: curated
+- name: LSTJNUMBER
+  type: int
+  nullable: true
+  desc_tr: Son yevmiye numarası
+  desc_en: Last journal number
+  desc_source: curated
+indexes:
+- name: I021_06_JOURNAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_JOURNAL_I2
+  unique: true
+  primary: false
+  keys:
+  - BRANCHNR
+  - LSTJNDATE
+  - LSTJNUMBER

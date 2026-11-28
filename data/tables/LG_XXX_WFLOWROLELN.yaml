@@ -1,0 +1,50 @@
+table: LG_XXX_WFLOWROLELN
+short: WFLOWROLELN
+level: firm
+desc_tr: İş akış rolü kullanıcı satırları
+desc_en: Workflow role user lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: WFROLEREF
+  type: int
+  nullable: true
+  desc_tr: İş akışı rolü referansı
+  desc_en: Workflow role reference
+  desc_source: curated
+  references:
+  - table: L_WFLOWROLE
+    field: LOGICALREF
+    source: community
+- name: WFUSERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: WFGRPNR
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_WFLOWROLELN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_WFLOWROLELN_I2
+  unique: false
+  primary: false
+  keys:
+  - WFROLEREF

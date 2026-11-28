@@ -1,0 +1,43 @@
+table: L_GTIP_DEF
+short: L_GTIP_DEF
+level: system
+desc_tr: GTİP kod açıklamaları
+desc_en: Customs tariff (GTIP) code descriptions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GTIPREF
+  type: int
+  nullable: true
+- name: INDEX_
+  type: int
+  nullable: true
+- name: DESCRIPTION
+  type: varchar(151)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+indexes:
+- name: GTIP_DEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: GTIP_DEF_I2
+  unique: false
+  primary: false
+  keys:
+  - GTIPREF
+- name: GTIP_DEF_I3
+  unique: true
+  primary: false
+  keys:
+  - GTIPREF
+  - INDEX_

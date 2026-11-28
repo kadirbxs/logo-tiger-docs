@@ -1,0 +1,78 @@
+table: L_POSDEFS
+short: L_POSDEFS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CHARTREF
+  type: int
+  nullable: true
+- name: WORKID
+  type: int
+  nullable: true
+- name: UPID
+  type: int
+  nullable: true
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: DEPTNR
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: CODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: EXP
+  type: varchar(81)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: UNITNR
+  type: smallint
+  nullable: true
+- name: ASSISTANT
+  type: smallint
+  nullable: true
+- name: EXPCENTER
+  type: varchar(17)
+  nullable: true
+  desc_tr: Masraf merkezi kodu
+  desc_en: Cost center code
+  desc_source: curated
+indexes:
+- name: POSDEFS_I1
+  unique: true
+  primary: false
+  keys:
+  - CHARTREF
+  - WORKID
+- name: POSDEFS_I2
+  unique: true
+  primary: false
+  keys:
+  - CHARTREF
+  - UPID
+  - CODE
+- name: POSDEFS_I3
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,81 @@
+table: L_GTIP_CODE
+short: L_GTIP_CODE
+level: system
+desc_tr: GTİP kodları
+desc_en: Customs tariff (GTIP) codes
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: CODEEMPTY
+  type: smallint
+  nullable: true
+- name: SELECTABLE
+  type: smallint
+  nullable: true
+  desc_tr: Seçilebilir
+  desc_en: Selectable
+  desc_source: curated
+- name: TAXRATE1
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 1
+  desc_en: Tax rate 1
+  desc_source: curated
+- name: TAXRATE2
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 2
+  desc_en: Tax rate 2
+  desc_source: curated
+- name: TAXRATE3
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 3
+  desc_en: Tax rate 3
+  desc_source: curated
+- name: TAXRATE4
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 4
+  desc_en: Tax rate 4
+  desc_source: curated
+- name: TAXRATE5
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı 5
+  desc_en: Tax rate 5
+  desc_source: curated
+indexes:
+- name: GTIP_CODE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: GTIP_CODE_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: GTIP_CODE_I3
+  unique: false
+  primary: false
+  keys:
+  - LEVEL_

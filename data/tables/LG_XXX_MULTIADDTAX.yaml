@@ -1,0 +1,32 @@
+table: LG_XXX_MULTIADDTAX
+short: MULTIADDTAX
+level: firm
+desc_tr: Kart bazında çoklu ek vergi atamaları
+desc_en: Multiple additional tax assignments per card
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+- name: CARDREF
+  type: int
+  nullable: true
+- name: ADDTAXREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi referansı
+  desc_en: Additional tax reference
+  desc_source: curated
+indexes:
+- name: I021_MULTIADDTAX_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

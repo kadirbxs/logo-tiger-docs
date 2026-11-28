@@ -1,0 +1,88 @@
+table: LG_XXX_STDCOSTPERIOD
+short: STDCOSTPERIOD
+level: firm
+desc_tr: Standart maliyet dönemleri
+desc_en: Standard cost periods
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Beginning date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onay bilgisi
+  desc_en: Approval info
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_STDCOSTPERIOD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STDCOSTPERIOD_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_STDCOSTPERIOD_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_STDCOSTPERIOD_I4
+  unique: true
+  primary: false
+  keys:
+  - BEGDATE
+- name: I021_STDCOSTPERIOD_I5
+  unique: true
+  primary: false
+  keys:
+  - ENDDATE

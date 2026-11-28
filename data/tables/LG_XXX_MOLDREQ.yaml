@@ -1,0 +1,38 @@
+table: LG_XXX_MOLDREQ
+short: MOLDREQ
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: MOLDREF
+  type: int
+  nullable: true
+  desc_tr: Kalıp referansı
+  desc_en: Mold reference
+  desc_source: curated
+indexes:
+- name: I021_MOLDREQ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MOLDREQ_I2
+  unique: true
+  primary: false
+  keys:
+  - WSREF
+  - MOLDREF

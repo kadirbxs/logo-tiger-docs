@@ -1,0 +1,53 @@
+table: LG_XXX_UTILINVMTCHLN
+short: UTILINVMTCHLN
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: curated
+- name: UIMTCHTBLREF
+  type: int
+  nullable: true
+- name: SERVICEREF
+  type: int
+  nullable: true
+- name: SERVICENO
+  type: varchar(25)
+  nullable: true
+- name: TAXRATE
+  type: float
+  nullable: true
+  desc_tr: Vergi oranı
+  desc_en: Tax rate
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+indexes:
+- name: I021_UTILINVMTCHLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

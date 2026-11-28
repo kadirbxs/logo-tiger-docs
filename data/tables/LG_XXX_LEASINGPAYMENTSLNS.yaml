@@ -1,0 +1,218 @@
+table: LG_XXX_LEASINGPAYMENTSLNS
+short: LEASINGPAYMENTSLNS
+level: firm
+desc_tr: Kiralama ödeme planı satırları
+desc_en: Leasing payment plan lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: PAYMENTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Ödeme tarihi
+  desc_en: Payment date
+  desc_source: curated
+- name: PAYMENTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Ödeme tutarı
+  desc_en: Payment amount
+  desc_source: curated
+- name: INTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Faiz tutarı
+  desc_en: Interest amount
+  desc_source: curated
+- name: MAINTOTAL
+  type: float
+  nullable: true
+- name: MAINREMAINED
+  type: float
+  nullable: true
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: BOSTATUS
+  type: smallint
+  nullable: true
+- name: VATINPAYMENTTOTAL
+  type: float
+  nullable: true
+- name: PAYMENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme türü
+  desc_en: Payment type
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: LEASINGREF
+  type: int
+  nullable: true
+  desc_tr: Leasing kaydı referansı
+  desc_en: Leasing record reference
+  desc_source: curated
+- name: TRANSTYPE
+  type: smallint
+  nullable: true
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst kayıt referansı
+  desc_en: Parent record reference
+  desc_source: curated
+- name: BNFCHREF
+  type: int
+  nullable: true
+  desc_tr: Banka fişi referansı
+  desc_en: Bank voucher reference
+  desc_source: curated
+- name: DEPRECIATION
+  type: float
+  nullable: true
+- name: PROFITLOSS
+  type: float
+  nullable: true
+- name: ACTACCREF
+  type: int
+  nullable: true
+- name: RENTOBL
+  type: float
+  nullable: true
+- name: INTRATE
+  type: float
+  nullable: true
+  desc_tr: Faiz oranı
+  desc_en: Interest rate
+  desc_source: curated
+- name: NPVTODAYVAL
+  type: float
+  nullable: true
+  desc_tr: Bugünkü net değer
+  desc_en: Net present value
+  desc_source: curated
+- name: TENANCY
+  type: float
+  nullable: true
+indexes:
+- name: I021_LEASINGPAYMENTSLNS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

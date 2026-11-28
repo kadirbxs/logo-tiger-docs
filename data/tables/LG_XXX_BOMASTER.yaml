@@ -1,0 +1,341 @@
+table: LG_XXX_BOMASTER
+short: BOMASTER
+level: firm
+desc_tr: Ürün reçeteleri
+desc_en: Bills of materials
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Ürün reçetesi kodu
+  desc_en: Bill of material code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ürün reçetesi açıklaması
+  desc_en: Bill of material description
+  desc_source: community
+- name: VALIDREVREF
+  type: int
+  nullable: true
+  desc_tr: Geçerli revizyon referansı
+  desc_en: Valid revision reference
+  desc_source: community
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: MAINPRODREF
+  type: int
+  nullable: true
+  desc_tr: Ana ürün referansı
+  desc_en: Main product reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onay bilgisi
+  desc_en: Approval info
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: DEMONTAJ
+  type: smallint
+  nullable: true
+  desc_tr: Demontaj
+  desc_en: Demounting
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: ROUTINGREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rotası referansı
+  desc_en: Production route reference
+  desc_source: community
+  references:
+  - table: L_ROUTING
+    field: LOGICALREF
+    source: community
+- name: PRODUCTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim satırı referansı
+  desc_en: Product line reference
+  desc_source: community
+  references:
+  - table: L_PRODUCTLINE
+    field: LOGICALREF
+    source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: VARIABLEDEFS1
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 1
+  desc_en: Variable definition 1
+  desc_source: curated
+- name: VARIABLEDEFS2
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 2
+  desc_en: Variable definition 2
+  desc_source: curated
+- name: VARIABLEDEFS3
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 3
+  desc_en: Variable definition 3
+  desc_source: curated
+- name: VARIABLEDEFS4
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 4
+  desc_en: Variable definition 4
+  desc_source: curated
+- name: VARIABLEDEFS5
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 5
+  desc_en: Variable definition 5
+  desc_source: curated
+- name: VARIABLEDEFS6
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 6
+  desc_en: Variable definition 6
+  desc_source: curated
+- name: VARIABLEDEFS7
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 7
+  desc_en: Variable definition 7
+  desc_source: curated
+- name: VARIABLEDEFS8
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 8
+  desc_en: Variable definition 8
+  desc_source: curated
+- name: VARIABLEDEFS9
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 9
+  desc_en: Variable definition 9
+  desc_source: curated
+- name: VARIABLEDEFS10
+  type: varchar(251)
+  nullable: true
+  desc_tr: Değişken tanımı 10
+  desc_en: Variable definition 10
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: SPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: NAME2
+  type: varchar(201)
+  nullable: true
+- name: IMAGE2INC
+  type: smallint
+  nullable: true
+  desc_tr: İkinci resim var
+  desc_en: Has second image
+  desc_source: curated
+- name: IMAGEINC
+  type: smallint
+  nullable: true
+  desc_tr: Resim var
+  desc_en: Has image
+  desc_source: curated
+indexes:
+- name: I021_BOMASTER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BOMASTER_I2
+  unique: true
+  primary: false
+  keys:
+  - BOMTYPE
+  - CODE
+- name: I021_BOMASTER_I3
+  unique: false
+  primary: false
+  keys:
+  - BOMTYPE
+  - NAME
+- name: I021_BOMASTER_I4
+  unique: false
+  primary: false
+  keys:
+  - MAINPRODREF
+- name: I021_BOMASTER_I5
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - BOMTYPE
+  - CODE
+- name: I021_BOMASTER_I6
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - BOMTYPE
+  - NAME
+- name: I021_BOMASTER_I7
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - VALIDREVREF
+  - BOMTYPE

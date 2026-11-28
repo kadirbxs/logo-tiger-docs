@@ -1,0 +1,380 @@
+table: LG_XXX_BANKACC
+short: BANKACC
+level: firm
+desc_tr: Banka hesapları
+desc_en: Bank accounts
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+- name: CODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka hesap kodu
+  desc_en: Bank account code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı adı
+  desc_en: Bank account name
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+  references:
+  - table: L_BNCARD
+    field: LOGICALREF
+    source: community
+- name: CHECKMARGIN
+  type: float
+  nullable: true
+  desc_tr: Çek kredi marjı
+  desc_en: Check loan margin
+  desc_source: community
+- name: NOTEMARGIN
+  type: float
+  nullable: true
+  desc_tr: Senet kredi marjı
+  desc_en: P. note loan margin
+  desc_source: community
+- name: CHECKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Çek kredi limiti
+  desc_en: Check loan limit
+  desc_source: community
+- name: NOTELIMIT
+  type: float
+  nullable: true
+  desc_tr: Senet kredi limiti
+  desc_en: P. note loan limit
+  desc_source: community
+- name: CUSTINTEREST
+  type: float
+  nullable: true
+  desc_tr: Cari hesap faizi
+  desc_en: Current account interest
+  desc_source: community
+- name: SKINTEREST
+  type: float
+  nullable: true
+  desc_tr: Senet karşılığı kredi faiz oranı (aylık)
+  desc_en: Interest rate of loan against promissory notes (monthly)
+  desc_source: curated
+- name: CKINTEREST
+  type: float
+  nullable: true
+  desc_tr: Çek karşılığı kredi faiz oranı (aylık)
+  desc_en: Interest rate of loan against cheques (monthly)
+  desc_source: curated
+- name: STOPAJPER
+  type: float
+  nullable: true
+  desc_tr: Stopaj oranı
+  desc_en: Withholding tax rate
+  desc_source: curated
+- name: FONPER
+  type: float
+  nullable: true
+  desc_tr: Fon oranı
+  desc_en: Fund rate
+  desc_source: community
+- name: CURRENCY
+  type: smallint
+  nullable: true
+  desc_tr: Hesap para birimi
+  desc_en: Account currency
+  desc_source: community
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: ACCOUNTNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesap numarası
+  desc_en: Bank account number
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: KKUSAGE
+  type: smallint
+  nullable: true
+  desc_tr: Kredi kartı hareketlerinde kullanılır
+  desc_en: Used in credit card transactions
+  desc_source: curated
+- name: COLLATRLLIMIT
+  type: float
+  nullable: true
+  desc_tr: Teminat limiti
+  desc_en: Collateral limit
+  desc_source: curated
+- name: CURRATETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kur türü
+  desc_en: Exchange rate type
+  desc_source: curated
+- name: WTHCLTRLINTEREST
+  type: float
+  nullable: true
+- name: WTHCLTRLLIMIT
+  type: float
+  nullable: true
+- name: USEDINPERIODS
+  type: smallint
+  nullable: true
+- name: IBAN
+  type: varchar(51)
+  nullable: true
+  desc_tr: IBAN numarası
+  desc_en: IBAN
+  desc_source: curated
+- name: CUTOFFDAY
+  type: smallint
+  nullable: true
+  desc_tr: Hesap kesim günü
+  desc_en: Statement cut-off day
+  desc_source: curated
+- name: LASTPAYMENTDAY
+  type: smallint
+  nullable: true
+  desc_tr: Son ödeme günü
+  desc_en: Last payment day
+  desc_source: curated
+- name: CREDITCARDLIMIT
+  type: float
+  nullable: true
+  desc_tr: Kredi kartı limiti
+  desc_en: Credit card limit
+  desc_source: curated
+- name: CREDITCARDNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kredi kartı numarası
+  desc_en: Credit card number
+  desc_source: curated
+- name: GLBBANKBRANCH
+  type: varchar(17)
+  nullable: true
+- name: DEFBNACCREF
+  type: int
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: BATCHNUM
+  type: varchar(17)
+  nullable: true
+- name: POSTERMINALNUM
+  type: varchar(31)
+  nullable: true
+  desc_tr: POS terminal numarası
+  desc_en: POS terminal number
+  desc_source: curated
+- name: DEFKSREF
+  type: int
+  nullable: true
+- name: POSTERMINALNUMUSE2
+  type: smallint
+  nullable: true
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: VATACC
+  type: smallint
+  nullable: true
+- name: ISPRECIOUSMETAL
+  type: smallint
+  nullable: true
+  desc_tr: Kıymetli maden hesabı
+  desc_en: Precious metal account
+  desc_source: curated
+- name: POSTERMINALNUM2
+  type: varchar(31)
+  nullable: true
+  desc_tr: POS terminal numarası 2
+  desc_en: POS terminal number 2
+  desc_source: curated
+- name: POSTERMINALNUMUSE1
+  type: smallint
+  nullable: true
+- name: EXPBNACCREF
+  type: int
+  nullable: true
+- name: CRDTCRDEXPDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kredi kartı son kullanma tarihi
+  desc_en: Credit card expiry date
+  desc_source: curated
+indexes:
+- name: I021_BANKACC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BANKACC_I2
+  unique: true
+  primary: false
+  keys:
+  - BANKREF
+  - CARDTYPE
+  - CODE
+- name: I021_BANKACC_I3
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CODE
+- name: I021_BANKACC_I4
+  unique: true
+  primary: false
+  keys:
+  - BANKREF
+  - ACTIVE
+  - CARDTYPE
+  - CODE
+- name: I021_BANKACC_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CARDTYPE
+  - CODE
+- name: I021_BANKACC_I6
+  unique: false
+  primary: false
+  keys:
+  - ACCOUNTNO
+- name: I021_BANKACC_I7
+  unique: false
+  primary: false
+  keys:
+  - GUID

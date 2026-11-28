@@ -1,0 +1,140 @@
+table: LG_XXX_YY_EXTRAINFO
+short: EXTRAINFO
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSNR
+  type: smallint
+  nullable: true
+- name: TYP
+  type: smallint
+  nullable: true
+- name: CODE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: DESCRIPTION
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: USERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: VAR_INT1
+  type: int
+  nullable: true
+- name: VAR_INT2
+  type: int
+  nullable: true
+- name: VAR_INT3
+  type: int
+  nullable: true
+- name: VAR_INT4
+  type: int
+  nullable: true
+- name: VAR_INT5
+  type: int
+  nullable: true
+- name: VAR_INT6
+  type: int
+  nullable: true
+- name: VAR_INT7
+  type: int
+  nullable: true
+- name: VAR_INT8
+  type: int
+  nullable: true
+- name: VAR_INT9
+  type: int
+  nullable: true
+- name: VAR_INT10
+  type: int
+  nullable: true
+- name: VAR_STR1
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR2
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR3
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR4
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR5
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR6
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR7
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR8
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR9
+  type: varchar(51)
+  nullable: true
+- name: VAR_STR10
+  type: varchar(51)
+  nullable: true
+- name: DAT_STR1
+  type: varchar(201)
+  nullable: true
+- name: DAT_STR2
+  type: varchar(201)
+  nullable: true
+- name: DAT_STR3
+  type: varchar(201)
+  nullable: true
+- name: DAT_STR4
+  type: varchar(201)
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: I021_06_EXTRAINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

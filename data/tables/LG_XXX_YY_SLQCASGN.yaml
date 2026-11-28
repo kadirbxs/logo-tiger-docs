@@ -1,0 +1,224 @@
+table: LG_XXX_YY_SLQCASGN
+short: SLQCASGN
+level: period
+desc_tr: Seri/lot kalite kontrol hareketleri
+desc_en: Serial/lot quality control transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ASGNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Atama türü
+  desc_en: Assignment type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Malzeme
+    en: Operation
+    source: community
+  - code: 2
+    tr: Operasyon
+    en: null
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=1
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=2
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=1
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=2
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketi referansı
+  desc_en: Item transaction reference
+  desc_source: community
+  references:
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=1
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=2
+- name: SLTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Lot / seri / stok yeri hareket referansı
+  desc_en: Lot / serial / location transaction reference
+  desc_source: community
+  references:
+  - table: L_SLTRANS
+    field: LOGICALREF
+    source: community
+- name: QCSETREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol seti referansı
+  desc_en: Inspection set reference
+  desc_source: community
+  references:
+  - table: L_QCSET
+    field: LOGICALREF
+    source: community
+- name: QCCODEREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol kodu
+  desc_en: Inspection code
+  desc_source: community
+- name: QCVALREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol değeri kodu
+  desc_en: Inspection value code
+  desc_source: community
+  references:
+  - table: L_QCLVAL
+    field: LOGICALREF
+    source: community
+- name: QCASGNLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol ataması referansı
+  desc_en: Inspection assignment reference
+  desc_source: community
+  references:
+  - table: L_QASGN
+    field: LOGICALREF
+    source: community
+- name: QCREVNO
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol ataması revizyon numarası
+  desc_en: Inspection assignment revision number
+  desc_source: community
+- name: QTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol tipi
+  desc_en: Inspection type
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: QVALUE
+  type: float
+  nullable: true
+  desc_tr: Kalite kontrol değeri
+  desc_en: Inspection value
+  desc_source: community
+- name: CONFIRMED
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol değeri uygunluğu
+  desc_en: Inspection value suitable
+  desc_source: community
+- name: QDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kalite kontrol değeri giriş tarihi
+  desc_en: Inspection value entering date
+  desc_source: community
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(201)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: CONDCONAMOUNT
+  type: float
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: QTIME
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol değeri giriş saati
+  desc_en: Quality control value entry time
+  desc_source: curated
+- name: CONDEXP
+  type: varchar(251)
+  nullable: true
+- name: NONCONAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Uygun olmayan miktar
+  desc_en: Nonconforming quantity
+  desc_source: curated
+- name: QCRESULT
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol sonucu
+  desc_en: Quality control result
+  desc_source: curated
+indexes:
+- name: I021_06_SLQCASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_SLQCASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - ASGNTYPE
+  - STTRANSREF
+  - LINENR
+- name: I021_06_SLQCASGN_I3
+  unique: false
+  primary: false
+  keys:
+  - ASGNTYPE
+  - SLTRANSREF
+  - LINENR

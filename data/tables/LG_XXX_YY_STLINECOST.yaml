@@ -1,0 +1,121 @@
+table: LG_XXX_YY_STLINECOST
+short: STLINECOST
+level: period
+desc_tr: Malzeme hareketi toplanmış maliyetleri
+desc_en: Item transaction rolled-up costs
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketi referansı
+  desc_en: Item transaction reference
+  desc_source: curated
+- name: ROLLUPMATERIALCOST
+  type: float
+  nullable: true
+- name: ROLLUPWSCOST
+  type: float
+  nullable: true
+- name: ROLLUPLABORCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOST
+  type: float
+  nullable: true
+- name: ROLLUPTOTALCOST
+  type: float
+  nullable: true
+- name: ROLLUPMATERIALRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPWSRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPLABORRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPTOTALRPCOST
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG1
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG2
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG3
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG4
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG5
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG6
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG7
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG8
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG9
+  type: float
+  nullable: true
+- name: ROLLUPOVERHCOSTG10
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG1
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG2
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG3
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG4
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG5
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG6
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG7
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG8
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG9
+  type: float
+  nullable: true
+- name: ROLLUPOVERHRPCOSTG10
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_STLINECOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_STLINECOST_I2
+  unique: true
+  primary: false
+  keys:
+  - STTRANSREF

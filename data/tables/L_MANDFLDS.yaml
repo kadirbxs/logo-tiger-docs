@@ -1,0 +1,515 @@
+table: L_MANDFLDS
+short: L_MANDFLDS
+level: system
+desc_tr: Zorunlu alan tanımları
+desc_en: Mandatory field definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: CAPTION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Başlık
+  desc_en: Caption
+  desc_source: curated
+- name: MANDATORY
+  type: smallint
+  nullable: true
+- name: DOCTYPE1
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 1
+  desc_en: Applicable document type 1
+  desc_source: curated
+- name: DOCTYPE2
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 2
+  desc_en: Applicable document type 2
+  desc_source: curated
+- name: DOCTYPE3
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 3
+  desc_en: Applicable document type 3
+  desc_source: curated
+- name: DOCTYPE4
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 4
+  desc_en: Applicable document type 4
+  desc_source: curated
+- name: DOCTYPE5
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 5
+  desc_en: Applicable document type 5
+  desc_source: curated
+- name: DOCTYPE6
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 6
+  desc_en: Applicable document type 6
+  desc_source: curated
+- name: DOCTYPE7
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 7
+  desc_en: Applicable document type 7
+  desc_source: curated
+- name: DOCTYPE8
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 8
+  desc_en: Applicable document type 8
+  desc_source: curated
+- name: DOCTYPE9
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 9
+  desc_en: Applicable document type 9
+  desc_source: curated
+- name: DOCTYPE10
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 10
+  desc_en: Applicable document type 10
+  desc_source: curated
+- name: DOCTYPE11
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 11
+  desc_en: Applicable document type 11
+  desc_source: curated
+- name: DOCTYPE12
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 12
+  desc_en: Applicable document type 12
+  desc_source: curated
+- name: DOCTYPE13
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 13
+  desc_en: Applicable document type 13
+  desc_source: curated
+- name: DOCTYPE14
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 14
+  desc_en: Applicable document type 14
+  desc_source: curated
+- name: DOCTYPE15
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 15
+  desc_en: Applicable document type 15
+  desc_source: curated
+- name: DOCTYPE16
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 16
+  desc_en: Applicable document type 16
+  desc_source: curated
+- name: DOCTYPE17
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 17
+  desc_en: Applicable document type 17
+  desc_source: curated
+- name: DOCTYPE18
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 18
+  desc_en: Applicable document type 18
+  desc_source: curated
+- name: DOCTYPE19
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 19
+  desc_en: Applicable document type 19
+  desc_source: curated
+- name: DOCTYPE20
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 20
+  desc_en: Applicable document type 20
+  desc_source: curated
+- name: DOCTYPE21
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 21
+  desc_en: Applicable document type 21
+  desc_source: curated
+- name: DOCTYPE22
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 22
+  desc_en: Applicable document type 22
+  desc_source: curated
+- name: DOCTYPE23
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 23
+  desc_en: Applicable document type 23
+  desc_source: curated
+- name: DOCTYPE24
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 24
+  desc_en: Applicable document type 24
+  desc_source: curated
+- name: DOCTYPE25
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli belge türü 25
+  desc_en: Applicable document type 25
+  desc_source: curated
+- name: TRNTYPE1
+  type: smallint
+  nullable: true
+- name: TRNTYPE2
+  type: smallint
+  nullable: true
+- name: TRNTYPE3
+  type: smallint
+  nullable: true
+- name: TRNTYPE4
+  type: smallint
+  nullable: true
+- name: TRNTYPE5
+  type: smallint
+  nullable: true
+- name: TRNTYPE6
+  type: smallint
+  nullable: true
+- name: TRNTYPE7
+  type: smallint
+  nullable: true
+- name: TRNTYPE8
+  type: smallint
+  nullable: true
+- name: TRNTYPE9
+  type: smallint
+  nullable: true
+- name: TRNTYPE10
+  type: smallint
+  nullable: true
+- name: TRNTYPE11
+  type: smallint
+  nullable: true
+- name: TRNTYPE12
+  type: smallint
+  nullable: true
+- name: TRNTYPE13
+  type: smallint
+  nullable: true
+- name: TRNTYPE14
+  type: smallint
+  nullable: true
+- name: TRNTYPE15
+  type: smallint
+  nullable: true
+- name: TRNTYPE16
+  type: smallint
+  nullable: true
+- name: TRNTYPE17
+  type: smallint
+  nullable: true
+- name: TRNTYPE18
+  type: smallint
+  nullable: true
+- name: TRNTYPE19
+  type: smallint
+  nullable: true
+- name: TRNTYPE20
+  type: smallint
+  nullable: true
+- name: TRNTYPE21
+  type: smallint
+  nullable: true
+- name: TRNTYPE22
+  type: smallint
+  nullable: true
+- name: TRNTYPE23
+  type: smallint
+  nullable: true
+- name: TRNTYPE24
+  type: smallint
+  nullable: true
+- name: TRNTYPE25
+  type: smallint
+  nullable: true
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: FRMSTRG1
+  type: varchar(255)
+  nullable: true
+- name: FRMSTRG2
+  type: varchar(255)
+  nullable: true
+- name: FRMSTRG3
+  type: varchar(255)
+  nullable: true
+- name: FRMSTRG4
+  type: varchar(255)
+  nullable: true
+- name: FRMSTRG5
+  type: varchar(255)
+  nullable: true
+- name: FRMSTRCAP
+  type: varchar(126)
+  nullable: true
+- name: LINEINFO
+  type: varchar(255)
+  nullable: true
+- name: MANDMINLEN
+  type: smallint
+  nullable: true
+- name: MANDMAXLEN
+  type: smallint
+  nullable: true
+- name: MANDVALUETYPE
+  type: smallint
+  nullable: true
+- name: EINVOICETYPE1
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 1
+  desc_en: Applicable e-Invoice type 1
+  desc_source: curated
+- name: EINVOICETYPE2
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 2
+  desc_en: Applicable e-Invoice type 2
+  desc_source: curated
+- name: EINVOICETYPE3
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 3
+  desc_en: Applicable e-Invoice type 3
+  desc_source: curated
+- name: EINVOICETYPE4
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 4
+  desc_en: Applicable e-Invoice type 4
+  desc_source: curated
+- name: EINVOICETYPE5
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 5
+  desc_en: Applicable e-Invoice type 5
+  desc_source: curated
+- name: EINVOICETYPE6
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 6
+  desc_en: Applicable e-Invoice type 6
+  desc_source: curated
+- name: EINVOICETYPE7
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 7
+  desc_en: Applicable e-Invoice type 7
+  desc_source: curated
+- name: EINVOICETYPE8
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 8
+  desc_en: Applicable e-Invoice type 8
+  desc_source: curated
+- name: EINVOICETYPE9
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 9
+  desc_en: Applicable e-Invoice type 9
+  desc_source: curated
+- name: EINVOICETYPE10
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-Fatura tipi 10
+  desc_en: Applicable e-Invoice type 10
+  desc_source: curated
+- name: EDESPATCHTYPE1
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 1
+  desc_en: Applicable e-Despatch type 1
+  desc_source: curated
+- name: EDESPATCHTYPE2
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 2
+  desc_en: Applicable e-Despatch type 2
+  desc_source: curated
+- name: EDESPATCHTYPE3
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 3
+  desc_en: Applicable e-Despatch type 3
+  desc_source: curated
+- name: EDESPATCHTYPE4
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 4
+  desc_en: Applicable e-Despatch type 4
+  desc_source: curated
+- name: EDESPATCHTYPE5
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 5
+  desc_en: Applicable e-Despatch type 5
+  desc_source: curated
+- name: EDESPATCHTYPE6
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 6
+  desc_en: Applicable e-Despatch type 6
+  desc_source: curated
+- name: EDESPATCHTYPE7
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 7
+  desc_en: Applicable e-Despatch type 7
+  desc_source: curated
+- name: EDESPATCHTYPE8
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 8
+  desc_en: Applicable e-Despatch type 8
+  desc_source: curated
+- name: EDESPATCHTYPE9
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 9
+  desc_en: Applicable e-Despatch type 9
+  desc_source: curated
+- name: EDESPATCHTYPE10
+  type: smallint
+  nullable: true
+  desc_tr: Geçerli e-İrsaliye türü 10
+  desc_en: Applicable e-Despatch type 10
+  desc_source: curated
+- name: ITEMTYPE1
+  type: smallint
+  nullable: true
+- name: ITEMTYPE2
+  type: smallint
+  nullable: true
+- name: ITEMTYPE3
+  type: smallint
+  nullable: true
+- name: ITEMTYPE4
+  type: smallint
+  nullable: true
+- name: ITEMTYPE5
+  type: smallint
+  nullable: true
+- name: ITEMTYPE6
+  type: smallint
+  nullable: true
+- name: ITEMTYPE7
+  type: smallint
+  nullable: true
+- name: ITEMTYPE8
+  type: smallint
+  nullable: true
+- name: ITEMTYPE9
+  type: smallint
+  nullable: true
+- name: ITEMTYPE10
+  type: smallint
+  nullable: true
+- name: ITEMTYPE11
+  type: smallint
+  nullable: true
+- name: ITEMTYPE12
+  type: smallint
+  nullable: true
+- name: ITEMTYPE13
+  type: smallint
+  nullable: true
+- name: ITEMTYPE14
+  type: smallint
+  nullable: true
+- name: ITEMTYPE15
+  type: smallint
+  nullable: true
+- name: ITEMTYPE16
+  type: smallint
+  nullable: true
+- name: ITEMTYPE17
+  type: smallint
+  nullable: true
+- name: ITEMTYPE18
+  type: smallint
+  nullable: true
+- name: ITEMTYPE19
+  type: smallint
+  nullable: true
+- name: ITEMTYPE20
+  type: smallint
+  nullable: true
+- name: ITEMTYPE21
+  type: smallint
+  nullable: true
+- name: ITEMTYPE22
+  type: smallint
+  nullable: true
+- name: ITEMTYPE23
+  type: smallint
+  nullable: true
+- name: ITEMTYPE24
+  type: smallint
+  nullable: true
+- name: ITEMTYPE25
+  type: smallint
+  nullable: true
+indexes:
+- name: MANDFLDS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: MANDFLDS_I2
+  unique: false
+  primary: false
+  keys:
+  - MODULENR
+- name: MANDFLDS_I3
+  unique: true
+  primary: false
+  keys:
+  - MODULENR
+  - LEVEL_
+  - NR

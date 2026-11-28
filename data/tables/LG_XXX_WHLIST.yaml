@@ -1,0 +1,280 @@
+table: LG_XXX_WHLIST
+short: WHLIST
+level: firm
+desc_tr: Ambar listeleri
+desc_en: Warehouse lists
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+  desc_tr: Ambar listesi türü
+  desc_en: Warehouse list type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Temin Ambarları
+    en: Temin Ambarları
+    source: community
+  - code: 2
+    tr: MPS Ambarları
+    en: MPS Ambarları
+    source: community
+- name: WHLIST1
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 1
+  desc_en: Warehouse list 1
+  desc_source: community
+- name: WHLIST2
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 2
+  desc_en: Warehouse list 2
+  desc_source: community
+- name: WHLIST3
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 3
+  desc_en: Warehouse list 3
+  desc_source: community
+- name: WHLIST4
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 4
+  desc_en: Warehouse list 4
+  desc_source: community
+- name: WHLIST5
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 5
+  desc_en: Warehouse list 5
+  desc_source: curated
+- name: WHLIST6
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 6
+  desc_en: Warehouse list 6
+  desc_source: curated
+- name: WHLIST7
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 7
+  desc_en: Warehouse list 7
+  desc_source: curated
+- name: WHLIST8
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 8
+  desc_en: Warehouse list 8
+  desc_source: curated
+- name: WHLIST9
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 9
+  desc_en: Warehouse list 9
+  desc_source: curated
+- name: WHLIST10
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 10
+  desc_en: Warehouse list 10
+  desc_source: curated
+- name: WHLIST11
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 11
+  desc_en: Warehouse list 11
+  desc_source: curated
+- name: WHLIST12
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 12
+  desc_en: Warehouse list 12
+  desc_source: curated
+- name: WHLIST13
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 13
+  desc_en: Warehouse list 13
+  desc_source: curated
+- name: WHLIST14
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 14
+  desc_en: Warehouse list 14
+  desc_source: curated
+- name: WHLIST15
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 15
+  desc_en: Warehouse list 15
+  desc_source: curated
+- name: WHLIST16
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 16
+  desc_en: Warehouse list 16
+  desc_source: curated
+- name: WHLIST17
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 17
+  desc_en: Warehouse list 17
+  desc_source: curated
+- name: WHLIST18
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 18
+  desc_en: Warehouse list 18
+  desc_source: curated
+- name: WHLIST19
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 19
+  desc_en: Warehouse list 19
+  desc_source: curated
+- name: WHLIST20
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 20
+  desc_en: Warehouse list 20
+  desc_source: curated
+- name: WHLIST21
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 21
+  desc_en: Warehouse list 21
+  desc_source: curated
+- name: WHLIST22
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 22
+  desc_en: Warehouse list 22
+  desc_source: curated
+- name: WHLIST23
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 23
+  desc_en: Warehouse list 23
+  desc_source: curated
+- name: WHLIST24
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 24
+  desc_en: Warehouse list 24
+  desc_source: curated
+- name: WHLIST25
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 25
+  desc_en: Warehouse list 25
+  desc_source: curated
+- name: WHLIST26
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 26
+  desc_en: Warehouse list 26
+  desc_source: curated
+- name: WHLIST27
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 27
+  desc_en: Warehouse list 27
+  desc_source: curated
+- name: WHLIST28
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 28
+  desc_en: Warehouse list 28
+  desc_source: curated
+- name: WHLIST29
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 29
+  desc_en: Warehouse list 29
+  desc_source: curated
+- name: WHLIST30
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 30
+  desc_en: Warehouse list 30
+  desc_source: curated
+- name: WHLIST31
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 31
+  desc_en: Warehouse list 31
+  desc_source: curated
+- name: WHLIST32
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 32
+  desc_en: Warehouse list 32
+  desc_source: curated
+- name: WHLIST33
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 33
+  desc_en: Warehouse list 33
+  desc_source: curated
+- name: WHLIST34
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 34
+  desc_en: Warehouse list 34
+  desc_source: curated
+- name: WHLIST35
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 35
+  desc_en: Warehouse list 35
+  desc_source: curated
+- name: WHLIST36
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 36
+  desc_en: Warehouse list 36
+  desc_source: curated
+- name: WHLIST37
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 37
+  desc_en: Warehouse list 37
+  desc_source: curated
+- name: WHLIST38
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 38
+  desc_en: Warehouse list 38
+  desc_source: curated
+- name: WHLIST39
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 39
+  desc_en: Warehouse list 39
+  desc_source: curated
+- name: WHLIST40
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ambar listesi 40
+  desc_en: Warehouse list 40
+  desc_source: curated
+indexes:
+- name: I021_WHLIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_WHLIST_I2
+  unique: true
+  primary: false
+  keys:
+  - TYP

@@ -1,0 +1,486 @@
+table: LG_XXX_YY_DEMANDLINE
+short: DEMANDLINE
+level: period
+desc_tr: Malzeme talep satırları
+desc_en: Material demand lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DEMANDFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Talep fişi referansı
+  desc_en: Demand slip reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Talep miktarı
+  desc_en: Requested quantity
+  desc_source: curated
+- name: MEETAMNT
+  type: float
+  nullable: true
+  desc_tr: Karşılanan miktar
+  desc_en: Fulfilled quantity
+  desc_source: curated
+- name: CANCAMOUNT
+  type: float
+  nullable: true
+  desc_tr: İptal edilen miktar
+  desc_en: Cancelled quantity
+  desc_source: curated
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: MEETTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Teslimat şekli
+  desc_en: Delivery type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Alış Siparişi
+    en: Purchase Order
+    source: community
+  - code: 1
+    tr: Üretim Emri
+    en: Production Order
+    source: community
+  - code: 2
+    tr: Ambar Fişi
+    en: Warehouse Voucher
+    source: community
+- name: PROCUREDATE
+  type: datetime
+  nullable: true
+  desc_tr: Temin tarihi
+  desc_en: Procurement date
+  desc_source: community
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of materials reference
+  desc_source: curated
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+- name: SPECODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(251)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durumu
+  desc_en: Status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: PAYDEFREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CPSTFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Karma koli satırı
+  desc_en: Mixed case line
+  desc_source: community
+- name: DETLINE
+  type: smallint
+  nullable: true
+  desc_tr: Detay satırı
+  desc_en: Detail line
+  desc_source: community
+- name: PREVLINEREF
+  type: int
+  nullable: true
+- name: PREVLINENO
+  type: smallint
+  nullable: true
+  desc_tr: Üst malzeme sınıfı satır numarası
+  desc_en: Parent material class line number
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: USERNAME
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: community
+- name: FICHEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Fiş tarihi
+  desc_en: Fiche date
+  desc_source: community
+- name: MRPLINEREF
+  type: int
+  nullable: true
+  desc_tr: MRP satırı referansı
+  desc_en: MRP line reference
+  desc_source: curated
+- name: MRPHEADREF
+  type: int
+  nullable: true
+  desc_tr: MRP başlığı referansı
+  desc_en: MRP header reference
+  desc_source: curated
+- name: ALTITEMUSE
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif malzeme kullanımı
+  desc_en: Using substitues material
+  desc_source: community
+- name: MRPHEADTYPE
+  type: smallint
+  nullable: true
+  desc_tr: MRP başlık türü
+  desc_en: MRP header type
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: MPS 2=MRP
+    en: MPS   2=MRP
+    source: community
+- name: ORDPEGUSE
+  type: smallint
+  nullable: true
+  desc_tr: Verilen sipariş bağlantıları
+  desc_en: Purchase orders conection
+  desc_source: community
+- name: ORDPEGAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Verilen sipariş bağlantıları miktarı
+  desc_en: Purchase orders connection amount
+  desc_source: community
+- name: PRICE
+  type: float
+  nullable: true
+  desc_tr: Birim fiyat
+  desc_en: Unit price
+  desc_source: community
+- name: PROCURETIME
+  type: int
+  nullable: true
+  desc_tr: Temin saati
+  desc_en: Procurement time
+  desc_source: curated
+- name: INVUSEPARAM
+  type: smallint
+  nullable: true
+  desc_tr: Kontrol edilecek ambarlar
+  desc_en: Warehouses to be checked
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emirleri referansı
+  desc_en: Production orders reference
+  desc_source: community
+- name: POLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri satırları referansı
+  desc_en: Production order lines reference
+  desc_source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emirleri referansı
+  desc_en: Work orders reference
+  desc_source: community
+- name: PLNSTFCREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişleri referansı
+  desc_en: Item vouchers reference
+  desc_source: community
+- name: PLNSTLREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketleri referansı
+  desc_en: Item transactions reference
+  desc_source: community
+- name: PLNFICHEPER
+  type: smallint
+  nullable: true
+  desc_tr: Planlanan fiş periyodu
+  desc_en: Planned slip period
+  desc_source: community
+- name: REALSRCINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Talep satırı kaynak ambarı
+  desc_en: Demand line real warehouse
+  desc_source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: CRSACCOUNTREF
+  type: int
+  nullable: true
+- name: CRSCENTERREF
+  type: int
+  nullable: true
+- name: CRSPROJECTREF
+  type: int
+  nullable: true
+- name: PRCURR
+  type: smallint
+  nullable: true
+  desc_tr: Fiyatlandırma dövizi türü
+  desc_en: Pricing currency
+  desc_source: curated
+- name: PRPRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat (fiyatlandırma dövizi)
+  desc_en: Price in pricing currency
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: MEETWITHSTOCK
+  type: smallint
+  nullable: true
+  desc_tr: Stoktan karşılansın
+  desc_en: Fulfill from stock
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PRODORDTYP
+  type: smallint
+  nullable: true
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+- name: PRCLISTREF
+  type: int
+  nullable: true
+  desc_tr: Fiyat kartı referansı
+  desc_en: Price card reference
+  desc_source: curated
+- name: FRCLINEREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_DEMANDLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DEMANDLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - DEMANDFICHEREF
+  - LINENO_
+- name: I021_06_DEMANDLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - PROCUREDATE
+- name: I021_06_DEMANDLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - DEMANDFICHEREF
+  - PREVLINEREF
+  - PREVLINENO
+- name: I021_06_DEMANDLINE_I5
+  unique: false
+  primary: false
+  keys:
+  - FICHEDATE
+- name: I021_06_DEMANDLINE_I6
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF

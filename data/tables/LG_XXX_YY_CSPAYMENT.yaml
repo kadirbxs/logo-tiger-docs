@@ -1,0 +1,107 @@
+table: LG_XXX_YY_CSPAYMENT
+short: CSPAYMENT
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PAYTYPE
+  type: smallint
+  nullable: true
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: CSHACCREF
+  type: int
+  nullable: true
+- name: CASHTRNSREF
+  type: int
+  nullable: true
+  desc_tr: Kasa hareketi referansı
+  desc_en: Cash transaction reference
+  desc_source: curated
+- name: BNFCREF
+  type: int
+  nullable: true
+- name: CLFCREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap fişi referansı
+  desc_en: Account voucher reference
+  desc_source: curated
+- name: CSREF
+  type: int
+  nullable: true
+  desc_tr: Çek/senet referansı
+  desc_en: Cheque/promissory note reference
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: curated
+- name: DUEDIFFAMNT
+  type: float
+  nullable: true
+  desc_tr: Vade farkı tutarı
+  desc_en: Due date difference amount
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir
+  desc_en: Carry-over
+  desc_source: curated
+indexes:
+- name: I021_06_CSPAYMENT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

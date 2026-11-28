@@ -1,0 +1,119 @@
+table: LG_XXX_PRODUCERPARAMS
+short: PRODUCERPARAMS
+level: firm
+desc_tr: Müstahsil kesinti parametreleri
+desc_en: Producer receipt deduction parameters
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: DIVNR
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: WHNR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: STOPAJPER1
+  type: float
+  nullable: true
+  desc_tr: Stopaj oranı 1 (%)
+  desc_en: Withholding tax rate 1 (%)
+  desc_source: curated
+- name: STOPAJPER2
+  type: float
+  nullable: true
+  desc_tr: Stopaj oranı 2 (%)
+  desc_en: Withholding tax rate 2 (%)
+  desc_source: curated
+- name: STOPAJPER3
+  type: float
+  nullable: true
+  desc_tr: Stopaj oranı 3 (%)
+  desc_en: Withholding tax rate 3 (%)
+  desc_source: curated
+- name: BORSAPER
+  type: float
+  nullable: true
+  desc_tr: Borsa tescil ücreti oranı (%)
+  desc_en: Commodity exchange fee rate (%)
+  desc_source: curated
+- name: BAGKURPER
+  type: float
+  nullable: true
+  desc_tr: Bağ-Kur oranı (%)
+  desc_en: Bag-Kur rate (%)
+  desc_source: curated
+- name: KOMISYONPER
+  type: float
+  nullable: true
+  desc_tr: Komisyon oranı (%)
+  desc_en: Commission rate (%)
+  desc_source: curated
+- name: KOMKDVPER
+  type: float
+  nullable: true
+  desc_tr: Komisyon KDV oranı (%)
+  desc_en: Commission VAT rate (%)
+  desc_source: curated
+- name: SSDFPER
+  type: float
+  nullable: true
+  desc_tr: SSDF oranı (%)
+  desc_en: SSDF rate (%)
+  desc_source: curated
+- name: EK1PER
+  type: float
+  nullable: true
+  desc_tr: Ek 1 oranı (%)
+  desc_en: Additional 1 rate (%)
+  desc_source: curated
+- name: EK2PER
+  type: float
+  nullable: true
+  desc_tr: Ek 2 oranı (%)
+  desc_en: Additional 2 rate (%)
+  desc_source: curated
+- name: EK3PER
+  type: float
+  nullable: true
+  desc_tr: Ek 3 oranı (%)
+  desc_en: Additional 3 rate (%)
+  desc_source: curated
+- name: EK4PER
+  type: float
+  nullable: true
+  desc_tr: Ek 4 oranı (%)
+  desc_en: Additional 4 rate (%)
+  desc_source: curated
+- name: EK5PER
+  type: float
+  nullable: true
+  desc_tr: Ek 5 oranı (%)
+  desc_en: Additional 5 rate (%)
+  desc_source: curated
+- name: BORSAMAXVALUE
+  type: float
+  nullable: true
+indexes:
+- name: I021_PRODUCERPARAMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

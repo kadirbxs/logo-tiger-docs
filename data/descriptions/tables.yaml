@@ -1,0 +1,1121 @@
+# Tablo açıklamaları (kısa ad)
+tables:
+  ABUDGETPRD:
+    tr: Analitik bütçe dönemleri
+    en: Analytic budget periods
+  ACCCODES:
+    tr: Muhasebe bağlantı kodları
+    en: Accounting integration (GL connection) codes
+  ACCDISTDETLN:
+    tr: Muhasebe fişi satırı dağıtım detayları (masraf merkezi/proje)
+    en: GL voucher line distribution details (cost center/project)
+  ACCDISTTEMP:
+    tr: Muhasebe dağıtım şablonları
+    en: Accounting distribution templates
+  ACCDISTTEMPLN:
+    tr: Muhasebe dağıtım şablonu satırları
+    en: Accounting distribution template lines
+  ACTIVITYAMNT:
+    tr: Üretim emri faaliyet miktarları
+    en: Production order activity amounts
+  ACTOVRHDDIST:
+    tr: Gerçekleşen genel gider dağıtımları
+    en: Actual overhead distributions
+  ADDTAX:
+    tr: Ek vergiler
+    en: Additional taxes
+  ADDTAXLINE:
+    tr: Ek vergi oran satırları
+    en: Additional tax rate lines
+  ANBDGTALLOCFC:
+    tr: Analitik bütçe aktarım fişleri
+    en: Analytic budget allocation slips
+  ANBDGTALLOCLN:
+    tr: Analitik bütçe aktarım fişi satırları
+    en: Analytic budget allocation slip lines
+  ANBDGTALLOCPRD:
+    tr: Analitik bütçe aktarım satırı dönem dağılımları
+    en: Analytic budget allocation line period breakdowns
+  ANBDGTREVFC:
+    tr: Analitik bütçe revizyon fişleri
+    en: Analytic budget revision slips
+  ANBDGTREVLN:
+    tr: Analitik bütçe revizyon fişi satırları
+    en: Analytic budget revision slip lines
+  ANBDGTREVPRD:
+    tr: Analitik bütçe revizyon satırı dönem dağılımları
+    en: Analytic budget revision line period breakdowns
+  ANBUDGET:
+    tr: Analitik bütçeler
+    en: Analytic budgets
+  ANBUDGETLN:
+    tr: Analitik bütçe satırları
+    en: Analytic budget lines
+  ANBUDGETPRD:
+    tr: Analitik bütçe satırı dönem dağılımları
+    en: Analytic budget line period breakdowns
+  APPPARAM:
+    tr: Kullanıcı bazında uygulama görünüm parametreleri
+    en: Per-user application display parameters
+  APPROVE:
+    tr: Modül ve işyeri bazında onay tarihleri
+    en: Approval dates by module and branch
+  ASCOND:
+    tr: Alış/satış koşulları
+    en: Purchase/sales conditions
+  AVGCURRS:
+    tr: Dönem ortalama döviz kurları
+    en: Period average exchange rates
+  BANKACC:
+    tr: Banka hesapları
+    en: Bank accounts
+  BARCODETMP:
+    tr: Barkod şablonları
+    en: Barcode templates
+  BNCARD:
+    tr: Banka kartları
+    en: Bank cards
+  BNCREDITCARD:
+    tr: Banka kredileri
+    en: Bank loans
+  BNCREPAYTR:
+    tr: Banka kredisi geri ödeme hareketleri
+    en: Bank loan repayment transactions
+  BNCRROTINTRATE:
+    tr: Banka kredisi değişken faiz oranları
+    en: Bank loan floating interest rates
+  BNFICHE:
+    tr: Banka fişleri
+    en: Bank slips
+  BNFLINE:
+    tr: Banka hareketleri
+    en: Bank transactions
+  BNTOTFIL:
+    tr: Banka aylık toplamları
+    en: Monthly bank totals
+  BOMASTER:
+    tr: Ürün reçeteleri
+    en: Bills of materials
+  BOMLINE:
+    tr: Reçete satırları
+    en: Bill of materials lines
+  BOMPARAM:
+    tr: Reçete parametreleri
+    en: Bill of materials parameters
+  BOMREVSN:
+    tr: Reçete revizyonları
+    en: Bill of materials revisions
+  BOMVRNTFORMULA:
+    tr: Reçete satırı varyant formülleri
+    en: BOM line variant formulas
+  CAMPAIGN:
+    tr: Kampanya kartları
+    en: Campaign cards
+  CHANGELOG:
+    tr: Kayıt değişiklik günlüğü
+    en: Record change log
+  CHARASGN:
+    tr: Malzeme özellik atamaları
+    en: Item characteristic assignments
+  CHARCODE:
+    tr: Malzeme özellikleri
+    en: Item characteristics
+  CHARSET:
+    tr: Özellik setleri
+    en: Characteristic sets
+  CHARSETASGN:
+    tr: Özellik seti özellik atamaları
+    en: Characteristic set assignments
+  CHARVAL:
+    tr: Özellik değerleri
+    en: Characteristic values
+  CLBRANCHPAYPLANS:
+    tr: Cari hesap işyeri bazında ödeme planları
+    en: Account payment plans by branch
+  CLCARD:
+    tr: Cari hesap kartları
+    en: Customer/vendor account cards
+  CLCOLLATRLRISK:
+    tr: Cari hesap teminat risk bilgileri
+    en: Account collateral risk information
+  CLFICHE:
+    tr: Cari hesap fişleri
+    en: Customer/vendor account slips
+  CLFLINE:
+    tr: Cari hesap hareketleri
+    en: Customer/vendor account transactions
+  CLINTEL:
+    tr: Cari hesap ek açıklamaları
+    en: Account additional notes
+  CLRNUMS:
+    tr: Cari hesap risk toplamları
+    en: Account risk totals
+  CLTOTFIL:
+    tr: Cari hesap aylık toplamları
+    en: Monthly account totals
+  CMPGNLINE:
+    tr: Kampanya satırları
+    en: Campaign lines
+  COLLATRLCARD:
+    tr: Teminat kartları
+    en: Collateral cards
+  COLLATRLROLL:
+    tr: Teminat bordroları
+    en: Collateral rolls
+  COLLATRLTRAN:
+    tr: Teminat hareketleri
+    en: Collateral transactions
+  COLLCOMMPAYTR:
+    tr: Teminat komisyon ödeme hareketleri
+    en: Collateral commission payment transactions
+  COPRDBOM:
+    tr: Reçete yan ürün atamaları
+    en: BOM co-product assignments
+  COSTDISTFC:
+    tr: Maliyet dağıtım fişleri
+    en: Cost distribution slips
+  COSTDISTLN:
+    tr: Maliyet dağıtım fişi hizmet satırları
+    en: Cost distribution slip service lines
+  COSTDISTPEG:
+    tr: Maliyet dağıtımı malzeme hareketi bağlantıları
+    en: Cost distribution links to item transactions
+  CRDACREF:
+    tr: Kart muhasebe hesap bağlantıları
+    en: Card GL account links
+  CREDITLETTERS:
+    tr: Akreditifler
+    en: Letters of credit
+  CSCARD:
+    tr: Çek/senet kartları
+    en: Cheque/promissory note cards
+  CSHTOTS:
+    tr: Kasa toplamları
+    en: Cash register totals
+  CSROLL:
+    tr: Çek/senet bordroları
+    en: Cheque/promissory note rolls
+  CSTRANS:
+    tr: Çek/senet hareketleri
+    en: Cheque/promissory note transactions
+  DATAEXCHHISTORY:
+    tr: Veri aktarım geçmişi
+    en: Data exchange history
+  DECARDS:
+    tr: İndirim/masraf kartları
+    en: Discount/expense cards
+  DEFNFLDSCARDV:
+    tr: Kartlara ait tanımlı alan değerleri
+    en: User-defined field values for cards
+  DEFNFLDSTRANV:
+    tr: Hareketlere ait tanımlı alan değerleri
+    en: User-defined field values for transactions
+  DEMANDFICHE:
+    tr: Malzeme talep fişleri
+    en: Material demand slips
+  DEMANDLINE:
+    tr: Malzeme talep satırları
+    en: Material demand lines
+  DEMANDPEGGING:
+    tr: Talep karşılama bağlantıları
+    en: Demand fulfilment links
+  DIIB:
+    tr: Dahilde işleme izin belgeleri
+    en: Inward processing permits
+  DIIBBOMLINE:
+    tr: Dahilde işleme izin belgesi ihraç-ithal eşleşme satırları
+    en: Inward processing permit export-import matching lines
+  DIIBLINE:
+    tr: Dahilde işleme izin belgesi satırları
+    en: Inward processing permit lines
+  DISCPAYLINES:
+    tr: Ödeme planı satırı indirim oranları
+    en: Payment plan line discount rates
+  DISCPAYTRANS:
+    tr: Ödeme hareketi indirim kayıtları
+    en: Payment transaction discount records
+  DISPLINE:
+    tr: İş emirleri
+    en: Work orders
+  DISPLINECOST:
+    tr: İş emri maliyetleri
+    en: Work order costs
+  DISTLINE:
+    tr: Dağıtım şablonu satırları
+    en: Distribution template lines
+  DISTORD:
+    tr: Dağıtım emirleri
+    en: Distribution orders
+  DISTORDLINE:
+    tr: Dağıtım emri satırları
+    en: Distribution order lines
+  DISTROUTING:
+    tr: Dağıtım rotaları
+    en: Distribution routes
+  DISTROUTLINE:
+    tr: Dağıtım rotası satırları
+    en: Distribution route lines
+  DISTTEMP:
+    tr: Dağıtım şablonları
+    en: Distribution templates
+  DISTVEHICLE:
+    tr: Dağıtım araçları
+    en: Distribution vehicles
+  EARCHIVEDET:
+    tr: e-Arşiv fatura detayları
+    en: e-Archive invoice details
+  EBOOKDETAILDOC:
+    tr: e-Defter belge detayları
+    en: e-Ledger document details
+  EBOOKINFO:
+    tr: e-Defter bilgileri
+    en: e-Ledger records
+  EBOOKPARAMS:
+    tr: e-Defter parametreleri
+    en: e-Ledger parameters
+  EINVOICEDET:
+    tr: e-Fatura detayları
+    en: e-Invoice details
+  EMCENTER:
+    tr: Masraf merkezleri
+    en: Cost centers
+  EMFICHE:
+    tr: Muhasebe fişleri
+    en: General ledger vouchers
+  EMFLINE:
+    tr: Muhasebe fişi satırları
+    en: General ledger transactions
+  EMFLNINFCOEF:
+    tr: Muhasebe hareketleri enflasyon katsayıları
+    en: GL transaction inflation coefficients
+  EMGRPASS:
+    tr: Çalışan - çalışan grubu atamaları
+    en: Employee to employee group assignments
+  EMPGROUP:
+    tr: Çalışan grupları
+    en: Employee groups
+  EMPLOYEE:
+    tr: Çalışanlar
+    en: Employees
+  EMUHACC:
+    tr: Muhasebe hesapları
+    en: General ledger accounts
+  EMUHACCSUBACCASGN:
+    tr: Muhasebe hesabı alt hesap atamaları
+    en: GL account sub-account assignments
+  EMUHTOT:
+    tr: Muhasebe hesapları aylık toplamları
+    en: Monthly general ledger totals
+  ENGCLINE:
+    tr: Mühendislik değişiklik hareketleri
+    en: Engineering change transactions
+  EPRODUCERRECDET:
+    tr: e-Müstahsil makbuzu detayları
+    en: e-Producer receipt details
+  EXCEPT:
+    tr: Çalışma takvimi istisnaları
+    en: Calendar exceptions
+  EXIMDISTFC:
+    tr: İthalat masraf dağıtım fişleri
+    en: Import expense distribution slips
+  EXIMDISTLN:
+    tr: İthalat masraf dağıtım fişi hizmet satırları
+    en: Import expense distribution service lines
+  EXIMDISTPEG:
+    tr: İthalat masraf dağıtımı malzeme hareketi bağlantıları
+    en: Import expense distribution links to item transactions
+  EXIMWHFC:
+    tr: Antrepo fişleri
+    en: Bonded warehouse slips
+  EXIMWHTRANS:
+    tr: Antrepo fişi satırları
+    en: Bonded warehouse slip lines
+  EXPCREDITCRD:
+    tr: İhracat kredileri
+    en: Export loans
+  EXPCREDITLN:
+    tr: İhracat kredisi satırları
+    en: Export loan lines
+  FAPRODNUMS:
+    tr: Sabit kıymet aylık üretim miktarları
+    en: Fixed asset monthly production quantities
+  FAREGIST:
+    tr: Sabit kıymet kayıtları
+    en: Fixed asset records
+  FAREGNEWVALUE:
+    tr: Sabit kıymet yeni değer kayıtları
+    en: Fixed asset new value records
+  FATRANS:
+    tr: Demirbaş zimmet hareketleri
+    en: Fixed asset assignment (custody) transactions
+  FAYEAR:
+    tr: Sabit kıymet yıllık kayıtları
+    en: Fixed asset annual records
+  FAYEARSTOP:
+    tr: Sabit kıymet amortisman durdurma dönemleri
+    en: Fixed asset depreciation suspension periods
+  FINTABLEITEM:
+    tr: Mali tablo satırları
+    en: Financial statement lines
+  FINTBLHEADER:
+    tr: Mali tablo tanımları
+    en: Financial statement definitions
+  FINTBLLINEACC:
+    tr: Mali tablo satırı hesap bağlantıları
+    en: Financial statement line account links
+  FIRMDOC:
+    tr: Firma düzeyi ekli veriler (resim, metin)
+    en: Company-level attached data (images, texts)
+  FOLDER:
+    tr: Doküman dizin bilgileri
+    en: Document directory information
+  FORECASTHEAD:
+    tr: Talep tahmini başlıkları
+    en: Demand forecast headers
+  FORECASTLINE:
+    tr: Talep tahmini satırları
+    en: Demand forecast lines
+  FRMPRDPARAM:
+    tr: Firma üretim parametreleri
+    en: Company production parameters
+  GIBACCFICHE:
+    tr: İşletme defteri fişleri
+    en: Business ledger slips
+  GIBACCFICHELN:
+    tr: İşletme defteri fişi satırları
+    en: Business ledger slip lines
+  GNTOTBN:
+    tr: Banka genel toplamları
+    en: Bank grand totals
+  GNTOTCL:
+    tr: Cari hesap genel toplamları
+    en: Account grand totals
+  GNTOTCSH:
+    tr: Kasa genel toplamları
+    en: Cash register grand totals
+  GNTOTST:
+    tr: Malzeme ambar genel toplamları
+    en: Item warehouse grand totals
+  GNTOTVRNT:
+    tr: Varyant ambar genel toplamları
+    en: Variant warehouse grand totals
+  GUARANTEELINE:
+    tr: Sabit kıymet garanti bilgileri
+    en: Fixed asset warranty information
+  GUARANTOR:
+    tr: Kefil bilgileri
+    en: Guarantor information
+  HISTORY:
+    tr: Kayıt değişiklik geçmişi
+    en: Record modification history
+  INSTALCARD:
+    tr: Taksit kartları
+    en: Installment cards
+  INVDEF:
+    tr: Malzeme ambar bilgileri
+    en: Item warehouse information
+  INVENVAL:
+    tr: Envanter değerleme fişleri
+    en: Inventory valuation slips
+  INVENVALLN:
+    tr: Envanter değerleme satırları
+    en: Inventory valuation lines
+  INVEXIMINFO:
+    tr: Fatura dış ticaret bilgileri
+    en: Invoice import/export information
+  INVEXIMLINES:
+    tr: Fatura satırı dış ticaret bilgileri
+    en: Invoice line import/export information
+  INVOICE:
+    tr: Faturalar
+    en: Invoices
+  INVOICEINTEL:
+    tr: Fatura ek açıklamaları
+    en: Invoice additional notes
+  ITEMCATEGORY:
+    tr: Malzeme kategorileri
+    en: Item categories
+  ITEMCATEGORYLINE:
+    tr: Malzeme kategorisi satırları
+    en: Item category lines
+  ITEMS:
+    tr: Malzeme kartları
+    en: Item cards
+  ITEMSUBS:
+    tr: Malzeme alternatifleri
+    en: Item substitutes
+  ITMBOMAS:
+    tr: Malzeme - reçete atamaları
+    en: Item to BOM assignments
+  ITMCLSAS:
+    tr: Malzeme sınıfı - malzeme atamaları
+    en: Item class assignments
+  ITMFACTP:
+    tr: Malzeme fabrika planlama bilgileri
+    en: Item plant planning information
+  ITMLVLTMP:
+    tr: Malzeme stok seviye şablonları
+    en: Item stock level templates
+  ITMLVLTMPLN:
+    tr: Malzeme stok seviye şablonu satırları
+    en: Item stock level template lines
+  ITMUNITA:
+    tr: Malzeme birim atamaları
+    en: Item unit assignments
+  ITMWSDEF:
+    tr: Malzeme iş istasyonu seviye bilgileri
+    en: Item workstation level information
+  ITMWSTOT:
+    tr: Malzeme iş istasyonu toplamları
+    en: Item workstation totals
+  JOURNAL:
+    tr: İşyeri bazında son yevmiye bilgileri
+    en: Last journal entry information by branch
+  KSCARD:
+    tr: Kasa kartları
+    en: Cash registers
+  KSDISTDETLINES:
+    tr: Kasa hareketi dağıtım detay satırları
+    en: Cash transaction distribution detail lines
+  KSLINES:
+    tr: Kasa hareketleri
+    en: Cash register transactions
+  LABORREQ:
+    tr: Operasyon çalışan gereksinimleri
+    en: Operation employee requirements
+  LEASINGPAYMENTS:
+    tr: Kiralama ödeme planları
+    en: Leasing payment plans
+  LEASINGPAYMENTSLNS:
+    tr: Kiralama ödeme planı satırları
+    en: Leasing payment plan lines
+  LEASINGREG:
+    tr: Kiralama kayıtları
+    en: Leasing records
+  LEASINGREGLN:
+    tr: Kiralama kayıt satırları
+    en: Leasing record lines
+  LNGEXCSETS:
+    tr: Kayıt alanlarının dil karşılıkları
+    en: Field translations per language
+  LNOPASGN:
+    tr: Reçete satırı - operasyon atamaları
+    en: BOM line to operation assignments
+  LOCATION:
+    tr: Stok yerleri
+    en: Stock locations
+  LOGREP:
+    tr: Log kayıtları
+    en: Log records
+  L_BANKCODE:
+    tr: Banka kodları
+    en: Bank codes
+  L_BNBRANCH:
+    tr: Banka şube kodları
+    en: Bank branch codes
+  L_CAPIDEPT:
+    tr: Bölüm tanımları
+    en: Department definitions
+  L_CAPIDIV:
+    tr: İşyeri tanımları
+    en: Branch (division) definitions
+  L_CAPIDOC:
+    tr: Sistem düzeyi ekli veriler (resim, metin)
+    en: System-level attached data (images, texts)
+  L_CAPIFACTORY:
+    tr: Fabrika tanımları
+    en: Factory definitions
+  L_CAPIFIRM:
+    tr: Firma tanımları
+    en: Company definitions
+  L_CAPIGROUP:
+    tr: Kullanıcı grupları
+    en: User groups
+  L_CAPIPERIOD:
+    tr: Firma dönem tanımları
+    en: Company period definitions
+  L_CAPIROLE:
+    tr: Kullanıcı rolleri
+    en: User roles
+  L_CAPIUSER:
+    tr: Kullanıcılar
+    en: Users
+  L_CAPIVERS:
+    tr: Firma veritabanı sürüm bilgileri
+    en: Company database version information
+  L_CAPIWHOUSE:
+    tr: Ambar tanımları
+    en: Warehouse definitions
+  L_CITY:
+    tr: İller
+    en: Cities
+  L_COUNTRY:
+    tr: Ülkeler
+    en: Countries
+  L_CURRENCYLIST:
+    tr: Döviz türleri
+    en: Currency types
+  L_CURRENCYPARS:
+    tr: Döviz parametreleri
+    en: Currency parameters
+  L_CUSTOM:
+    tr: Gümrük idareleri
+    en: Customs offices
+  L_DAILYEXCHANGES:
+    tr: Günlük döviz kurları
+    en: Daily exchange rates
+  L_DEFNFLDSD:
+    tr: Tanımlı alan tanımları
+    en: User-defined field definitions
+  L_DISTRICT:
+    tr: Semtler
+    en: Districts
+  L_DRIVERS:
+    tr: Şoförler
+    en: Drivers
+  L_FIRMPARAMS:
+    tr: Firma parametreleri
+    en: Company parameters
+  L_FREEZONE:
+    tr: Serbest bölgeler
+    en: Free zones
+  L_GIBDOCTYPE:
+    tr: GİB belge türleri
+    en: Revenue Administration (GIB) document types
+  L_GOUSERS:
+    tr: Kullanıcı oturum kayıtları
+    en: User login records
+  L_GTIP_CODE:
+    tr: GTİP kodları
+    en: Customs tariff (GTIP) codes
+  L_GTIP_DEF:
+    tr: GTİP kod açıklamaları
+    en: Customs tariff (GTIP) code descriptions
+  L_LDOCNUM:
+    tr: Belge numaralama tanımları
+    en: Document numbering definitions
+  L_LNGEXCLS:
+    tr: Sistem kayıt alanlarının dil karşılıkları
+    en: System field translations per language
+  L_LOG:
+    tr: Sistem log kayıtları
+    en: System log records
+  L_MANDFLDS:
+    tr: Zorunlu alan tanımları
+    en: Mandatory field definitions
+  L_MESSAGEATT:
+    tr: Kullanıcı mesajı ekleri
+    en: User message attachments
+  L_MESSAGES:
+    tr: Kullanıcı mesajları
+    en: User messages
+  L_NET:
+    tr: Ağ kilit kayıtları
+    en: Network lock records
+  L_PAYTYPES:
+    tr: Dış ticaret ödeme şekilleri
+    en: Foreign trade payment types
+  L_PCKCODES:
+    tr: Ambalaj kodları
+    en: Packaging codes
+  L_POSTCODE:
+    tr: Posta kodları
+    en: Postal codes
+  L_PRICEINDEX:
+    tr: Fiyat endeksleri
+    en: Price indices
+  L_PRICEINDEXTYP:
+    tr: Fiyat endeksi türleri
+    en: Price index types
+  L_REDISCINTRATES:
+    tr: Reeskont faiz oranları
+    en: Rediscount interest rates
+  L_REGIMETYP:
+    tr: Gümrük rejim türleri
+    en: Customs regime types
+  L_RPFILTSXXX:
+    tr: Rapor filtre şablonları
+    en: Report filter templates
+  L_RPLAYS_XXX:
+    tr: Rapor tasarımları
+    en: Report layouts
+  L_SHPAGENT:
+    tr: Taşıyıcı firmalar
+    en: Shipping agents
+  L_SHPTYPES:
+    tr: Teslim şekilleri
+    en: Shipment types
+  L_TAXOFFICE:
+    tr: Vergi daireleri
+    en: Tax offices
+  L_TOWN:
+    tr: İlçeler
+    en: Towns
+  L_TRADGRP:
+    tr: Ticari işlem grupları
+    en: Trading groups
+  L_USERSDEF:
+    tr: Kullanıcı varsayılan firma/işyeri/ambar tanımları
+    en: User default company/branch/warehouse settings
+  MAINTANENCELINE:
+    tr: Sabit kıymet bakım kayıtları
+    en: Fixed asset maintenance records
+  MARK:
+    tr: Markalar
+    en: Brands
+  MARKET:
+    tr: Malzeme market bilgileri (terazi, reyon)
+    en: Item retail information (scales, departments)
+  MNTDEMANDFICHE:
+    tr: Bakım talep fişleri
+    en: Maintenance request slips
+  MNTDEMANDLINE:
+    tr: Bakım talep satırları
+    en: Maintenance request lines
+  MNTLIFEHIST:
+    tr: Bakım ömür geçmişi
+    en: Maintenance life history
+  MNTORDERFICHE:
+    tr: Bakım iş emirleri
+    en: Maintenance work orders
+  MNTORDERLINE:
+    tr: Bakım iş emri satırları
+    en: Maintenance work order lines
+  MNTTEMPLATE:
+    tr: Bakım şablonları
+    en: Maintenance templates
+  MNTTEMPLATEASGN:
+    tr: Bakım şablonu atamaları
+    en: Maintenance template assignments
+  MNTTEMPLATELINE:
+    tr: Bakım şablonu satırları
+    en: Maintenance template lines
+  MRPHEAD:
+    tr: MRP ve MPS başlıkları
+    en: MRP and MPS headers
+  MRPITEM:
+    tr: MRP malzemeleri
+    en: MRP items
+  MRPLINE:
+    tr: MRP satırları
+    en: MRP lines
+  MRPPEGGING:
+    tr: MRP bağlantıları
+    en: MRP pegging
+  MRPPROPOSAL:
+    tr: MRP önerileri
+    en: MRP proposals
+  MSGTEMPLATE:
+    tr: Mesaj şablonları
+    en: Message templates
+  MULTIADDTAX:
+    tr: Kart bazında çoklu ek vergi atamaları
+    en: Multiple additional tax assignments per card
+  MULTIADDTAXLN:
+    tr: Fiş satırı çoklu ek vergi satırları
+    en: Multiple additional tax lines per document line
+  OCCUPATION:
+    tr: Üretim kaynak kullanımları
+    en: Production resource usages
+  OKCINFO:
+    tr: ÖKC (yazar kasa) fiş bilgileri
+    en: Cash register (fiscal device) receipt information
+  OPATTASG:
+    tr: Operasyon gereksinimi - iş istasyonu özellik atamaları
+    en: Operation requirement workstation characteristic assignments
+  OPERTION:
+    tr: Operasyonlar
+    en: Operations
+  OPREQACTIVITY:
+    tr: Operasyon gereksinimi faaliyetleri
+    en: Operation requirement activities
+  OPRTREQ:
+    tr: Operasyon gereksinimleri
+    en: Operation requirements
+  ORFICHE:
+    tr: Sipariş fişleri
+    en: Order slips
+  ORFLINE:
+    tr: Sipariş satırları
+    en: Order lines
+  OVERHEADS:
+    tr: Genel gider kartları
+    en: Overhead cards
+  OVHDTRANS:
+    tr: Üretim genel gider hareketleri
+    en: Production overhead transactions
+  OVRHDACCREF:
+    tr: Genel gider muhasebe hesap bağlantıları
+    en: Overhead GL account links
+  OVRHDCENTER:
+    tr: Genel gider merkezleri
+    en: Overhead centers
+  OVRHDCENTERLN:
+    tr: Genel gider merkezi satırları
+    en: Overhead center lines
+  PACKAGEASGN:
+    tr: Paket - fiş satırı atamaları
+    en: Package to document line assignments
+  PACKAGEFCLN:
+    tr: Paketleme fişi satırları
+    en: Packaging slip lines
+  PACKAGEFICHE:
+    tr: Paketleme fişleri
+    en: Packaging slips
+  PARAMASGN:
+    tr: Üretim emri reçete parametre değerleri
+    en: Production order BOM parameter values
+  PAYLINES:
+    tr: Ödeme planı satırları
+    en: Payment plan lines
+  PAYPLANS:
+    tr: Ödeme planları
+    en: Payment plans
+  PAYTRANS:
+    tr: Ödeme/tahsilat hareketleri
+    en: Payment/collection transactions
+  PEGGING:
+    tr: Üretim karşılama bağlantıları
+    en: Production pegging links
+  PERDOC:
+    tr: Dönem düzeyi ekli veriler (resim, metin)
+    en: Period-level attached data (images, texts)
+  PLUGINS:
+    tr: Eklentiler
+    en: Plug-ins
+  POACCREF:
+    tr: Üretim emri muhasebe hesap bağlantıları
+    en: Production order GL account links
+  POLINE:
+    tr: Üretim emri satırları
+    en: Production order lines
+  PRCARDS:
+    tr: Promosyon kartları
+    en: Promotion cards
+  PRCLIST:
+    tr: Alış/satış fiyatları
+    en: Purchase/sales prices
+  PRCLSTDIV:
+    tr: Fiyat kartı işyeri atamaları
+    en: Price card branch assignments
+  PRDCOST:
+    tr: Maliyet dönem kapama kayıtları
+    en: Cost period closing records
+  PREVDISPLINE:
+    tr: İş emri öncül ilişkileri
+    en: Work order predecessor relations
+  PROCUREMENT:
+    tr: Üretim emri malzeme temin kayıtları
+    en: Production order material procurement records
+  PRODORD:
+    tr: Üretim emirleri
+    en: Production orders
+  PRODUCER:
+    tr: Müstahsil makbuzu kesinti bilgileri
+    en: Producer receipt deduction information
+  PRODUCERPARAMS:
+    tr: Müstahsil kesinti parametreleri
+    en: Producer receipt deduction parameters
+  PRODUCTLINE:
+    tr: Üretim hatları
+    en: Production lines
+  PROJECT:
+    tr: Projeler
+    en: Projects
+  PRVOPASG:
+    tr: Rota satırı operasyon öncül ilişkileri
+    en: Routing line operation predecessor relations
+  PURCHOFFER:
+    tr: Satınalma teklifleri
+    en: Purchase quotations
+  PURCHOFFERLN:
+    tr: Satınalma teklif satırları
+    en: Purchase quotation lines
+  QASGN:
+    tr: Kalite kontrol atamaları
+    en: Quality control assignments
+  QCLVAL:
+    tr: Kalite kontrol değerleri
+    en: Quality control values
+  QCSET:
+    tr: Kalite kontrol setleri
+    en: Quality control sets
+  QCSLINE:
+    tr: Kalite kontrol seti satırları
+    en: Quality control set lines
+  QPRODLINE:
+    tr: Hızlı üretim fişi satırları
+    en: Quick production slip lines
+  QPRODUCT:
+    tr: Hızlı üretim fişleri
+    en: Quick production slips
+  REFLECT:
+    tr: Yansıtma kartları
+    en: Reflection (allocation) cards
+  REFLECTASGN:
+    tr: Yansıtma atamaları
+    en: Reflection assignments
+  REFLECTTRANS:
+    tr: Yansıtma hareketleri
+    en: Reflection transactions
+  RELATEDDOCS:
+    tr: Akreditif ilgili belgeleri
+    en: Letter of credit related documents
+  REMINDHIST:
+    tr: Ödeme hatırlatma geçmişi
+    en: Payment reminder history
+  REPAYPLANS:
+    tr: Banka geri ödeme planları
+    en: Bank repayment plans
+  REPAYPLANSLN:
+    tr: Banka geri ödeme planı satırları
+    en: Bank repayment plan lines
+  RESPONSEHISTORY:
+    tr: e-Belge yanıt geçmişi
+    en: e-Document response history
+  ROUTE:
+    tr: Satış rotaları
+    en: Sales routes
+  ROUTETRS:
+    tr: Satış rotası satırları
+    en: Sales route lines
+  ROUTING:
+    tr: Üretim rotaları
+    en: Production routings
+  RTNGLINE:
+    tr: Üretim rotası satırları
+    en: Production routing lines
+  SECTORMAIN:
+    tr: Ana sektör tanımları
+    en: Main sector definitions
+  SECTORSUB:
+    tr: Alt sektör tanımları
+    en: Sub-sector definitions
+  SELCHVAL:
+    tr: Malzeme özellik atamasında seçilen değerler
+    en: Selected values of item characteristic assignments
+  SERILOTN:
+    tr: Seri/lot numaraları
+    en: Serial/lot numbers
+  SHFTASGN:
+    tr: Vardiya atamaları
+    en: Shift assignments
+  SHFTTIME:
+    tr: Vardiya saatleri
+    en: Shift times
+  SHIFT:
+    tr: Vardiyalar
+    en: Shifts
+  SHIPINFO:
+    tr: Sevkiyat adresleri
+    en: Shipping addresses
+  SLQCASGN:
+    tr: Seri/lot kalite kontrol hareketleri
+    en: Serial/lot quality control transactions
+  SLSCLREL:
+    tr: Satış elemanı - cari hesap ilişkileri
+    en: Salesperson to account relations
+  SLTRANS:
+    tr: Seri/lot hareketleri
+    en: Serial/lot transactions
+  SPECODES:
+    tr: Özel kodlar
+    en: Special codes
+  SPEVALLNSCORE:
+    tr: Tedarikçi değerlendirme kriter satırı puanları
+    en: Supplier evaluation criterion line scores
+  SRVCARD:
+    tr: Hizmet kartları
+    en: Service cards
+  SRVNUMS:
+    tr: Hizmet sipariş/sevk toplamları
+    en: Service order/shipment totals
+  SRVTOT:
+    tr: Hizmet aylık toplamları
+    en: Monthly service totals
+  SRVUNITA:
+    tr: Hizmet birim atamaları
+    en: Service unit assignments
+  STCOMPLN:
+    tr: Karma koli satırları
+    en: Mixed parcel lines
+  STDBOMCOST:
+    tr: Standart reçete maliyetleri
+    en: Standard BOM costs
+  STDCOST:
+    tr: Kaynak standart maliyetleri
+    en: Resource standard costs
+  STDCOSTPERIOD:
+    tr: Standart maliyet dönemleri
+    en: Standard cost periods
+  STDUNITCOST:
+    tr: Standart birim maliyetler
+    en: Standard unit costs
+  STFICHE:
+    tr: Malzeme fişleri
+    en: Item slips
+  STINVENS:
+    tr: Malzeme aylık alış/satış toplamları
+    en: Item monthly purchase/sales totals
+  STINVTOT:
+    tr: Malzeme ambar günlük toplamları
+    en: Daily item warehouse totals
+  STLINE:
+    tr: Malzeme hareketleri (stok fişi ve fatura satırları)
+    en: Item transactions (stock slip and invoice lines)
+  STLINECOST:
+    tr: Malzeme hareketi toplanmış maliyetleri
+    en: Item transaction rolled-up costs
+  STLNINFCOEF:
+    tr: Malzeme hareketleri enflasyon katsayıları
+    en: Item transaction inflation coefficients
+  STLNIOPEGGING:
+    tr: Malzeme giriş-çıkış hareketi bağlantıları
+    en: Item inbound-outbound transaction links
+  STOPASGN:
+    tr: Duruş nedeni - iş istasyonu atamaları
+    en: Stop reason to workstation assignments
+  STOPCAUSE:
+    tr: Duruş nedenleri
+    en: Stop reasons
+  STOPTRANS:
+    tr: Duruş hareketleri
+    en: Stop transactions
+  STSHIPPEDAMOUNT:
+    tr: Sipariş satırı sevk miktarları
+    en: Order line shipped quantities
+  SUPPASGN:
+    tr: Malzeme - tedarikçi atamaları
+    en: Item to supplier assignments
+  SUPPCRSET:
+    tr: Tedarikçi değerlendirme kriter setleri
+    en: Supplier evaluation criteria sets
+  SUPPCRSETLN:
+    tr: Tedarikçi değerlendirme kriter seti satırları
+    en: Supplier evaluation criteria set lines
+  SUPPCRSETSUB:
+    tr: Tedarikçi değerlendirme kriter seti alt satırları
+    en: Supplier evaluation criteria set sub-lines
+  SUPPEVALCR:
+    tr: Tedarikçi değerlendirme kriterleri
+    en: Supplier evaluation criteria
+  SUPPEVALCRLN:
+    tr: Tedarikçi değerlendirme kriter satırları
+    en: Supplier evaluation criterion lines
+  SUPPEVALFICHE:
+    tr: Tedarikçi değerlendirme fişleri
+    en: Supplier evaluation slips
+  SUPPEVALTRANS:
+    tr: Tedarikçi değerlendirme hareketleri
+    en: Supplier evaluation transactions
+  SUPPEVALTRSET:
+    tr: Tedarikçi değerlendirme hareketi kriter seti satırları
+    en: Supplier evaluation transaction criteria set lines
+  SUPPEVALTRSUB:
+    tr: Tedarikçi değerlendirme hareketi alt satırları
+    en: Supplier evaluation transaction sub-lines
+  TARGETS:
+    tr: Satış elemanı hedefleri
+    en: Salesperson targets
+  TAXDECLHDR:
+    tr: Vergi beyannameleri
+    en: Tax declarations
+  TAXDECLLINE:
+    tr: Vergi beyannamesi satırları
+    en: Tax declaration lines
+  TAXDECLLINEACC:
+    tr: Vergi beyannamesi satırı hesap bağlantıları
+    en: Tax declaration line account links
+  TOOLREQ:
+    tr: Operasyon araç gereç gereksinimleri
+    en: Operation tool requirements
+  TRADGRPAYPLANCON:
+    tr: Ticari işlem grubu - ödeme planı bağlantıları
+    en: Trading group to payment plan links
+  TRANSAC:
+    tr: Firma dönem bilgileri
+    en: Company period information
+  TRGPAR:
+    tr: Risk kontrol parametreleri
+    en: Risk control parameters
+  UETDSCARGOINFO:
+    tr: U-ETDS yük bilgileri
+    en: U-ETDS cargo information
+  UETDSVOYAGE:
+    tr: U-ETDS sefer bilgileri
+    en: U-ETDS voyage information
+  UNITBARCODE:
+    tr: Malzeme birim barkodları
+    en: Item unit barcodes
+  UNITSETC:
+    tr: Birim seti çevrim katsayıları
+    en: Unit set conversion factors
+  UNITSETF:
+    tr: Birim setleri
+    en: Unit sets
+  UNITSETL:
+    tr: Birimler
+    en: Units
+  VARIANT:
+    tr: Malzeme varyantları
+    en: Item variants
+  VEHICLECLSHIP:
+    tr: Araç - cari hesap sevkiyat günleri
+    en: Vehicle to account delivery days
+  VEHICLEWHOUSE:
+    tr: Araç - ambar sevkiyat günleri
+    en: Vehicle to warehouse delivery days
+  VRNTCHARASGN:
+    tr: Varyant özellik atamaları
+    en: Variant characteristic assignments
+  VRNTINVENS:
+    tr: Varyant aylık alış/satış toplamları
+    en: Variant monthly purchase/sales totals
+  VRNTINVTOT:
+    tr: Varyant ambar günlük toplamları
+    en: Daily variant warehouse totals
+  WFLOWROLE:
+    tr: İş akış rolleri
+    en: Workflow roles
+  WFLOWROLELN:
+    tr: İş akış rolü kullanıcı satırları
+    en: Workflow role user lines
+  WFTASK:
+    tr: İş akış görevleri
+    en: Workflow tasks
+  WHLIST:
+    tr: Ambar listeleri
+    en: Warehouse lists
+  WORKDAY:
+    tr: Çalışma günleri
+    en: Working days
+  WORKFLOWCARD:
+    tr: İş akış kartları
+    en: Workflow cards
+  WORKFLOWLINE:
+    tr: İş akış kartı satırları
+    en: Workflow card lines
+  WORKSTAT:
+    tr: İş istasyonları
+    en: Workstations
+  WSATTASG:
+    tr: İş istasyonu özellik atamaları
+    en: Workstation characteristic assignments
+  WSATTVAS:
+    tr: İş istasyonu özellik değeri atamaları
+    en: Workstation characteristic value assignments
+  WSCHCODE:
+    tr: İş istasyonu özellikleri
+    en: Workstation characteristics
+  WSCHVAL:
+    tr: İş istasyonu özellik değerleri
+    en: Workstation characteristic values
+  WSGRPASS:
+    tr: İş istasyonu - grup atamaları
+    en: Workstation to group assignments
+  WSGRPF:
+    tr: İş istasyonu grupları
+    en: Workstation groups
+  WSOVHCASGN:
+    tr: İş istasyonu - genel gider merkezi atamaları
+    en: Workstation to overhead center assignments

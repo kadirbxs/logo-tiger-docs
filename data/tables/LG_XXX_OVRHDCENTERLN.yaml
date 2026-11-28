@@ -1,0 +1,137 @@
+table: LG_XXX_OVRHDCENTERLN
+short: OVRHDCENTERLN
+level: firm
+desc_tr: Genel gider merkezi satırları
+desc_en: Overhead center lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: OVRHDCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider - malzeme referansı
+  desc_en: Overhead item reference
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTER
+    field: LOGICALREF
+    source: community
+- name: COSTPRDREF
+  type: int
+  nullable: true
+  desc_tr: Maliyet periyodu referansı
+  desc_en: Cost period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: OVERHEADREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider (çıkış) kart referansı
+  desc_en: Overhead (outgoing) card reference
+  desc_source: community
+  references:
+  - table: L_OVERHEADS
+    field: LOGICALREF
+    source: community
+- name: CAPACITY
+  type: float
+  nullable: true
+  desc_tr: Kapasite
+  desc_en: Capacity
+  desc_source: community
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: community
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: ACTIVITYAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Aktivite kapasitesi
+  desc_en: Activity capacity
+  desc_source: community
+- name: OVHDSTDUNITCOST
+  type: float
+  nullable: true
+  desc_tr: Genel gider standart birim maliyeti
+  desc_en: Overhead standard unit cost
+  desc_source: community
+- name: PRDLINENR
+  type: smallint
+  nullable: true
+  desc_tr: Periyot satır numarası
+  desc_en: Period line number
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: curated
+- name: INDIRECTREF
+  type: int
+  nullable: true
+  desc_tr: Üst satır referansı
+  desc_en: Parent line reference
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTERLN
+    field: LOGICALREF
+    source: community
+- name: DISTRATEREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet dağıtım referansı
+  desc_en: Service distributing card reference
+  desc_source: community
+  references:
+  - table: L_OVHCDISTRATE
+    field: LOGICALREF
+    source: community
+- name: RDTOTAL
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi - toplam
+  desc_en: Reporting currency - total
+  desc_source: community
+indexes:
+- name: I021_OVRHDCENTERLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OVRHDCENTERLN_I2
+  unique: false
+  primary: false
+  keys:
+  - OVRHDCENTERREF
+  - COSTPRDREF
+  - OVERHEADREF
+- name: I021_OVRHDCENTERLN_I3
+  unique: false
+  primary: false
+  keys:
+  - INDIRECTREF
+  - DISTRATEREF

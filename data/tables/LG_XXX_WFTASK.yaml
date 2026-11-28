@@ -1,0 +1,468 @@
+table: LG_XXX_WFTASK
+short: WFTASK
+level: firm
+desc_tr: İş akış görevleri
+desc_en: Workflow tasks
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: WFCARDREF
+  type: int
+  nullable: true
+  desc_tr: İş akışı kartı referansı
+  desc_en: Workflow card reference
+  desc_source: curated
+- name: WFLINEREF
+  type: int
+  nullable: true
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: TASKDEF
+  type: varchar(251)
+  nullable: true
+  desc_tr: Görev tanımı
+  desc_en: Task definition
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç saati
+  desc_en: Start time
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: ENDTIME
+  type: int
+  nullable: true
+  desc_tr: Bitiş saati
+  desc_en: End time
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: COMPLETEDPER
+  type: smallint
+  nullable: true
+  desc_tr: Tamamlanma yüzdesi
+  desc_en: Completion percentage
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: WFROLEREF
+  type: int
+  nullable: true
+  desc_tr: İş akışı rolü referansı
+  desc_en: Workflow role reference
+  desc_source: curated
+- name: TASKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Görev türü
+  desc_en: Task type
+  desc_source: curated
+- name: PROCESSTYPE
+  type: smallint
+  nullable: true
+- name: PERTASKREF
+  type: int
+  nullable: true
+- name: REMINDCOUNT
+  type: int
+  nullable: true
+  desc_tr: Hatırlatma sayısı
+  desc_en: Reminder count
+  desc_source: curated
+- name: REMINDER
+  type: smallint
+  nullable: true
+  desc_tr: Hatırlatıcı var
+  desc_en: Reminder enabled
+  desc_source: curated
+- name: REMINDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Hatırlatma tarihi
+  desc_en: Reminder date
+  desc_source: curated
+- name: REMINDTIME
+  type: int
+  nullable: true
+  desc_tr: Hatırlatma saati
+  desc_en: Reminder time
+  desc_source: curated
+- name: REMINDDAY
+  type: smallint
+  nullable: true
+- name: REMINDMINUTE
+  type: smallint
+  nullable: true
+- name: DEFINITION_
+  type: varchar(251)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: WORKPLACETYPE
+  type: int
+  nullable: true
+- name: RECORDREF
+  type: int
+  nullable: true
+  desc_tr: İlgili kayıt referansı
+  desc_en: Related record reference
+  desc_source: curated
+- name: RECORDPERIOD
+  type: smallint
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: PARENTTASKREF
+  type: int
+  nullable: true
+  desc_tr: Üst görev referansı
+  desc_en: Parent task reference
+  desc_source: curated
+- name: RECORDCUROP
+  type: smallint
+  nullable: true
+- name: APPROVESTAT
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: WARNED
+  type: smallint
+  nullable: true
+- name: TASKGRPNR
+  type: smallint
+  nullable: true
+- name: ACTENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Gerçekleşen bitiş tarihi
+  desc_en: Actual end date
+  desc_source: curated
+- name: ACTENDTIME
+  type: int
+  nullable: true
+  desc_tr: Gerçekleşen bitiş saati
+  desc_en: Actual end time
+  desc_source: curated
+- name: DELAYSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Gecikme durumu
+  desc_en: Delay status
+  desc_source: curated
+- name: SENDWARN
+  type: smallint
+  nullable: true
+- name: WARNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Uyarı türü
+  desc_en: Warning type
+  desc_source: curated
+- name: WARNUSERNR
+  type: smallint
+  nullable: true
+  desc_tr: Uyarılacak kullanıcı numarası
+  desc_en: Number of the user to be warned
+  desc_source: curated
+- name: WARNROLEREF
+  type: int
+  nullable: true
+  desc_tr: Uyarılacak rol referansı
+  desc_en: Reference of the role to be warned
+  desc_source: curated
+- name: WARNSENDED
+  type: smallint
+  nullable: true
+- name: BEGINMAILGROUP
+  type: varchar(101)
+  nullable: true
+- name: ENDMAILGROUP
+  type: varchar(101)
+  nullable: true
+- name: BEGINALERT
+  type: smallint
+  nullable: true
+- name: ENDALERT
+  type: smallint
+  nullable: true
+- name: REPEATTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tekrarlama türü
+  desc_en: Repeat type
+  desc_source: curated
+- name: REPDATE
+  type: int
+  nullable: true
+- name: REPTIME
+  type: int
+  nullable: true
+- name: REPMONTH
+  type: smallint
+  nullable: true
+- name: REPDAY36
+  type: smallint
+  nullable: true
+- name: REPDAY7
+  type: smallint
+  nullable: true
+- name: REPDAY6
+  type: smallint
+  nullable: true
+- name: REPYEARSPIN
+  type: smallint
+  nullable: true
+- name: REPMONTHSPIN
+  type: smallint
+  nullable: true
+- name: REPDAYSPIN
+  type: smallint
+  nullable: true
+- name: REPHOURSPIN
+  type: smallint
+  nullable: true
+- name: REPMINSPIN
+  type: smallint
+  nullable: true
+- name: BEGINREPEATINGTIME
+  type: int
+  nullable: true
+- name: BEGINREPEATINGDATE
+  type: int
+  nullable: true
+- name: ENDREPEATINGTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tekrar bitiş türü
+  desc_en: Recurrence end type
+  desc_source: curated
+- name: ENDREPEATINGDATE
+  type: int
+  nullable: true
+  desc_tr: Tekrar bitiş tarihi
+  desc_en: Recurrence end date
+  desc_source: curated
+- name: ENDREPEATINGTIME
+  type: int
+  nullable: true
+  desc_tr: Tekrar bitiş saati
+  desc_en: Recurrence end time
+  desc_source: curated
+- name: ENDREPEATINGCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: Tekrar bitiş sayısı
+  desc_en: Recurrence end count
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: curated
+- name: TASKPARAMS
+  type: int
+  nullable: true
+- name: WAITTIME
+  type: smallint
+  nullable: true
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+- name: BMAILTO
+  type: varchar(251)
+  nullable: true
+- name: BMAILCC
+  type: varchar(251)
+  nullable: true
+- name: BMAILBCC
+  type: varchar(251)
+  nullable: true
+- name: BMAILUSER
+  type: varchar(25)
+  nullable: true
+- name: BMAILROLE
+  type: varchar(25)
+  nullable: true
+- name: EMAILTO
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta alıcıları
+  desc_en: E-mail recipients
+  desc_source: curated
+- name: EMAILCC
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta bilgi alıcıları
+  desc_en: E-mail CC recipients
+  desc_source: curated
+- name: EMAILBCC
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta gizli bilgi alıcıları
+  desc_en: E-mail BCC recipients
+  desc_source: curated
+- name: EMAILROLE
+  type: varchar(25)
+  nullable: true
+- name: EMAILUSER
+  type: varchar(25)
+  nullable: true
+- name: MAILTYPE
+  type: smallint
+  nullable: true
+- name: ISSMS
+  type: smallint
+  nullable: true
+- name: SENDMAILREPORT
+  type: smallint
+  nullable: true
+- name: GUID
+  type: varchar(41)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: USESMS
+  type: smallint
+  nullable: true
+- name: ACTIVE
+  type: smallint
+  nullable: true
+- name: BEGTOTAL
+  type: float
+  nullable: true
+- name: ENDTOTAL
+  type: float
+  nullable: true
+- name: PAYMENTS
+  type: int
+  nullable: true
+- name: ARRIVALS
+  type: int
+  nullable: true
+- name: COLLECTIONS
+  type: int
+  nullable: true
+- name: PROCUREMENTS
+  type: int
+  nullable: true
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+indexes:
+- name: I021_WFTASK_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_WFTASK_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_WFTASK_I3
+  unique: false
+  primary: false
+  keys:
+  - USERNR

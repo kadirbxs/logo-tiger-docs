@@ -1,0 +1,166 @@
+table: LG_XXX_YY_ETRADESMANINVDET
+short: ETRADESMANINVDET
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: ETRADSTATUS
+  type: smallint
+  nullable: true
+- name: GRPCODE
+  type: smallint
+  nullable: true
+- name: SENDMOD
+  type: smallint
+  nullable: true
+  desc_tr: Gönderim şekli
+  desc_en: Sending method
+  desc_source: curated
+- name: TAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(201)
+  nullable: true
+  desc_tr: Unvan
+  desc_en: Title
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: curated
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: ISCOMP
+  type: smallint
+  nullable: true
+- name: RESPONSECODE
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt kodu
+  desc_en: Response code
+  desc_source: curated
+- name: RESPONSESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt durumu
+  desc_en: Response status
+  desc_source: curated
+- name: STATUSDESC
+  type: varchar(256)
+  nullable: true
+  desc_tr: Durum açıklaması
+  desc_en: Status description
+  desc_source: curated
+indexes:
+- name: I021_06_ETRADESMANINVDET_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_ETRADESMANINVDET_I2
+  unique: false
+  primary: false
+  keys:
+  - FICHEREF

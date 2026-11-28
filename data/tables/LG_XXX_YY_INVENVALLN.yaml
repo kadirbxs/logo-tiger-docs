@@ -1,0 +1,158 @@
+table: LG_XXX_YY_INVENVALLN
+short: INVENVALLN
+level: period
+desc_tr: Envanter değerleme satırları
+desc_en: Inventory valuation lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BATCHREF
+  type: int
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: curated
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: curated
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: curated
+- name: INVTURNOVER
+  type: float
+  nullable: true
+- name: INVENAMOUNT
+  type: float
+  nullable: true
+- name: INVENPRICE
+  type: float
+  nullable: true
+- name: INVENTOTAL
+  type: float
+  nullable: true
+- name: SALESPRICE
+  type: float
+  nullable: true
+  desc_tr: Satış fiyatı
+  desc_en: Sales price
+  desc_source: curated
+- name: LASTSPRICE
+  type: float
+  nullable: true
+- name: FIFOCOST
+  type: float
+  nullable: true
+  desc_tr: FIFO maliyeti
+  desc_en: FIFO cost
+  desc_source: curated
+- name: LIFOCOST
+  type: float
+  nullable: true
+  desc_tr: LIFO maliyeti
+  desc_en: LIFO cost
+  desc_source: curated
+- name: USERPRICE
+  type: float
+  nullable: true
+- name: VALUETOTAL
+  type: float
+  nullable: true
+- name: VALUEDEC
+  type: float
+  nullable: true
+- name: VALUEINC
+  type: float
+  nullable: true
+- name: DEBITACCREF
+  type: int
+  nullable: true
+- name: CREDITACCREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_INVENVALLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_INVENVALLN_I2
+  unique: true
+  primary: false
+  keys:
+  - BATCHREF
+  - LINENR

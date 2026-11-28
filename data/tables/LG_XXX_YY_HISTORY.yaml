@@ -1,0 +1,97 @@
+table: LG_XXX_YY_HISTORY
+short: HISTORY
+level: period
+desc_tr: Kayıt değişiklik geçmişi
+desc_en: Record modification history
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TABLEID
+  type: int
+  nullable: true
+- name: DATAREF
+  type: int
+  nullable: true
+- name: MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: USERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: MODIFTXT
+  type: varchar(201)
+  nullable: true
+  desc_tr: Değişiklik açıklaması
+  desc_en: Modification text
+  desc_source: curated
+- name: DATAGUID
+  type: varchar(37)
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+indexes:
+- name: I021_06_HISTORY_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_HISTORY_I2
+  unique: true
+  primary: false
+  keys:
+  - TABLEID
+  - DATAREF
+  - LOGICALREF
+- name: I021_06_HISTORY_I3
+  unique: false
+  primary: false
+  keys:
+  - MODIFIEDDATE
+  - MODIFIEDHOUR
+  - MODIFIEDMIN
+  - MODIFIEDSEC
+- name: I021_06_HISTORY_I4
+  unique: false
+  primary: false
+  keys:
+  - DATAGUID

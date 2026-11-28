@@ -1,0 +1,325 @@
+table: LG_XXX_YY_EXIMWHFC
+short: EXIMWHFC
+level: period
+desc_tr: Antrepo fişleri
+desc_en: Bonded warehouse slips
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Slip number
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Fiş tarihi
+  desc_en: Slip date
+  desc_source: community
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Saat
+  desc_en: Hour
+  desc_source: community
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: EXIMFILEREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMPROCNR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem sırası
+  desc_en: Transaction order
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: FACTORY
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: GENEXCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü genel toplamları
+  desc_en: General totals F. currency type
+  desc_source: community
+- name: LINEEXCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır toplamları döviz türü
+  desc_en: Line totals F. currency type
+  desc_source: community
+- name: NETTOTAL
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: community
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: ACCOUNTEDCNT
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirme sayısı
+  desc_en: Number of posting
+  desc_source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: EXPTOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam masraf
+  desc_en: Total expense
+  desc_source: curated
+- name: EXIMTOTAL
+  type: float
+  nullable: true
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: EISRVDSTTYP
+  type: smallint
+  nullable: true
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: FICIMPRATE
+  type: float
+  nullable: true
+- name: FICIMPCURR
+  type: smallint
+  nullable: true
+- name: SHPAGNCOD
+  type: varchar(13)
+  nullable: true
+  desc_tr: Taşıyıcı kodu
+  desc_en: Shipping agent code
+  desc_source: curated
+- name: REEXPORT
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_EXIMWHFC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EXIMWHFC_I2
+  unique: true
+  primary: false
+  keys:
+  - TRCODE
+  - FICHENO
+- name: I021_06_EXIMWHFC_I3
+  unique: true
+  primary: false
+  keys:
+  - TRCODE
+  - DATE_
+  - FTIME
+  - FICHENO
+- name: I021_06_EXIMWHFC_I4
+  unique: true
+  primary: false
+  keys:
+  - EXIMFILEREF
+  - EXIMPROCNR

@@ -1,0 +1,74 @@
+table: LG_XXX_YY_RESPONSEHISTORY
+short: RESPONSEHISTORY
+level: period
+desc_tr: e-Belge yanıt geçmişi
+desc_en: e-Document response history
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: DOCREF
+  type: int
+  nullable: true
+  desc_tr: Belge referansı
+  desc_en: Document reference
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: ESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: E-Belge durumu
+  desc_en: E-Document status
+  desc_source: curated
+- name: RESPONSECODE
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt kodu
+  desc_en: Response code
+  desc_source: curated
+- name: RESPONSESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt durumu
+  desc_en: Response status
+  desc_source: curated
+- name: RESPONSEDESC
+  type: varchar(256)
+  nullable: true
+  desc_tr: Yanıt açıklaması
+  desc_en: Response description
+  desc_source: curated
+indexes:
+- name: I021_06_RESPONSEHISTORY_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_RESPONSEHISTORY_I2
+  unique: false
+  primary: false
+  keys:
+  - DOCTYPE
+  - DOCREF

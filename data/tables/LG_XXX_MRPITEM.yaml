@@ -1,0 +1,51 @@
+table: LG_XXX_MRPITEM
+short: MRPITEM
+level: firm
+desc_tr: MRP malzemeleri
+desc_en: MRP items
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: HEADERREF
+  type: int
+  nullable: true
+  desc_tr: MRP başlığı referansı
+  desc_en: MRP header reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartları referansı
+  desc_en: Item cards reference
+  desc_source: community
+- name: CHANGED
+  type: smallint
+  nullable: true
+  desc_tr: Değişmiş / değişmemiş
+  desc_en: Changed? / not changed?
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_MRPITEM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MRPITEM_I2
+  unique: true
+  primary: false
+  keys:
+  - HEADERREF
+  - ITEMREF
+  - VARIANTREF

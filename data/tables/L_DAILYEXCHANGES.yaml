@@ -1,0 +1,108 @@
+table: L_DAILYEXCHANGES
+short: L_DAILYEXCHANGES
+level: system
+desc_tr: Günlük döviz kurları
+desc_en: Daily exchange rates
+in_community: false
+fields:
+- name: LREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: int
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: CRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: RATES1
+  type: float
+  nullable: true
+  desc_tr: Döviz alış kuru
+  desc_en: Buying rate
+  desc_source: curated
+- name: RATES2
+  type: float
+  nullable: true
+  desc_tr: Döviz satış kuru
+  desc_en: Selling rate
+  desc_source: curated
+- name: RATES3
+  type: float
+  nullable: true
+  desc_tr: Efektif alış kuru
+  desc_en: Banknote buying rate
+  desc_source: curated
+- name: RATES4
+  type: float
+  nullable: true
+  desc_tr: Efektif satış kuru
+  desc_en: Banknote selling rate
+  desc_source: curated
+- name: EDATE
+  type: datetime
+  nullable: true
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: APPROVEDATE
+  type: int
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+indexes:
+- name: DAILYEXCHANGES_I1
+  unique: true
+  primary: true
+  keys:
+  - LREF
+- name: DAILYEXCHANGES_I2
+  unique: true
+  primary: false
+  keys:
+  - CRTYPE
+  - DATE_
+- name: DAILYEXCHANGES_I3
+  unique: true
+  primary: false
+  keys:
+  - DATE_
+  - CRTYPE
+- name: DAILYEXCHANGES_I4
+  unique: true
+  primary: false
+  keys:
+  - CRTYPE
+  - EDATE
+  - LREF
+- name: DAILYEXCHANGES_I5
+  unique: true
+  primary: false
+  keys:
+  - EDATE
+  - CRTYPE
+  - LREF
+- name: DAILYEXCHANGES_I6
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID

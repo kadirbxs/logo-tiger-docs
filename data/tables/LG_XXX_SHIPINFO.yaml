@@ -1,0 +1,428 @@
+table: LG_XXX_SHIPINFO
+short: SHIPINFO
+level: firm
+desc_tr: Sevkiyat adresleri
+desc_en: Shipping addresses
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Customer/vendor account reference
+  desc_source: curated
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Sevkiyat adresi kodu
+  desc_en: Shipping address code
+  desc_source: curated
+- name: NAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Sevkiyat adresi açıklaması
+  desc_en: Shipping address description
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Zip code
+  desc_source: community
+- name: TELNRS1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: community
+- name: TELNRS2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: community
+- name: FAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: VATNR
+  type: varchar(33)
+  nullable: true
+  desc_tr: KDV numarası
+  desc_en: VAT number
+  desc_source: community
+- name: TAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: community
+- name: TAXOFFICE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi dairesi
+  desc_en: Tax office
+  desc_source: community
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: community
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: community
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: community
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: INCHANGE
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlgili kişi
+  desc_en: Contact person
+  desc_source: curated
+- name: TELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 1
+  desc_en: Phone area code 1
+  desc_source: curated
+- name: TELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 2
+  desc_en: Phone area code 2
+  desc_source: curated
+- name: FAXCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Faks alan kodu
+  desc_en: Fax area code
+  desc_source: curated
+- name: LONGITUDE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Boylam
+  desc_en: Longitude
+  desc_source: curated
+- name: LATITUTE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Enlem
+  desc_en: Latitude
+  desc_source: curated
+- name: CITYID
+  type: varchar(9)
+  nullable: true
+- name: TOWNID
+  type: varchar(18)
+  nullable: true
+- name: SHIPBEGTIME1
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 1
+  desc_en: Shipment start time 1
+  desc_source: curated
+- name: SHIPBEGTIME2
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 2
+  desc_en: Shipment start time 2
+  desc_source: curated
+- name: SHIPBEGTIME3
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 3
+  desc_en: Shipment start time 3
+  desc_source: curated
+- name: SHIPENDTIME1
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 1
+  desc_en: Shipment end time 1
+  desc_source: curated
+- name: SHIPENDTIME2
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 2
+  desc_en: Shipment end time 2
+  desc_source: curated
+- name: SHIPENDTIME3
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 3
+  desc_en: Shipment end time 3
+  desc_source: curated
+- name: POSTLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Posta kutusu etiketi
+  desc_en: Mailbox label
+  desc_source: curated
+- name: SENDERLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Gönderici birim etiketi
+  desc_en: Sender unit label
+  desc_source: curated
+- name: TITLE
+  type: varchar(201)
+  nullable: true
+  desc_tr: Unvan
+  desc_en: Title
+  desc_source: curated
+- name: DEFAULTFLG
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: SNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Ad (şahıs)
+  desc_en: First name (individual)
+  desc_source: curated
+- name: SSURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Soyad (şahıs)
+  desc_en: Last name (individual)
+  desc_source: curated
+- name: POSTCODELEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye posta kutusu etiketi
+  desc_en: E-Despatch mailbox label
+  desc_source: curated
+- name: SENDERCODELEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye gönderici birim etiketi
+  desc_en: E-Despatch sender unit label
+  desc_source: curated
+- name: ISPERSCOMP
+  type: smallint
+  nullable: true
+  desc_tr: Şahıs şirketi
+  desc_en: Sole proprietorship
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_SHIPINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SHIPINFO_I2
+  unique: true
+  primary: false
+  keys:
+  - CLIENTREF
+  - CODE
+- name: I021_SHIPINFO_I3
+  unique: false
+  primary: false
+  keys:
+  - CLIENTREF
+  - NAME
+- name: I021_SHIPINFO_I4
+  unique: true
+  primary: false
+  keys:
+  - CLIENTREF
+  - ACTIVE
+  - CODE
+- name: I021_SHIPINFO_I5
+  unique: false
+  primary: false
+  keys:
+  - CLIENTREF
+  - ACTIVE
+  - NAME

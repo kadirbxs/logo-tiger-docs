@@ -1,0 +1,68 @@
+table: LG_XXX_FAEXPENSE
+short: FAEXPENSE
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FAREGISTREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: FAEXPITEMREF
+  type: int
+  nullable: true
+- name: FAEXSTFCREF
+  type: int
+  nullable: true
+- name: FAEXSTLINEREF
+  type: int
+  nullable: true
+- name: FAEXPTYP
+  type: smallint
+  nullable: true
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: FAEXPBINDDATE
+  type: datetime
+  nullable: true
+- name: FAEXPFAREGREF
+  type: int
+  nullable: true
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir
+  desc_en: Carry-over
+  desc_source: curated
+indexes:
+- name: I021_FAEXPENSE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

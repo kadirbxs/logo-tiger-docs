@@ -1,0 +1,50 @@
+table: L_CAPIVERS
+short: L_CAPIVERS
+level: system
+desc_tr: Firma veritabanı sürüm bilgileri
+desc_en: Company database version information
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: MAJDBVERS
+  type: smallint
+  nullable: true
+- name: MINDBVERS
+  type: smallint
+  nullable: true
+  desc_tr: Asgari veritabanı sürümü
+  desc_en: Minimum database version
+  desc_source: curated
+- name: RELDBVERS
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIVERS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIVERS_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - NR

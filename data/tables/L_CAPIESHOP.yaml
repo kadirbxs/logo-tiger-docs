@@ -1,0 +1,340 @@
+table: L_CAPIESHOP
+short: L_CAPIESHOP
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: FRMNAME
+  type: varchar(61)
+  nullable: true
+  desc_tr: Firma adı
+  desc_en: Company name
+  desc_source: curated
+- name: ESHOPCODE
+  type: varchar(31)
+  nullable: true
+  desc_tr: E-Mağaza kodu
+  desc_en: E-Shop code
+  desc_source: curated
+- name: USERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: PASSWORD
+  type: varchar(32)
+  nullable: true
+  desc_tr: Şifre
+  desc_en: Password
+  desc_source: curated
+- name: FOUNDDATE
+  type: smallint
+  nullable: true
+  desc_tr: Kuruluş tarihi
+  desc_en: Foundation date
+  desc_source: curated
+- name: ADR1
+  type: varchar(251)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADR2
+  type: varchar(251)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: ZIPCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(5)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: PHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon
+  desc_en: Phone
+  desc_source: curated
+- name: FAX
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: curated
+- name: WEBADR
+  type: varchar(41)
+  nullable: true
+  desc_tr: Web adresi
+  desc_en: Web address
+  desc_source: curated
+- name: EMAILADR
+  type: varchar(31)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: AUTHNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yetkili adı
+  desc_en: Contact person first name
+  desc_source: curated
+- name: AUTHSNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yetkili soyadı
+  desc_en: Contact person last name
+  desc_source: curated
+- name: AUTHPHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Yetkili telefon numarası
+  desc_en: Contact person phone number
+  desc_source: curated
+- name: AUTHMPHONE
+  type: varchar(16)
+  nullable: true
+  desc_tr: Yetkili cep telefonu
+  desc_en: Contact person mobile phone
+  desc_source: curated
+- name: MISSION
+  type: varchar(51)
+  nullable: true
+- name: AUTHEMAIL
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yetkili e-posta adresi
+  desc_en: Contact person e-mail address
+  desc_source: curated
+- name: MARK
+  type: varchar(101)
+  nullable: true
+- name: WORKERCNT
+  type: int
+  nullable: true
+- name: CAPACITY
+  type: float
+  nullable: true
+- name: EXPTOT
+  type: float
+  nullable: true
+- name: MEXPMARK
+  type: varchar(101)
+  nullable: true
+- name: QUALITYDOC
+  type: varchar(51)
+  nullable: true
+- name: SENDSAMPLE
+  type: smallint
+  nullable: true
+- name: SENDCOLLECT
+  type: smallint
+  nullable: true
+- name: SECTORS1
+  type: smallint
+  nullable: true
+- name: SECTORS2
+  type: smallint
+  nullable: true
+- name: SECTORS3
+  type: smallint
+  nullable: true
+- name: SECTORS4
+  type: smallint
+  nullable: true
+- name: SECTORS5
+  type: smallint
+  nullable: true
+- name: SECTORS6
+  type: smallint
+  nullable: true
+- name: SECTORS7
+  type: smallint
+  nullable: true
+- name: SECTORS8
+  type: smallint
+  nullable: true
+- name: SECTORS9
+  type: smallint
+  nullable: true
+- name: SECTORS10
+  type: smallint
+  nullable: true
+- name: SECTORS11
+  type: smallint
+  nullable: true
+- name: SECTORS12
+  type: smallint
+  nullable: true
+- name: SECTORS13
+  type: smallint
+  nullable: true
+- name: SECTORS14
+  type: smallint
+  nullable: true
+- name: SECTORS15
+  type: smallint
+  nullable: true
+- name: SECTORS16
+  type: smallint
+  nullable: true
+- name: SECTORS17
+  type: smallint
+  nullable: true
+- name: SECTORS18
+  type: smallint
+  nullable: true
+- name: SECTORS19
+  type: smallint
+  nullable: true
+- name: SECTORS20
+  type: smallint
+  nullable: true
+- name: SECTORS21
+  type: smallint
+  nullable: true
+- name: SECTORS22
+  type: smallint
+  nullable: true
+- name: SECTORS23
+  type: smallint
+  nullable: true
+- name: SECTORS24
+  type: smallint
+  nullable: true
+- name: SECTORS25
+  type: smallint
+  nullable: true
+- name: SECTORS26
+  type: smallint
+  nullable: true
+- name: SECTORS27
+  type: smallint
+  nullable: true
+- name: SECTORS28
+  type: smallint
+  nullable: true
+- name: SECTORS29
+  type: smallint
+  nullable: true
+- name: SECTORS30
+  type: smallint
+  nullable: true
+- name: SECTORS31
+  type: smallint
+  nullable: true
+- name: SECTORS32
+  type: smallint
+  nullable: true
+- name: SECTORS33
+  type: smallint
+  nullable: true
+- name: SECTORS34
+  type: smallint
+  nullable: true
+- name: SECTORS35
+  type: smallint
+  nullable: true
+- name: SECTORS36
+  type: smallint
+  nullable: true
+- name: SECTORS37
+  type: smallint
+  nullable: true
+- name: SECTORS38
+  type: smallint
+  nullable: true
+- name: SECTORS39
+  type: smallint
+  nullable: true
+- name: SECTORS40
+  type: smallint
+  nullable: true
+- name: SECTORS41
+  type: smallint
+  nullable: true
+- name: SECTORS42
+  type: smallint
+  nullable: true
+- name: SECTORS43
+  type: smallint
+  nullable: true
+- name: SECTORS44
+  type: smallint
+  nullable: true
+- name: SECTORS45
+  type: smallint
+  nullable: true
+- name: SECTORS46
+  type: smallint
+  nullable: true
+- name: SECTORS47
+  type: smallint
+  nullable: true
+- name: SECTORS48
+  type: smallint
+  nullable: true
+- name: SECTORS49
+  type: smallint
+  nullable: true
+- name: SECTORS50
+  type: smallint
+  nullable: true
+- name: TEXTINCTR
+  type: smallint
+  nullable: true
+  desc_tr: Türkçe ek açıklama (metin) var
+  desc_en: Has attached turkish text
+  desc_source: curated
+- name: TEXTINCENG
+  type: smallint
+  nullable: true
+  desc_tr: İngilizce ek açıklama (metin) var
+  desc_en: Has attached english text
+  desc_source: curated
+indexes:
+- name: CAPIESHOP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIESHOP_I2
+  unique: true
+  primary: false
+  keys:
+  - NR

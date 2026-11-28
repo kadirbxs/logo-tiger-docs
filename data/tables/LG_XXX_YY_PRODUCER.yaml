@@ -1,0 +1,375 @@
+table: LG_XXX_YY_PRODUCER
+short: PRODUCER
+level: period
+desc_tr: Müstahsil makbuzu kesinti bilgileri
+desc_en: Producer receipt deduction information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoice reference (producer invoice reference)
+  desc_source: community
+  references:
+  - table: L_INVOICE
+    field: LOGICALREF
+    source: community
+- name: STOPAJPER
+  type: float
+  nullable: true
+  desc_tr: Stopaj (%)
+  desc_en: Stoppage (%)
+  desc_source: community
+- name: SSDFPER
+  type: float
+  nullable: true
+  desc_tr: SSDF (%)
+  desc_en: SSDF (%)
+  desc_source: community
+- name: BORSAPER
+  type: float
+  nullable: true
+  desc_tr: Borsa (%)
+  desc_en: Stock market (%)
+  desc_source: community
+- name: KOMISYONPER
+  type: float
+  nullable: true
+  desc_tr: Komisyon (%)
+  desc_en: Comission (%)
+  desc_source: community
+- name: KOMKDVPER
+  type: float
+  nullable: true
+  desc_tr: Komisyon KDV'si (%)
+  desc_en: VAT of comission (%)
+  desc_source: community
+- name: BAGKURPER
+  type: float
+  nullable: true
+  desc_tr: Bağkur (%)
+  desc_en: Bagkur (%)
+  desc_source: community
+- name: STOPAJ
+  type: float
+  nullable: true
+  desc_tr: Stopaj
+  desc_en: Stoppage
+  desc_source: community
+- name: SSDF
+  type: float
+  nullable: true
+  desc_tr: SSDF
+  desc_en: SSDF
+  desc_source: community
+- name: BORSA
+  type: float
+  nullable: true
+  desc_tr: Borsa
+  desc_en: Stock market
+  desc_source: community
+- name: KOMISYON
+  type: float
+  nullable: true
+  desc_tr: Komisyon
+  desc_en: Comission
+  desc_source: community
+- name: KOMKDV
+  type: float
+  nullable: true
+  desc_tr: Komisyon KDV'si
+  desc_en: VAT of comission
+  desc_source: community
+- name: BAGKUR
+  type: float
+  nullable: true
+  desc_tr: Bağkur
+  desc_en: Bagkur
+  desc_source: community
+- name: STOPAJACCREF
+  type: int
+  nullable: true
+  desc_tr: Stopaj muhasebe hesabı referansı
+  desc_en: Stoppage general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: SSDFACCREF
+  type: int
+  nullable: true
+  desc_tr: SSDF genel muhasebe hesabı referansı
+  desc_en: SSDF general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: BORSAACCREF
+  type: int
+  nullable: true
+  desc_tr: Borsa muhasebe hesabı referansı
+  desc_en: Stock market general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: KOMISYONACCREF
+  type: int
+  nullable: true
+  desc_tr: Komisyon genel muh. hesabı referansı
+  desc_en: Comission general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: KOMKDVACCREF
+  type: int
+  nullable: true
+  desc_tr: Komisyon KDV'si muhasebe hesabı referansı
+  desc_en: VAT of comission general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: BAGKURACCREF
+  type: int
+  nullable: true
+  desc_tr: Bağkur genel muhasebe hesabı referansı
+  desc_en: Bagkur general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: STOPAJCREF
+  type: int
+  nullable: true
+  desc_tr: Stopaj masraf merkezi referansı
+  desc_en: Stoppage cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: SSDFCREF
+  type: int
+  nullable: true
+  desc_tr: SSDF masraf merkezi referansı
+  desc_en: SSDF cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: BORSACREF
+  type: int
+  nullable: true
+  desc_tr: Borsa masraf merkezi referansı
+  desc_en: Stock market cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: KOMISYONCREF
+  type: int
+  nullable: true
+  desc_tr: Komisyon masraf merkezi referansı
+  desc_en: Comission cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: KOMKDVCREF
+  type: int
+  nullable: true
+  desc_tr: Komisyon KDV'si masraf merkezi referansı
+  desc_en: VAT of comission cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: BAGKURCREF
+  type: int
+  nullable: true
+  desc_tr: Bağkur masraf merkezi referansı
+  desc_en: Bagkur cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: KOMENTRY
+  type: smallint
+  nullable: true
+  desc_tr: Komisyon girişi
+  desc_en: Comission entry
+  desc_source: community
+- name: EK1PER
+  type: float
+  nullable: true
+  desc_tr: Ek 1 oran (%)
+  desc_en: Additional 1 rate (%)
+  desc_source: community
+- name: EK2PER
+  type: float
+  nullable: true
+  desc_tr: Ek 2 oran (%)
+  desc_en: Additional 2 rate (%)
+  desc_source: community
+- name: EK1
+  type: float
+  nullable: true
+  desc_tr: Ek 1 tutarı
+  desc_en: Additional 1 amount
+  desc_source: curated
+- name: EK2
+  type: float
+  nullable: true
+  desc_tr: Ek 2 tutarı
+  desc_en: Additional 2 amount
+  desc_source: curated
+- name: EK1ACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek 1 muhasebe hesabı referansı
+  desc_en: Additional 1 GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: EK2ACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek 2 muhasebe hesabı referansı
+  desc_en: Additional 2 GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: EK1CREF
+  type: int
+  nullable: true
+  desc_tr: Ek 1 masraf merkezi referansı
+  desc_en: Additional 1 cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: EK2CREF
+  type: int
+  nullable: true
+  desc_tr: Ek 2 masraf merkezi referansı
+  desc_en: Additional 2 cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: EK3
+  type: float
+  nullable: true
+  desc_tr: Ek 3 tutarı
+  desc_en: Additional 3 amount
+  desc_source: curated
+- name: EK4
+  type: float
+  nullable: true
+  desc_tr: Ek 4 tutarı
+  desc_en: Additional 4 amount
+  desc_source: curated
+- name: EK5
+  type: float
+  nullable: true
+  desc_tr: Ek 5 tutarı
+  desc_en: Additional 5 amount
+  desc_source: curated
+- name: EK3PER
+  type: float
+  nullable: true
+  desc_tr: Ek 3 oranı (%)
+  desc_en: Additional 3 rate (%)
+  desc_source: curated
+- name: EK4PER
+  type: float
+  nullable: true
+  desc_tr: Ek 4 oranı (%)
+  desc_en: Additional 4 rate (%)
+  desc_source: curated
+- name: EK5PER
+  type: float
+  nullable: true
+  desc_tr: Ek 5 oranı (%)
+  desc_en: Additional 5 rate (%)
+  desc_source: curated
+- name: EK3ACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek 3 muhasebe hesabı referansı
+  desc_en: Additional 3 GL account reference
+  desc_source: curated
+- name: EK4ACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek 4 muhasebe hesabı referansı
+  desc_en: Additional 4 GL account reference
+  desc_source: curated
+- name: EK5ACCREF
+  type: int
+  nullable: true
+  desc_tr: Ek 5 muhasebe hesabı referansı
+  desc_en: Additional 5 GL account reference
+  desc_source: curated
+- name: EK3CREF
+  type: int
+  nullable: true
+  desc_tr: Ek 3 masraf merkezi referansı
+  desc_en: Additional 3 cost center reference
+  desc_source: curated
+- name: EK4CREF
+  type: int
+  nullable: true
+  desc_tr: Ek 4 masraf merkezi referansı
+  desc_en: Additional 4 cost center reference
+  desc_source: curated
+- name: EK5CREF
+  type: int
+  nullable: true
+  desc_tr: Ek 5 masraf merkezi referansı
+  desc_en: Additional 5 cost center reference
+  desc_source: curated
+- name: STOPAJCALCTYPE
+  type: smallint
+  nullable: true
+- name: BAGKURCALCTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_PRODUCER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_PRODUCER_I2
+  unique: true
+  primary: false
+  keys:
+  - INVREF

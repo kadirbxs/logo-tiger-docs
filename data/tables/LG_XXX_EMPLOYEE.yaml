@@ -1,0 +1,372 @@
+table: LG_XXX_EMPLOYEE
+short: EMPLOYEE
+level: firm
+desc_tr: Çalışanlar
+desc_en: Employees
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Çalışan kodu
+  desc_en: Employee code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Çalışan açıklaması
+  desc_en: Employee description
+  desc_source: community
+- name: FACTORYDIVNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika işyeri
+  desc_en: Plant division
+  desc_source: community
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: CALENDARREF
+  type: int
+  nullable: true
+  desc_tr: Takvim referansı
+  desc_en: Calendar reference
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: PERSCARDREF
+  type: int
+  nullable: true
+  desc_tr: Çalışan kartı referansı (İK)
+  desc_en: Personnel card reference (HR)
+  desc_source: community
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onay bilgisi
+  desc_en: Approval info
+  desc_source: community
+- name: OPERATIONTIME
+  type: float
+  nullable: true
+  desc_tr: Günlük çalışma saati
+  desc_en: Daily work hour
+  desc_source: community
+- name: HOURLYSTDCOST
+  type: float
+  nullable: true
+  desc_tr: Saatlik maliyet
+  desc_en: Hourly cost
+  desc_source: community
+- name: HOURLYSTDRPCOST
+  type: float
+  nullable: true
+  desc_tr: Saatlik maliyet (RD)
+  desc_en: Hourly cost reporting currency
+  desc_source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: IMAGEINC
+  type: smallint
+  nullable: true
+  desc_tr: Resim içeriyor
+  desc_en: Contains image
+  desc_source: community
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: SHFTGRPREF
+  type: int
+  nullable: true
+  desc_tr: Vardiya tarafından kullanılan çalışan grubu referansı
+  desc_en: Employee group reference used by shift
+  desc_source: community
+  references:
+  - table: L_EMPGROUP
+    field: LOGICALREF
+    source: community
+- name: EMPNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Çalışan adı
+  desc_en: Employee first name
+  desc_source: curated
+- name: EMPSURNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Çalışan soyadı
+  desc_en: Employee surname
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: BIRTHDATE
+  type: datetime
+  nullable: true
+  desc_tr: Doğum tarihi
+  desc_en: Date of birth
+  desc_source: curated
+- name: BLOODGRP
+  type: varchar(9)
+  nullable: true
+  desc_tr: Kan grubu
+  desc_en: Blood group
+  desc_source: curated
+- name: REGISTERCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Sicil numarası
+  desc_en: Registration number
+  desc_source: curated
+- name: SOCIALSECNO
+  type: varchar(21)
+  nullable: true
+  desc_tr: Sosyal güvenlik numarası
+  desc_en: Social security number
+  desc_source: curated
+- name: ADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: curated
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: TELNRS1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: curated
+- name: TELNRS2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_EMPLOYEE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_EMPLOYEE_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_EMPLOYEE_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_EMPLOYEE_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_EMPLOYEE_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - NAME

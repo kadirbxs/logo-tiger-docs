@@ -1,0 +1,47 @@
+table: L_TSCONT
+short: L_TSCONT
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARAMNAME
+  type: varchar(255)
+  nullable: true
+- name: REPORTTYPE
+  type: smallint
+  nullable: true
+- name: NEWPRINTER
+  type: varchar(255)
+  nullable: true
+- name: ASCII_SKG
+  type: smallint
+  nullable: true
+- name: ASCII_KA
+  type: smallint
+  nullable: true
+- name: ASCII_SS
+  type: smallint
+  nullable: true
+- name: ASCII_AK
+  type: varchar(6)
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: TSCONT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

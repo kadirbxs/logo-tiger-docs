@@ -1,0 +1,151 @@
+table: LG_XXX_ITMBOMAS
+short: ITMBOMAS
+level: firm
+desc_tr: Malzeme - reçete atamaları
+desc_en: Item to BOM assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: BOMREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: RELTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme - reçete ilişkisi türü
+  desc_en: Item - bill of material relation type
+  desc_source: community
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: MAXQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Azami miktar
+  desc_en: Maximum quantity
+  desc_source: community
+- name: MINQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Asgari miktar
+  desc_en: Minimum quantity
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: STDCOSTFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Standart malzeme maliyetinde kullanılan reçete
+  desc_en: BOM used in standard material cost
+  desc_source: curated
+- name: FORMRP
+  type: smallint
+  nullable: true
+  desc_tr: MRP için kullanılacak
+  desc_en: Will be used for MRP
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: REVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+indexes:
+- name: I021_ITMBOMAS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITMBOMAS_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - BOMREF
+- name: I021_ITMBOMAS_I3
+  unique: false
+  primary: false
+  keys:
+  - REVREF
+- name: I021_ITMBOMAS_I4
+  unique: false
+  primary: false
+  keys:
+  - BOMREF
+  - STDCOSTFLAG
+  - FACTORYNR
+  - BEGDATE
+  - ENDDATE
+  - ITEMREF

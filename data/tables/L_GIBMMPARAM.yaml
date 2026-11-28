@@ -1,0 +1,32 @@
+table: L_GIBMMPARAM
+short: L_GIBMMPARAM
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GIBMMAPIKEY
+  type: varchar(51)
+  nullable: true
+  desc_tr: API anahtarı
+  desc_en: API key
+  desc_source: curated
+- name: GIBMMAPISECRET
+  type: varchar(51)
+  nullable: true
+  desc_tr: API gizli anahtarı
+  desc_en: API secret
+  desc_source: curated
+indexes:
+- name: GIBMMPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

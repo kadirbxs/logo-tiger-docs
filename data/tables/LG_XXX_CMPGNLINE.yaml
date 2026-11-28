@@ -1,0 +1,168 @@
+table: LG_XXX_CMPGNLINE
+short: CMPGNLINE
+level: firm
+desc_tr: Kampanya satırları
+desc_en: Campaign lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CAMPCARDREF
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı
+  desc_en: Campaign card reference
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: İndirim
+    en: İndirim
+    source: community
+  - code: 2
+    tr: Masraf
+    en: Masraf
+    source: community
+  - code: 3
+    tr: Promosyon
+    en: Promosyon
+    source: community
+  - code: 4
+    tr: Puan
+    en: Puan
+    source: community
+- name: APPLYTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Uygulama türü
+  desc_en: Application type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Satıra
+    en: Satıra
+    source: community
+  - code: 1
+    tr: Genele
+    en: Genele
+    source: community
+- name: CONDITEMCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Koşul malzeme kodu
+  desc_en: Condition item code
+  desc_source: community
+- name: CONDITION
+  type: varchar(251)
+  nullable: true
+  desc_tr: Koşul
+  desc_en: Condition
+  desc_source: community
+- name: FORMULA
+  type: varchar(251)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMISCLASS
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme sınıfı
+  desc_en: Is material class
+  desc_source: community
+- name: LINEEXP
+  type: varchar(31)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: PAYDEFREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+indexes:
+- name: I021_CMPGNLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CMPGNLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - CAMPCARDREF
+  - LINENR

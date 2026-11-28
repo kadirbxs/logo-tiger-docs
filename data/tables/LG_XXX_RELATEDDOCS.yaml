@@ -1,0 +1,44 @@
+table: LG_XXX_RELATEDDOCS
+short: RELATEDDOCS
+level: firm
+desc_tr: Akreditif ilgili belgeleri
+desc_en: Letter of credit related documents
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Belge kodu
+  desc_en: Document code
+  desc_source: curated
+- name: DOCDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Belge açıklaması
+  desc_en: Document description
+  desc_source: curated
+- name: CRELETTERREF
+  type: int
+  nullable: true
+  desc_tr: Akreditif referansı
+  desc_en: Letter of credit reference
+  desc_source: curated
+- name: ORIGINALCNT
+  type: smallint
+  nullable: true
+- name: COPYCNT
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_RELATEDDOCS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,419 @@
+table: LG_XXX_SRVCARD
+short: SRVCARD
+level: firm
+desc_tr: Hizmet kartları
+desc_en: Service cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Hizmet kartı durumu
+  desc_en: Service card status
+  desc_source: community
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hizmet kartı türü
+  desc_en: Service card type
+  desc_source: community
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Hizmet kartı kodu
+  desc_en: Service card code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Hizmet kartı açıklaması
+  desc_en: Service card description
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: VAT
+  type: float
+  nullable: true
+  desc_tr: KDV oranı
+  desc_en: VAT rate
+  desc_source: curated
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: PAYMENTREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: UNITSETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: RETURNVAT
+  type: float
+  nullable: true
+  desc_tr: İade KDV oranı
+  desc_en: Return VAT rate
+  desc_source: curated
+- name: IMPORTEXPNS
+  type: smallint
+  nullable: true
+  desc_tr: İthalat masrafı
+  desc_en: Import expense
+  desc_source: curated
+- name: AFFECTCOST
+  type: smallint
+  nullable: true
+  desc_tr: Maliyeti etkiler
+  desc_en: Affects cost
+  desc_source: curated
+- name: ADDTAXREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi referansı
+  desc_en: Additional tax reference
+  desc_source: curated
+- name: DISTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Dağıtım türü
+  desc_en: Distribution type
+  desc_source: curated
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: USEDINPERIODS
+  type: smallint
+  nullable: true
+- name: CANDEDUCT
+  type: smallint
+  nullable: true
+  desc_tr: Tevkifat uygulanabilir
+  desc_en: Withholding applicable
+  desc_source: curated
+- name: DEDUCTIONPART1
+  type: smallint
+  nullable: true
+  desc_tr: Tevkifat oranı (pay)
+  desc_en: Withholding rate (numerator)
+  desc_source: curated
+- name: DEDUCTIONPART2
+  type: smallint
+  nullable: true
+  desc_tr: Tevkifat oranı (payda)
+  desc_en: Withholding rate (denominator)
+  desc_source: curated
+- name: EXEMPTFROMTAXDECL
+  type: smallint
+  nullable: true
+  desc_tr: Vergi beyannamesinden muaf
+  desc_en: Exempt from tax declaration
+  desc_source: curated
+- name: CURRDIFF
+  type: smallint
+  nullable: true
+- name: DEDUCTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Tevkifat kodu
+  desc_en: Withholding code
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: DEFINITION2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama 2
+  desc_en: Description 2
+  desc_source: curated
+- name: PARENTSRVREF
+  type: int
+  nullable: true
+  desc_tr: Ana hizmet kartı referansı
+  desc_en: Parent service card reference
+  desc_source: curated
+- name: LOWLEVELCODES1
+  type: int
+  nullable: true
+- name: LOWLEVELCODES2
+  type: int
+  nullable: true
+- name: LOWLEVELCODES3
+  type: int
+  nullable: true
+- name: LOWLEVELCODES4
+  type: int
+  nullable: true
+- name: LOWLEVELCODES5
+  type: int
+  nullable: true
+- name: LOWLEVELCODES6
+  type: int
+  nullable: true
+- name: LOWLEVELCODES7
+  type: int
+  nullable: true
+- name: LOWLEVELCODES8
+  type: int
+  nullable: true
+- name: LOWLEVELCODES9
+  type: int
+  nullable: true
+- name: LOWLEVELCODES10
+  type: int
+  nullable: true
+- name: SPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: SPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 3
+  desc_en: Special code 3
+  desc_source: curated
+- name: SPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 4
+  desc_en: Special code 4
+  desc_source: curated
+- name: SPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 5
+  desc_en: Special code 5
+  desc_source: curated
+- name: MULTIADDTAX
+  type: smallint
+  nullable: true
+  desc_tr: Çoklu ek vergi
+  desc_en: Multiple additional taxes
+  desc_source: curated
+- name: GTIPCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: GTİP kodu
+  desc_en: Customs tariff (GTIP) code
+  desc_source: curated
+- name: CPACODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: CPA kodu
+  desc_en: CPA code
+  desc_source: curated
+- name: PUBLICCOUNTRYREF
+  type: int
+  nullable: true
+- name: VEHICLERENT
+  type: smallint
+  nullable: true
+- name: VEHICLEEXP
+  type: smallint
+  nullable: true
+- name: OPPOSESRVREF
+  type: int
+  nullable: true
+  desc_tr: Karşı hizmet kartı referansı
+  desc_en: Opposite service card reference
+  desc_source: curated
+- name: OPEX
+  type: smallint
+  nullable: true
+- name: UNITSERIALCODE
+  type: varchar(25)
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: TEXTINCENG
+  type: smallint
+  nullable: true
+  desc_tr: İngilizce ek açıklama (metin) var
+  desc_en: Has attached english text
+  desc_source: curated
+- name: LOCALTYRATE
+  type: float
+  nullable: true
+- name: CLASSIFICATION_
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_SRVCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SRVCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CODE
+- name: I021_SRVCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - DEFINITION_
+- name: I021_SRVCARD_I4
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - CODE
+- name: I021_SRVCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - DEFINITION_
+- name: I021_SRVCARD_I6
+  unique: false
+  primary: false
+  keys:
+  - UNITSETREF
+- name: I021_SRVCARD_I7
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CARDTYPE
+- name: I021_SRVCARD_I8
+  unique: true
+  primary: false
+  keys:
+  - LOWLEVELCODES1
+  - LOWLEVELCODES2
+  - LOWLEVELCODES3
+  - LOWLEVELCODES4
+  - LOWLEVELCODES5
+  - LOWLEVELCODES6
+  - LOWLEVELCODES7
+  - LOGICALREF

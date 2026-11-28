@@ -1,0 +1,47 @@
+table: LG_XXX_TAXDECLLINEACC
+short: TAXDECLLINEACC
+level: firm
+desc_tr: Vergi beyannamesi satırı hesap bağlantıları
+desc_en: Tax declaration line account links
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TAXDECLHDREF
+  type: int
+  nullable: true
+  desc_tr: Beyanname referansı
+  desc_en: Tax declaration reference
+  desc_source: curated
+- name: TAXDECLLNREF
+  type: int
+  nullable: true
+  desc_tr: Beyanname satırı referansı
+  desc_en: Tax declaration line reference
+  desc_source: curated
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: FIELDNR
+  type: smallint
+  nullable: true
+  desc_tr: Alan numarası
+  desc_en: Field number
+  desc_source: curated
+- name: ISSUBACC
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_TAXDECLLINEACC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

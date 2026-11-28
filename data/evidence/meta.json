@@ -1,0 +1,9 @@
+{
+ "schema_version": "3.9.1",
+ "sql_compat_level": 150,
+ "collation": "SQL_Latin1_General_CP1254_CI_AS",
+ "fields": 15373,
+ "tables": 534,
+ "tables_in_community": 225,
+ "fields_with_community_desc": 5866
+}

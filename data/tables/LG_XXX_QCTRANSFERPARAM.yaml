@@ -1,0 +1,53 @@
+table: LG_XXX_QCTRANSFERPARAM
+short: QCTRANSFERPARAM
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DIVNR
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: FACTNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: WHNR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: DESTWHNR
+  type: smallint
+  nullable: true
+  desc_tr: Hedef ambar numarası
+  desc_en: Target warehouse number
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: QCRESULTTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_QCTRANSFERPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

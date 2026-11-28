@@ -1,0 +1,62 @@
+table: L_CAPIEXTINFO
+short: L_CAPIEXTINFO
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: DEFAULT_
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+- name: USERNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: PASSWORD
+  type: varchar(31)
+  nullable: true
+  desc_tr: Şifre
+  desc_en: Password
+  desc_source: curated
+- name: SUBSCRIBER
+  type: varchar(31)
+  nullable: true
+- name: SENDERDEF
+  type: varchar(51)
+  nullable: true
+- name: COUNTRYTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIEXTINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

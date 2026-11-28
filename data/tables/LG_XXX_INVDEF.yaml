@@ -1,0 +1,128 @@
+table: LG_XXX_INVDEF
+short: INVDEF
+level: firm
+desc_tr: Malzeme ambar bilgileri
+desc_en: Item warehouse information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: MINLEVEL
+  type: float
+  nullable: true
+  desc_tr: Asgari stok seviyesi
+  desc_en: Minimum inventory level
+  desc_source: community
+- name: MAXLEVEL
+  type: float
+  nullable: true
+  desc_tr: Azami stok seviyesi
+  desc_en: Maximum inventory level
+  desc_source: community
+- name: SAFELEVEL
+  type: float
+  nullable: true
+  desc_tr: Güvenlik stok seviyesi
+  desc_en: Safety inventory level
+  desc_source: community
+- name: LOCATIONREF
+  type: int
+  nullable: true
+  desc_tr: Öndeğer stok yeri referansı
+  desc_en: Default location reference
+  desc_source: community
+  references:
+  - table: L_LOCATION
+    field: LOGICALREF
+    source: community
+- name: PERCLOSEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Periyot kapanış tarihi
+  desc_en: Period closing date
+  desc_source: community
+- name: ABCCODE
+  type: smallint
+  nullable: true
+  desc_tr: ABC kodu
+  desc_en: ABC code
+  desc_source: community
+- name: MINLEVELCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Asgari stok seviye kontrolü
+  desc_en: Minimum inventory level control
+  desc_source: community
+- name: MAXLEVELCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Azami stok seviyesi kontrolü
+  desc_en: Maximum inventory level control
+  desc_source: community
+- name: SAFELEVELCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Güvenlik stok seviyesi kontrolü
+  desc_en: Safety inventory level control
+  desc_source: community
+- name: NEGLEVELCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Negatif seviye kontrolü
+  desc_en: Negative inventory level control
+  desc_source: community
+- name: IOCTRL
+  type: smallint
+  nullable: true
+  desc_tr: Giriş / çıkış kontrolü
+  desc_en: Input / output control
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: OUTCTRL
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_INVDEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_INVDEF_I2
+  unique: true
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - INVENNO
+- name: I021_INVDEF_I3
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - PERCLOSEDATE

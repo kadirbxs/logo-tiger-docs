@@ -1,0 +1,384 @@
+# Kod anlamları (Fiş Türleri sayfası ve tablo sayfalarındaki "Kod değerleri" bu dosyadan üretilir).
+#
+# Biçim:  kod: [Türkçe, English, dayanak]
+#   dayanak (yalnız iç kullanım, sitede gösterilmez):
+#     db    = örnek veritabanında fişler arası REF bağlantısıyla doğrulandı (extract/verify_codes.ps1)
+#     known = Logo standardı; örnek veritabanındaki veriyle çelişmiyor
+# Emin olunmayan kodlar BİLEREK yazılmadı (ör. CLFLINE 28/29, BNFICHE 16/17/18, BNFLINE MODULENR 0/61/62/65/666,
+# CSROLL 11/12: bağlantı verisi Logo listesindeki 'borç çeki/senedi çıkış' anlamını desteklemiyor).
+#
+# same: aynı kod listesini paylaşan diğer alanlar.
+
+modules:
+  - id: malzeme
+    tr: Malzeme yönetimi
+    en: Materials management
+    lists:
+      - key: STFICHE.TRCODE
+        tr: Malzeme fişi ve irsaliye türü
+        en: Stock slip and dispatch note type
+        codes:
+          1:  [Satınalma irsaliyesi, Purchase dispatch note, db]
+          2:  [Perakende satış iade irsaliyesi, Retail sales return dispatch note, known]
+          3:  [Toptan satış iade irsaliyesi, Wholesale return dispatch note, db]
+          4:  [Konsinye çıkış iade irsaliyesi, Consignment-out return dispatch note, known]
+          5:  [Konsinye giriş irsaliyesi, Consignment-in dispatch note, known]
+          6:  [Satınalma iade irsaliyesi, Purchase return dispatch note, db]
+          7:  [Perakende satış irsaliyesi, Retail sales dispatch note, db]
+          8:  [Toptan satış irsaliyesi, Wholesale dispatch note, db]
+          9:  [Konsinye çıkış irsaliyesi, Consignment-out dispatch note, known]
+          10: [Konsinye giriş iade irsaliyesi, Consignment-in return dispatch note, known]
+          11: [Fire fişi, Scrap slip, known]
+          12: [Sarf fişi, Consumption slip, db]
+          13: [Üretimden giriş fişi, Production receipt slip, db]
+          14: [Devir fişi, Carry-over slip, db]
+          25: [Ambar fişi (ambarlar arası transfer), Warehouse transfer slip, db]
+          26: [Müstahsil irsaliyesi, Producer dispatch note, known]
+          50: [Sayım fazlası fişi, Stock count surplus slip, db]
+          51: [Sayım eksiği fişi, Stock count shortage slip, db]
+      - key: STLINE.TRCODE
+        tr: Malzeme hareketi türü (satırın bağlı olduğu fişin türü)
+        en: Stock transaction type (type of the parent slip)
+        note_tr: İrsaliyeli satırlarda STFICHE.TRCODE, irsaliyesiz fatura satırlarında INVOICE.TRCODE ile aynıdır.
+        note_en: Equals STFICHE.TRCODE on dispatch lines and INVOICE.TRCODE on invoice-only lines.
+        codes:
+          1:  [Satınalma, Purchase, db]
+          2:  [Perakende satış iade, Retail sales return, known]
+          3:  [Toptan satış iade, Wholesale return, db]
+          4:  [Konsinye çıkış iade ya da alınan hizmet faturası satırı, Consignment-out return or purchased service invoice line, db]
+          5:  [Konsinye giriş, Consignment in, known]
+          6:  [Satınalma iade, Purchase return, db]
+          7:  [Perakende satış, Retail sales, db]
+          8:  [Toptan satış, Wholesale, db]
+          9:  [Konsinye çıkış ya da verilen hizmet faturası satırı, Consignment-out or sold service invoice line, db]
+          10: [Konsinye giriş iade, Consignment-in return, known]
+          11: [Fire, Scrap, known]
+          12: [Sarf, Consumption, db]
+          13: [Üretimden giriş ya da satınalma fiyat farkı faturası satırı, Production receipt or purchase price difference invoice line, db]
+          14: [Devir ya da satış fiyat farkı faturası satırı, Carry-over or sales price difference invoice line, db]
+          25: [Ambarlar arası transfer, Warehouse transfer, db]
+          26: [Müstahsil, Producer purchase, known]
+          50: [Sayım fazlası, Stock count surplus, db]
+          51: [Sayım eksiği, Stock count shortage, db]
+      - key: STFICHE.GRPCODE
+        same: [INVOICE.GRPCODE]
+        tr: Fiş grubu
+        en: Slip group
+        codes:
+          1: [Satınalma, Purchasing, db]
+          2: [Satış, Sales, db]
+          3: [Malzeme yönetimi, Materials management, db]
+      - key: STFICHE.IOCODE
+        tr: Fiş giriş/çıkış yönü
+        en: Slip direction
+        codes:
+          1: [Giriş, Inbound, db]
+          2: [Ambar transferi, Warehouse transfer, db]
+          3: [Çıkış, Outbound, db]
+      - key: STLINE.IOCODE
+        tr: Satır giriş/çıkış yönü
+        en: Line direction
+        codes:
+          0: [Stok etkisi yok (indirim, masraf, hizmet satırı), No stock effect (discount, expense, service line), db]
+          1: [Giriş, Inbound, db]
+          2: [Ambar transferinde giriş, Inbound leg of a warehouse transfer, db]
+          3: [Ambar transferinde çıkış, Outbound leg of a warehouse transfer, db]
+          4: [Çıkış, Outbound, db]
+      - key: STLINE.LINETYPE
+        same: [ORFLINE.LINETYPE]
+        tr: Satır türü
+        en: Line type
+        codes:
+          0: [Malzeme, Material, db]
+          1: [Promosyon, Promotion, known]
+          2: [İndirim, Discount, db]
+          3: [Masraf, Expense, db]
+          4: [Hizmet, Service, db]
+          8: [Sabit kıymet, Fixed asset, db]
+      - key: ITEMS.CARDTYPE
+        tr: Malzeme kartı türü
+        en: Material card type
+        codes:
+          1:  [Ticari mal, Merchandise, db]
+          2:  [Karma koli, Mixed parcel, known]
+          3:  [Depozitolu mal, Deposit item, known]
+          4:  [Sabit kıymet, Fixed asset, db]
+          10: [Hammadde, Raw material, known]
+          11: [Yarı mamul, Semi-finished good, known]
+          12: [Mamul, Finished good, known]
+          13: [Tüketim malı, Consumable, known]
+          20: [Malzeme sınıfı (genel), Material class (general), known]
+          21: [Malzeme sınıfı (tablolu), Material class (table), known]
+
+  - id: fatura
+    tr: Fatura
+    en: Invoices
+    lists:
+      - key: INVOICE.TRCODE
+        tr: Fatura türü
+        en: Invoice type
+        codes:
+          1:  [Satınalma faturası, Purchase invoice, db]
+          2:  [Perakende satış iade faturası, Retail sales return invoice, known]
+          3:  [Toptan satış iade faturası, Wholesale return invoice, db]
+          4:  [Alınan hizmet faturası, Purchased service invoice, db]
+          5:  [Alınan proforma fatura, Purchase proforma invoice, known]
+          6:  [Satınalma iade faturası, Purchase return invoice, db]
+          7:  [Perakende satış faturası, Retail sales invoice, db]
+          8:  [Toptan satış faturası, Wholesale invoice, db]
+          9:  [Verilen hizmet faturası, Sold service invoice, db]
+          10: [Verilen proforma fatura, Sales proforma invoice, known]
+          13: [Satınalma fiyat farkı faturası, Purchase price difference invoice, db]
+          14: [Satış fiyat farkı faturası, Sales price difference invoice, db]
+          26: [Müstahsil makbuzu, Producer receipt, known]
+      - key: SRVCARD.CARDTYPE
+        tr: Hizmet kartı türü
+        en: Service card type
+        codes:
+          1: [Alınan hizmet, Purchased service, db]
+          2: [Verilen hizmet, Sold service, db]
+
+  - id: siparis
+    tr: Sipariş
+    en: Orders
+    lists:
+      - key: ORFICHE.TRCODE
+        same: [ORFLINE.TRCODE]
+        tr: Sipariş türü
+        en: Order type
+        codes:
+          1: [Satış siparişi, Sales order, db]
+          2: [Satınalma siparişi, Purchase order, db]
+      - key: ORFICHE.STATUS
+        tr: Sipariş durumu
+        en: Order status
+        codes:
+          1: [Öneri, Proposal, known]
+          2: [Sevkedilemez, Not shippable, known]
+          4: [Sevkedilebilir, Shippable, known]
+
+  - id: cari
+    tr: Cari hesap
+    en: Accounts (customers and vendors)
+    lists:
+      - key: CLFICHE.TRCODE
+        tr: Cari hesap fişi türü
+        en: Account slip type
+        codes:
+          1:  [Nakit tahsilat, Cash collection, db]
+          2:  [Nakit ödeme, Cash payment, db]
+          3:  [Borç dekontu, Debit note, db]
+          4:  [Alacak dekontu, Credit note, db]
+          5:  [Virman fişi, Transfer slip, db]
+          6:  [Kur farkı fişi, Exchange rate difference slip, db]
+          14: [Açılış fişi, Opening slip, db]
+          45: [Verilen serbest meslek makbuzu, Issued self-employment receipt, known]
+          46: [Alınan serbest meslek makbuzu, Received self-employment receipt, db]
+          70: [Kredi kartı fişi, Credit card slip, db]
+          71: [Kredi kartı iade fişi, Credit card refund slip, db]
+          72: [Firma kredi kartı fişi, Company credit card slip, db]
+          73: [Firma kredi kartı iade fişi, Company credit card refund slip, db]
+      - key: CLFLINE.TRCODE
+        tr: Cari hesap hareketi türü
+        en: Account transaction type
+        note_tr: Fatura kaynaklı hareketlerde kod, 30 + INVOICE.TRCODE'dur (ör. 38 = toptan satış faturası).
+        note_en: For invoice-based lines the code is 30 + INVOICE.TRCODE (e.g. 38 = wholesale invoice).
+        codes:
+          1:  [Nakit tahsilat, Cash collection, db]
+          2:  [Nakit ödeme, Cash payment, db]
+          3:  [Borç dekontu, Debit note, db]
+          4:  [Alacak dekontu, Credit note, db]
+          5:  [Virman fişi, Transfer slip, db]
+          6:  [Kur farkı fişi, Exchange rate difference slip, db]
+          14: [Açılış fişi, Opening slip, db]
+          20: [Gelen havale/EFT, Incoming bank transfer, db]
+          21: [Gönderilen havale/EFT, Outgoing bank transfer, db]
+          31: [Satınalma faturası, Purchase invoice, db]
+          32: [Perakende satış iade faturası, Retail sales return invoice, known]
+          33: [Toptan satış iade faturası, Wholesale return invoice, db]
+          34: [Alınan hizmet faturası, Purchased service invoice, db]
+          36: [Satınalma iade faturası, Purchase return invoice, db]
+          37: [Perakende satış faturası, Retail sales invoice, db]
+          38: [Toptan satış faturası, Wholesale invoice, db]
+          39: [Verilen hizmet faturası, Sold service invoice, db]
+          43: [Satınalma fiyat farkı faturası, Purchase price difference invoice, db]
+          44: [Satış fiyat farkı faturası, Sales price difference invoice, db]
+          45: [Verilen serbest meslek makbuzu, Issued self-employment receipt, known]
+          46: [Alınan serbest meslek makbuzu, Received self-employment receipt, db]
+          61: [Çek girişi, Cheque receipt, db]
+          62: [Senet girişi, Promissory note receipt, db]
+          63: [Çek çıkışı (cari hesaba), Cheque issued to account, db]
+          64: [Senet çıkışı (cari hesaba), Promissory note issued to account, db]
+          70: [Kredi kartı fişi, Credit card slip, db]
+          71: [Kredi kartı iade fişi, Credit card refund slip, db]
+          72: [Firma kredi kartı fişi, Company credit card slip, db]
+          73: [Firma kredi kartı iade fişi, Company credit card refund slip, db]
+      - key: CLFLINE.SIGN
+        same: [PAYTRANS.SIGN]
+        tr: Borç/alacak yönü
+        en: Debit/credit side
+        codes:
+          0: [Borç, Debit, db]
+          1: [Alacak, Credit, db]
+      - key: CLFLINE.MODULENR
+        same: [PAYTRANS.MODULENR]
+        tr: Hareketi oluşturan modül
+        en: Source module
+        codes:
+          4:  [Fatura, Invoice, db]
+          5:  [Cari hesap fişi, Account slip, db]
+          6:  [Çek/senet, Cheque / promissory note, db]
+          7:  [Banka, Bank, db]
+          10: [Kasa, Cash register, db]
+      - key: CLCARD.CARDTYPE
+        tr: Cari hesap kartı türü
+        en: Account card type
+        codes:
+          1: [Alıcı, Customer, known]
+          2: [Satıcı, Vendor, db]
+          3: [Alıcı + satıcı, Customer and vendor, db]
+          4: [Grup şirketi, Group company, known]
+
+  - id: kasa
+    tr: Kasa
+    en: Cash register
+    lists:
+      - key: KSLINES.TRCODE
+        tr: Kasa işlemi türü
+        en: Cash transaction type
+        codes:
+          11: [Cari hesap tahsilatı, Collection from account, db]
+          12: [Cari hesap ödemesi, Payment to account, db]
+          21: [Bankaya yatırılan, Deposited to bank, db]
+          22: [Bankadan çekilen, Withdrawn from bank, db]
+          34: [Alınan hizmet faturası, Purchased service invoice, db]
+          38: [Verilen hizmet faturası, Sold service invoice, db]
+          71: [Açılış fişi (borç), Opening slip (debit), db]
+          72: [Açılış fişi (alacak), Opening slip (credit), known]
+          73: [Virman fişi (giriş), Transfer slip (inbound), db]
+          74: [Virman fişi (çıkış), Transfer slip (outbound), db]
+      - key: KSLINES.SIGN
+        tr: Kasa giriş/çıkış yönü
+        en: Cash direction
+        codes:
+          0: [Giriş (borç), Inbound (debit), db]
+          1: [Çıkış (alacak), Outbound (credit), db]
+
+  - id: banka
+    tr: Banka
+    en: Bank
+    lists:
+      - key: BNFICHE.TRCODE
+        tr: Banka fişi türü
+        en: Bank slip type
+        codes:
+          1: [Banka işlem fişi, Bank transaction slip, db]
+          2: [Banka virman fişi, Bank transfer slip, db]
+          3: [Gelen havale/EFT, Incoming bank transfer, db]
+          4: [Gönderilen havale/EFT, Outgoing bank transfer, db]
+          5: [Banka açılış fişi, Bank opening slip, db]
+          6: [Banka kur farkı fişi, Bank exchange rate difference slip, db]
+      - key: BNFLINE.TRCODE
+        tr: Banka hareketi türü
+        en: Bank transaction type
+        note_tr: Banka fişinden gelen satırlarda (MODULENR 7) kod, BNFICHE.TRCODE ile aynıdır.
+        note_en: On lines from a bank slip (MODULENR 7) the code equals BNFICHE.TRCODE.
+        codes:
+          1:  [Banka işlem fişi; kasa kaynaklı satırlarda bankaya yatırılan ya da bankadan çekilen, Bank transaction; on cash-sourced lines a deposit or withdrawal, db]
+          2:  [Banka virman fişi, Bank transfer slip, db]
+          3:  [Gelen havale/EFT, Incoming bank transfer, db]
+          4:  [Gönderilen havale/EFT, Outgoing bank transfer, db]
+          5:  [Banka açılış fişi, Bank opening slip, db]
+          6:  [Banka kur farkı fişi, Bank exchange rate difference slip, db]
+          10: [Bankaya tahsile verilen çek, Cheque sent to bank for collection, db]
+          11: [Bankaya tahsile verilen senet, Promissory note sent to bank for collection, db]
+      - key: BNFLINE.MODULENR
+        tr: Hareketi oluşturan modül
+        en: Source module
+        codes:
+          6:  [Çek/senet, Cheque / promissory note, db]
+          7:  [Banka, Bank, db]
+          10: [Kasa, Cash register, db]
+      - key: BNFLINE.SIGN
+        tr: Borç/alacak yönü
+        en: Debit/credit side
+        codes:
+          0: [Borç (bankaya giriş), Debit (into the bank account), db]
+          1: [Alacak (bankadan çıkış), Credit (out of the bank account), db]
+
+  - id: ceksenet
+    tr: Çek ve senet
+    en: Cheques and promissory notes
+    lists:
+      - key: CSROLL.TRCODE
+        tr: Çek/senet bordrosu türü
+        en: Cheque / note roll type
+        codes:
+          1:  [Çek girişi (müşteriden), Cheque receipt (from customer), db]
+          2:  [Senet girişi (müşteriden), Promissory note receipt (from customer), db]
+          3:  [Çek çıkışı (cari hesaba), Cheque issued to account, db]
+          4:  [Senet çıkışı (cari hesaba), Promissory note issued to account, db]
+          5:  [Çek çıkışı (bankaya tahsile), Cheque sent to bank for collection, db]
+          6:  [Senet çıkışı (bankaya tahsile), Promissory note sent to bank for collection, db]
+          7:  [Çek çıkışı (bankaya teminata), Cheque given to bank as collateral, known]
+          8:  [Senet çıkışı (bankaya teminata), Promissory note given to bank as collateral, known]
+          9:  [İşyerleri arası işlem bordrosu (müşteri çeki), Inter-division roll (customer cheque), db]
+          10: [İşyerleri arası işlem bordrosu (müşteri senedi), Inter-division roll (customer note), db]
+      - key: CSCARD.DOC
+        tr: Çek/senet türü
+        en: Document type
+        codes:
+          1: [Müşteri çeki, Customer cheque, db]
+          2: [Müşteri senedi, Customer promissory note, db]
+          3: [Kendi çekimiz, Own cheque, db]
+          4: [Borç senedimiz, Own promissory note, db]
+
+  - id: muhasebe
+    tr: Genel muhasebe
+    en: General ledger
+    lists:
+      - key: EMFICHE.TRCODE
+        same: [EMFLINE.TRCODE]
+        tr: Muhasebe fişi türü
+        en: Accounting voucher type
+        codes:
+          1: [Açılış fişi, Opening voucher, db]
+          2: [Tahsil fişi, Receipt voucher, db]
+          3: [Tediye fişi, Payment voucher, db]
+          4: [Mahsup fişi, Journal voucher, db]
+          5: [Özel fiş, Special voucher, known]
+          6: [Kur farkı fişi, Exchange rate difference voucher, db]
+          7: [Kapanış fişi, Closing voucher, db]
+      - key: EMFICHE.MODULENR
+        tr: Fişi oluşturan modül
+        en: Source module
+        note_tr: Numaralandırma CLFLINE/PAYTRANS/BNFLINE.MODULENR'den farklıdır (burada 6 banka, 7 kasa).
+        note_en: Numbering differs from CLFLINE/PAYTRANS/BNFLINE.MODULENR (here 6 is bank, 7 is cash).
+        codes:
+          0: [Genel muhasebe (doğrudan girilen fiş), General ledger (entered directly), db]
+          1: [Malzeme yönetimi, Materials management, known]
+          2: [Satınalma, Purchasing, db]
+          3: [Satış, Sales, db]
+          4: [Cari hesap, Accounts, db]
+          5: [Çek/senet, Cheque / promissory note, db]
+          6: [Banka, Bank, db]
+          7: [Kasa, Cash register, db]
+      - key: EMFLINE.SIGN
+        tr: Borç/alacak yönü
+        en: Debit/credit side
+        codes:
+          0: [Borç, Debit, db]
+          1: [Alacak, Credit, db]
+
+# Belge zinciri: bir faturanın diğer modüllerdeki karşılıkları (Fiş Türleri sayfasında tablo olarak gösterilir)
+chain:
+  - [1,  1,    31, 2]
+  - [2,  2,    32, 3]
+  - [3,  3,    33, 3]
+  - [4,  null, 34, 2]
+  - [6,  6,    36, 2]
+  - [7,  7,    37, 3]
+  - [8,  8,    38, 3]
+  - [9,  null, 39, 3]
+  - [13, null, 43, 2]
+  - [14, null, 44, 3]

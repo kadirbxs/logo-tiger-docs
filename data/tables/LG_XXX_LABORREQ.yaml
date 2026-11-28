@@ -1,0 +1,72 @@
+table: LG_XXX_LABORREQ
+short: LABORREQ
+level: firm
+desc_tr: Operasyon çalışan gereksinimleri
+desc_en: Operation employee requirements
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+  references:
+  - table: L_OPRTREQ
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: GROUP_
+  type: smallint
+  nullable: true
+  desc_tr: Çalışan grubu
+  desc_en: Employee group
+  desc_source: community
+- name: EMPREF
+  type: int
+  nullable: true
+  desc_tr: Çalışan kartı referansı
+  desc_en: Employee card reference
+  desc_source: community
+  references:
+  - table: L_EMPLOYEE
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Çalışan sayısı
+  desc_en: Number of employees
+  desc_source: community
+indexes:
+- name: I021_LABORREQ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_LABORREQ_I2
+  unique: true
+  primary: false
+  keys:
+  - OPREQREF
+  - LINENO_
+  - GROUP_
+  - EMPREF
+- name: I021_LABORREQ_I3
+  unique: true
+  primary: false
+  keys:
+  - OPREQREF
+  - LINENO_

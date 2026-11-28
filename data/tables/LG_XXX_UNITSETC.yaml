@@ -1,0 +1,58 @@
+table: LG_XXX_UNITSETC
+short: UNITSETC
+level: firm
+desc_tr: Birim seti çevrim katsayıları
+desc_en: Unit set conversion factors
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARENTUSREF
+  type: int
+  nullable: true
+  desc_tr: Ana birim seti referansı
+  desc_en: Parent unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: CHILDUSREF
+  type: int
+  nullable: true
+  desc_tr: Alt birim seti referansı
+  desc_en: Child unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: CONVFACT1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 1
+  desc_en: Conversion factor 1
+  desc_source: curated
+- name: CONVFACT2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 2
+  desc_en: Conversion factor 2
+  desc_source: curated
+indexes:
+- name: I021_UNITSETC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_UNITSETC_I2
+  unique: true
+  primary: false
+  keys:
+  - PARENTUSREF
+  - CHILDUSREF

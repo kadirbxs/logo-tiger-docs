@@ -1,0 +1,245 @@
+table: LG_XXX_GAUGPARAM
+short: GAUGPARAM
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: GAUGTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Gösterge türü
+  desc_en: Indicator type
+  desc_source: community
+- name: CARDREF
+  type: int
+  nullable: true
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: CURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: community
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+- name: ANTIALS
+  type: smallint
+  nullable: true
+  desc_tr: Kenar yumuşatma
+  desc_en: Anti-aliasing
+  desc_source: curated
+- name: SHOWMARGIN
+  type: smallint
+  nullable: true
+  desc_tr: Kenar boşluğunu göster
+  desc_en: Show margin
+  desc_source: curated
+- name: SHOWCIRCLES
+  type: smallint
+  nullable: true
+  desc_tr: Daireleri göster
+  desc_en: Show circles
+  desc_source: curated
+- name: SHOWMAINTICKS
+  type: smallint
+  nullable: true
+  desc_tr: Ana işaret çizgilerini göster
+  desc_en: Show main ticks
+  desc_source: curated
+- name: SHOWSUBTICKS
+  type: smallint
+  nullable: true
+  desc_tr: Ara işaret çizgilerini göster
+  desc_en: Show sub ticks
+  desc_source: curated
+- name: SHOWINDICATORMIN
+  type: smallint
+  nullable: true
+  desc_tr: Minimum göstergesini göster
+  desc_en: Show minimum indicator
+  desc_source: curated
+- name: SHOWINDICATORMID
+  type: smallint
+  nullable: true
+  desc_tr: Orta göstergeyi göster
+  desc_en: Show middle indicator
+  desc_source: curated
+- name: SHOWINDICATORMAX
+  type: smallint
+  nullable: true
+  desc_tr: Maksimum göstergesini göster
+  desc_en: Show maximum indicator
+  desc_source: curated
+- name: SHOWVALUES
+  type: smallint
+  nullable: true
+  desc_tr: Değerleri göster
+  desc_en: Show values
+  desc_source: curated
+- name: SHOWCENTER
+  type: smallint
+  nullable: true
+  desc_tr: Merkezi göster
+  desc_en: Show center
+  desc_source: curated
+- name: SHOWFRAME
+  type: smallint
+  nullable: true
+  desc_tr: Çerçeveyi göster
+  desc_en: Show frame
+  desc_source: curated
+- name: SHOW3D
+  type: smallint
+  nullable: true
+  desc_tr: Üç boyutlu gösterim
+  desc_en: 3D display
+  desc_source: curated
+- name: SHOWCAPTION
+  type: smallint
+  nullable: true
+  desc_tr: Başlığı göster
+  desc_en: Show caption
+  desc_source: curated
+- name: INDMIN
+  type: int
+  nullable: true
+- name: INDMAX
+  type: int
+  nullable: true
+- name: CENTRADIUS
+  type: int
+  nullable: true
+- name: CIRCRADIUS
+  type: int
+  nullable: true
+  desc_tr: Daire yarıçapı
+  desc_en: Circle radius
+  desc_source: curated
+- name: SCALE
+  type: int
+  nullable: true
+- name: SCALEST
+  type: int
+  nullable: true
+- name: ANGLE
+  type: int
+  nullable: true
+  desc_tr: Açı
+  desc_en: Angle
+  desc_source: curated
+- name: AWIDTH
+  type: int
+  nullable: true
+- name: NMAINT
+  type: int
+  nullable: true
+- name: LMAINT
+  type: int
+  nullable: true
+- name: LSUBT
+  type: int
+  nullable: true
+- name: CAPT
+  type: varchar(256)
+  nullable: true
+- name: MINC
+  type: int
+  nullable: true
+- name: MIDC
+  type: int
+  nullable: true
+- name: MAXC
+  type: int
+  nullable: true
+- name: FACEC
+  type: int
+  nullable: true
+- name: TICKSC
+  type: int
+  nullable: true
+- name: VALUEC
+  type: int
+  nullable: true
+- name: CAPTIONC
+  type: int
+  nullable: true
+- name: ARROWC
+  type: int
+  nullable: true
+- name: MARGINC
+  type: int
+  nullable: true
+- name: CENTERC
+  type: int
+  nullable: true
+- name: CIRCLEC
+  type: int
+  nullable: true
+- name: TIMEINTERVAL
+  type: float
+  nullable: true
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: HORZROTATE
+  type: smallint
+  nullable: true
+- name: VERTROTATE
+  type: smallint
+  nullable: true
+- name: RATE3B
+  type: smallint
+  nullable: true
+- name: ENLARGERATE
+  type: smallint
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_GAUGPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_GAUGPARAM_I2
+  unique: true
+  primary: false
+  keys:
+  - USERNR
+  - GAUGTYPE

@@ -1,0 +1,52 @@
+table: L_SHPTYPES
+short: L_SHPTYPES
+level: system
+desc_tr: Teslim şekilleri
+desc_en: Shipment types
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Sevkiyat türü kodu
+  desc_en: Shipment type code
+  desc_source: curated
+- name: SDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sevkiyat türü açıklaması
+  desc_en: Shipment type description
+  desc_source: curated
+- name: SDEF2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sevkiyat türü açıklaması 2
+  desc_en: Shipment type description 2
+  desc_source: curated
+- name: PRICELEVEL
+  type: smallint
+  nullable: true
+- name: EDICODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: EDI kodu
+  desc_en: EDI code
+  desc_source: curated
+indexes:
+- name: SHPTYPES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: SHPTYPES_I2
+  unique: true
+  primary: false
+  keys:
+  - SCODE

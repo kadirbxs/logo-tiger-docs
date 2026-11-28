@@ -1,0 +1,165 @@
+table: LG_XXX_YY_GUARANTOR
+short: GUARANTOR
+level: period
+desc_tr: Kefil bilgileri
+desc_en: Guarantor information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Fiche type
+  desc_source: community
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: GUARANTORNR
+  type: smallint
+  nullable: true
+  desc_tr: Kefil numarası
+  desc_en: Guarantor number
+  desc_source: curated
+- name: GNAMESURNAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Kefil adı soyadı
+  desc_en: Guarantor name and surname
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: community
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: community
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: community
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: community
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: community
+- name: TELNRS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Telephone number 1
+  desc_source: community
+- name: TELNRS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Telephone number 2
+  desc_source: community
+- name: FAXNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: TAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: TAXOFFICE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Vergi dairesi
+  desc_en: Tax office
+  desc_source: curated
+- name: TAXOFFCODE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Vergi dairesi kodu
+  desc_en: Tax office code
+  desc_source: curated
+- name: BANKBRANCHS
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi
+  desc_en: Bank branch
+  desc_source: curated
+- name: BANKACCOUNTS
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesap numarası
+  desc_en: Bank account number
+  desc_source: curated
+indexes:
+- name: I021_06_GUARANTOR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_GUARANTOR_I2
+  unique: true
+  primary: false
+  keys:
+  - FICHEREF
+  - FICHETYPE
+  - GUARANTORNR

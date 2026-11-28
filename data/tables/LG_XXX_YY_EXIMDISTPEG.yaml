@@ -1,0 +1,211 @@
+table: LG_XXX_YY_EXIMDISTPEG
+short: EXIMDISTPEG
+level: period
+desc_tr: İthalat masraf dağıtımı malzeme hareketi bağlantıları
+desc_en: Import expense distribution links to item transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: EXIMINFOREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMDISTFCREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım fişi referansı
+  desc_en: Distribution slip reference
+  desc_source: curated
+- name: EXIMDISTLNREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım fişi satırı referansı
+  desc_en: Distribution slip line reference
+  desc_source: curated
+- name: PROCESSNR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem sırası
+  desc_en: Transaction order
+  desc_source: community
+- name: SRVTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketleri referansı
+  desc_en: Item transactions reference
+  desc_source: community
+- name: STTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme hareketleri referansı
+  desc_en: Item transactions reference
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartları referansı
+  desc_en: Item cards reference
+  desc_source: community
+- name: TOTALAMNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: UNITPRICE
+  type: float
+  nullable: true
+  desc_tr: Birim fiyat
+  desc_en: Unit price
+  desc_source: community
+- name: UNITRPPRICE
+  type: float
+  nullable: true
+  desc_tr: Birim fiyat (RD)
+  desc_en: Unit price (reporting currency)
+  desc_source: community
+- name: ADDEXPENSE
+  type: float
+  nullable: true
+  desc_tr: Dağıtılan masraf
+  desc_en: Distributed surcharge
+  desc_source: community
+- name: ADDRPEXPENSE
+  type: float
+  nullable: true
+  desc_tr: Dağıtılan masraf (raporlama dövizi)
+  desc_en: Distributed expense (reporting currency)
+  desc_source: curated
+- name: ISDISTRIBUTED
+  type: smallint
+  nullable: true
+  desc_tr: Maliyet dağıtılacak
+  desc_en: Cost to be distributed
+  desc_source: curated
+- name: DISTRATE
+  type: float
+  nullable: true
+  desc_tr: Dağıtım oranı
+  desc_en: Distribution rate
+  desc_source: community
+- name: DISTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Dağıtım tutarı
+  desc_en: Distribution amount
+  desc_source: community
+- name: STACCREF
+  type: int
+  nullable: true
+  desc_tr: Genel muhasebe hesapları referansı
+  desc_en: General ledger accounts reference
+  desc_source: community
+- name: STCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: IMPPRICE
+  type: float
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: ADDEXPENSEUFRS
+  type: float
+  nullable: true
+  desc_tr: Dağıtılan masraf (UFRS)
+  desc_en: Distributed expense (IFRS)
+  desc_source: curated
+- name: ADDRPEXPENSEUFRS
+  type: float
+  nullable: true
+  desc_tr: Dağıtılan masraf (UFRS, raporlama dövizi)
+  desc_en: Distributed expense (IFRS, reporting currency)
+  desc_source: curated
+- name: DISTTOTALUFRS
+  type: float
+  nullable: true
+  desc_tr: Dağıtım tutarı (UFRS)
+  desc_en: Distribution amount (IFRS)
+  desc_source: curated
+indexes:
+- name: I021_06_EXIMDISTPEG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EXIMDISTPEG_I2
+  unique: false
+  primary: false
+  keys:
+  - EXIMDISTFCREF
+  - EXIMDISTLNREF
+- name: I021_06_EXIMDISTPEG_I3
+  unique: false
+  primary: false
+  keys:
+  - EXIMDISTLNREF
+  - LINENR
+- name: I021_06_EXIMDISTPEG_I4
+  unique: false
+  primary: false
+  keys:
+  - EXIMINFOREF
+- name: I021_06_EXIMDISTPEG_I5
+  unique: false
+  primary: false
+  keys:
+  - STTRANSREF
+- name: IX_ISDISTRIBUTED_TOTALAMNT
+  unique: false
+  primary: false
+  keys:
+  - ISDISTRIBUTED
+  - TOTALAMNT
+  include:
+  - EXIMINFOREF
+  - ITEMREF
+  - ADDEXPENSE

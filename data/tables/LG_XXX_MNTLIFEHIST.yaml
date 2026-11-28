@@ -1,0 +1,95 @@
+table: LG_XXX_MNTLIFEHIST
+short: MNTLIFEHIST
+level: firm
+desc_tr: Bakım ömür geçmişi
+desc_en: Maintenance life history
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: ORDERFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Bakım iş emri referansı
+  desc_en: Maintenance order reference
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: LIFETRACKTYPE
+  type: smallint
+  nullable: true
+- name: LIFETYPE
+  type: smallint
+  nullable: true
+- name: LIFEVALUE
+  type: float
+  nullable: true
+- name: OLDUSAGELIFE
+  type: float
+  nullable: true
+  desc_tr: Eski kullanım ömrü
+  desc_en: Old usage life
+  desc_source: curated
+- name: NEWUSAGELIFE
+  type: float
+  nullable: true
+  desc_tr: Yeni kullanım ömrü
+  desc_en: New usage life
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_MNTLIFEHIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

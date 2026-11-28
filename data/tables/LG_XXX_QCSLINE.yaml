@@ -1,0 +1,197 @@
+table: LG_XXX_QCSLINE
+short: QCSLINE
+level: firm
+desc_tr: Kalite kontrol seti satırları
+desc_en: Quality control set lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kalite kontrol satır kodu
+  desc_en: Inspection line code
+  desc_source: community
+- name: NAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Kalite kontrol satırı açıklaması
+  desc_en: Inspection line description
+  desc_source: curated
+- name: SETREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol seti referansı
+  desc_en: Inspection set reference
+  desc_source: community
+  references:
+  - table: L_QCSET
+    field: LOGICALREF
+    source: community
+- name: QTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol tipi
+  desc_en: Inspection type
+  desc_source: community
+- name: QUNIT
+  type: varchar(11)
+  nullable: true
+  desc_tr: Kalite kontrol birimi
+  desc_en: Quality control unit
+  desc_source: curated
+- name: TOOLCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kalite kontrol aracı
+  desc_en: Inspection tool
+  desc_source: community
+- name: CONTROLLER
+  type: smallint
+  nullable: true
+  desc_tr: Kontrol sorumlusu
+  desc_en: Inspector
+  desc_source: community
+- name: INSPPOINT
+  type: smallint
+  nullable: true
+  desc_tr: Kontrol noktası
+  desc_en: Inspection point
+  desc_source: community
+- name: INSPFICHES1
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme yönetimi fişleri
+  desc_en: Material management vouchers
+  desc_source: community
+- name: INSPFICHES2
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma irsaliyeleri
+  desc_en: Purchase receipts
+  desc_source: community
+- name: INSPFICHES3
+  type: smallint
+  nullable: true
+  desc_tr: Satış dağıtım irsaliyeleri
+  desc_en: Sales & distribution dispatches
+  desc_source: community
+- name: IMPORTANCE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Öncelik derecesi
+  desc_en: Priority degree
+  desc_source: community
+- name: FREQUENCY
+  type: float
+  nullable: true
+  desc_tr: Kalite kontrol periyodu
+  desc_en: Inspection frequency
+  desc_source: community
+- name: COUNTER
+  type: float
+  nullable: true
+  desc_tr: Kontrol sayısı
+  desc_en: Inspection count
+  desc_source: community
+- name: SAMPLESIZE
+  type: float
+  nullable: true
+  desc_tr: Numune miktarı
+  desc_en: Sample quantity
+  desc_source: community
+- name: NOMVAL
+  type: float
+  nullable: true
+  desc_tr: Nominal değer
+  desc_en: Nominal value
+  desc_source: community
+- name: MINVAL
+  type: float
+  nullable: true
+  desc_tr: Asgari değer
+  desc_en: Minimum value
+  desc_source: community
+- name: MAXVAL
+  type: float
+  nullable: true
+  desc_tr: Azami değer
+  desc_en: Maximum value
+  desc_source: community
+- name: MINTOL
+  type: float
+  nullable: true
+  desc_tr: (-) tolerans
+  desc_en: (-)Tolerance
+  desc_source: community
+- name: MAXTOL
+  type: float
+  nullable: true
+  desc_tr: (+) tolerans
+  desc_en: (+)Tolerance
+  desc_source: community
+- name: EXPLINE
+  type: varchar(251)
+  nullable: true
+  desc_tr: Açıklama satırı
+  desc_en: Description line
+  desc_source: community
+- name: CONFORMRATE
+  type: smallint
+  nullable: true
+  desc_tr: Kabul oranı (%)
+  desc_en: Nonconf.Accept.(%)
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: TOOLREF
+  type: int
+  nullable: true
+  desc_tr: Araç referansı
+  desc_en: Tool reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: IMPORTANCEVAL
+  type: float
+  nullable: true
+indexes:
+- name: I021_QCSLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_QCSLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - CODE
+- name: I021_QCSLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_QCSLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - SETREF
+  - LINENO_
+- name: I021_QCSLINE_I5
+  unique: true
+  primary: false
+  keys:
+  - SETREF
+  - CODE

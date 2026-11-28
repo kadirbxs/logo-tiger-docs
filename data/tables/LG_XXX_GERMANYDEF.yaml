@@ -1,0 +1,105 @@
+table: LG_XXX_GERMANYDEF
+short: GERMANYDEF
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DEFTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ticaret cinsi
+  desc_en: Business type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Ticaret cinsi
+    en: Business Type
+    source: community
+  - code: 2
+    tr: Verkehrszweign
+    en: Verkehrszweign
+    source: community
+  - code: 3
+    tr: Verfahren (Export-Import)
+    en: Verfahren (Export-Import)
+    source: community
+- name: DEFCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: DEFEXP1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 1
+  desc_en: Description 1
+  desc_source: community
+- name: DEFEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 2
+  desc_en: Description 2
+  desc_source: community
+- name: DEFEXP3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 3
+  desc_en: Description 3
+  desc_source: community
+- name: DEFEXP4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 4
+  desc_en: Description 4
+  desc_source: community
+- name: DEFEXP5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 5
+  desc_en: Description 5
+  desc_source: curated
+- name: DEFEXP6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama 6
+  desc_en: Description 6
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_GERMANYDEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_GERMANYDEF_I2
+  unique: true
+  primary: false
+  keys:
+  - DEFTYPE
+  - DEFCODE

@@ -1,0 +1,229 @@
+table: LG_XXX_LEASINGREG
+short: LEASINGREG
+level: firm
+desc_tr: Kiralama kayıtları
+desc_en: Leasing records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REGNR
+  type: varchar(17)
+  nullable: true
+- name: DESCRIPTION
+  type: varchar(121)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: RIGHTSACCREF
+  type: int
+  nullable: true
+- name: SDEBTCOSTACCREF
+  type: int
+  nullable: true
+  desc_tr: Kısa vadeli kiralama borçlanma maliyetleri muhasebe hesabı referansı
+  desc_en: Short-term lease borrowing costs GL account reference
+  desc_source: curated
+- name: LDEBTCOSTACCREF
+  type: int
+  nullable: true
+- name: SDEBTACCREF
+  type: int
+  nullable: true
+  desc_tr: Kısa vadeli kiralama borçları muhasebe hesabı referansı
+  desc_en: Short-term lease liabilities GL account reference
+  desc_source: curated
+- name: LDEBTACCREF
+  type: int
+  nullable: true
+- name: RIGHTSCNTRREF
+  type: int
+  nullable: true
+- name: SDEBTCOSTCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Kısa vadeli kiralama borçlanma maliyetleri masraf merkezi referansı
+  desc_en: Short-term lease borrowing costs cost center reference
+  desc_source: curated
+- name: LDEBTCOSTCNTRREF
+  type: int
+  nullable: true
+- name: SDEBTCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Kısa vadeli kiralama borçları masraf merkezi referansı
+  desc_en: Short-term lease liabilities cost center reference
+  desc_source: curated
+- name: LDEBTCNTRREF
+  type: int
+  nullable: true
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: DEPACCREF
+  type: int
+  nullable: true
+- name: INTCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Faiz masraf merkezi referansı
+  desc_en: Interest cost center reference
+  desc_source: curated
+- name: DEPCNTRREF
+  type: int
+  nullable: true
+- name: RENTTYPE
+  type: smallint
+  nullable: true
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: INTACCREF
+  type: int
+  nullable: true
+  desc_tr: Faiz muhasebe hesabı referansı
+  desc_en: Interest GL account reference
+  desc_source: curated
+indexes:
+- name: I021_LEASINGREG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_LEASINGREG_I2
+  unique: true
+  primary: false
+  keys:
+  - REGNR

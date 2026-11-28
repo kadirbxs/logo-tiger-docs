@@ -1,0 +1,89 @@
+table: LG_XXX_AUTOCTEMPLATE
+short: AUTOCTEMPLATE
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: INCREMENT_
+  type: smallint
+  nullable: true
+  desc_tr: Artış değeri
+  desc_en: Increment
+  desc_source: curated
+- name: CHARREF
+  type: int
+  nullable: true
+- name: LENGTH
+  type: smallint
+  nullable: true
+  desc_tr: Uzunluk
+  desc_en: Length
+  desc_source: curated
+- name: SSTART
+  type: varchar(25)
+  nullable: true
+- name: SEND
+  type: varchar(25)
+  nullable: true
+- name: CHARVALREF
+  type: int
+  nullable: true
+  desc_tr: Özellik değeri referansı
+  desc_en: Characteristic value reference
+  desc_source: curated
+- name: CHARABBREV
+  type: varchar(25)
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_AUTOCTEMPLATE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_AUTOCTEMPLATE_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - LINENR

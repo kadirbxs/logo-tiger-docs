@@ -1,0 +1,49 @@
+table: LG_XXX_PAASDT
+short: PAASDT
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REPORTID
+  type: int
+  nullable: true
+- name: FILTERID
+  type: int
+  nullable: true
+- name: PAASID
+  type: int
+  nullable: true
+- name: PAASNAME
+  type: varchar(256)
+  nullable: true
+- name: CREATEDDATE
+  type: int
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CREATEDTIME
+  type: int
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation time
+  desc_source: curated
+indexes:
+- name: I021_PAASDT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PAASDT_I2
+  unique: true
+  primary: false
+  keys:
+  - PAASID

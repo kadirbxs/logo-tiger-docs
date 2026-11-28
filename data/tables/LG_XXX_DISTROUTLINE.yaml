@@ -1,0 +1,105 @@
+table: LG_XXX_DISTROUTLINE
+short: DISTROUTLINE
+level: firm
+desc_tr: Dağıtım rotası satırları
+desc_en: Distribution route lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DISTROUTREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım rotası referansı
+  desc_en: Distribution route reference
+  desc_source: community
+  references:
+  - table: L_DISTROUTING
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+  references:
+  - table: L_SLSMAN
+    field: LOGICALREF
+    source: community
+- name: BCOUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Başlangıç ülke kodu
+  desc_en: Start country code
+  desc_source: community
+- name: BCITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Başlangıç şehir kodu
+  desc_en: Start city code
+  desc_source: community
+- name: BTOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Başlangıç ilçe kodu
+  desc_en: Start town code
+  desc_source: community
+- name: BDISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Başlangıç semt kodu
+  desc_en: Start district code
+  desc_source: community
+- name: ECOUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Bitiş ülke kodu
+  desc_en: End country code
+  desc_source: community
+- name: ECITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Bitiş şehir kodu
+  desc_en: End city code
+  desc_source: community
+- name: ETOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Bitiş ilçe kodu
+  desc_en: End town code
+  desc_source: community
+- name: EDISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Bitiş semt kodu
+  desc_en: End district code
+  desc_source: community
+indexes:
+- name: I021_DISTROUTLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISTROUTLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - DISTROUTREF
+- name: I021_DISTROUTLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - DISTROUTREF
+  - LINENR

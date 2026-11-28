@@ -1,0 +1,158 @@
+table: LG_XXX_YY_DISCPAYTRANS
+short: DISCPAYTRANS
+level: period
+desc_tr: Ödeme hareketi indirim kayıtları
+desc_en: Payment transaction discount records
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PAYTRANREF
+  type: int
+  nullable: true
+  desc_tr: KSLINES LOGICALREF
+  desc_en: KSLINES LOGICALREF
+  desc_source: community
+  references:
+  - table: L_KSLINES
+    field: LOGICALREF
+    source: community
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: KSCARD LOGICALREF
+  desc_en: KSCARD LOGICALREF
+  desc_source: community
+  references:
+  - table: L_KSCARD
+    field: LOGICALREF
+    source: community
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+  enum:
+  - code: 11
+    tr: ',12 :Cari hesap,'
+    en: ',12: AR/AP'
+    source: community
+  - code: 21
+    tr: '-22: Banka'
+    en: '-22: Bank'
+    source: community
+  - code: 31
+    tr: '-39: Fatura,'
+    en: '-39: Invoice'
+    source: community
+  - code: 61
+    tr: '-64 : Çek/Senet,'
+    en: '-64: Check/P.Notes'
+    source: community
+  - code: 71
+    tr: -74 Kasa
+    en: '-74: Safe Deposit'
+    source: community
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Kart modül numarası
+  desc_en: Card module number
+  desc_source: community
+  enum:
+  - code: 10
+    tr: Kasa
+    en: Safe Deposit
+    source: community
+- name: TSIGN
+  type: smallint
+  nullable: true
+  desc_tr: Borç/Alacak işareti
+  desc_en: Debit / credit sign
+  desc_source: community
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: community
+  references:
+  - table: L_INVOICE
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=4 and TRCODE=INVOICE.TRCODE
+  - table: L_CLFLINE
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=5 AND TRCODE=CLFLINE.TRCODE
+  - table: L_CSROLL
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=6 AND TRCODE=CSROLL.TRCODE
+  - table: L_BNFLINE
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=7
+  - table: L_KSLINES
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=10
+- name: FICHELINEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş satırı referansı
+  desc_en: Voucher line reference
+  desc_source: community
+  references:
+  - table: L_CSTRANS
+    field: LOGICALREF
+    source: community
+    condition: MODULENR=6
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: İndirim oranı
+  desc_en: Discount rate
+  desc_source: community
+- name: DISCDUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Geçerlilik tarihi
+  desc_en: Validity date
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_06_DISCPAYTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

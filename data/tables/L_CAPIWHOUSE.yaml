@@ -1,0 +1,230 @@
+table: L_CAPIWHOUSE
+short: L_CAPIWHOUSE
+level: system
+desc_tr: Ambar tanımları
+desc_en: Warehouse definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ambar adı
+  desc_en: Warehouse name
+  desc_source: curated
+- name: DIVISNR
+  type: smallint
+  nullable: true
+  desc_tr: Bağlı olduğu işyeri numarası
+  desc_en: Number of the division it belongs to
+  desc_source: curated
+- name: FACTNR
+  type: smallint
+  nullable: true
+  desc_tr: Bağlı olduğu fabrika numarası
+  desc_en: Number of the factory it belongs to
+  desc_source: curated
+- name: COSTGRP
+  type: smallint
+  nullable: true
+  desc_tr: Maliyet grubu
+  desc_en: Cost group
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: MODDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: MODTIME
+  type: int
+  nullable: true
+  desc_tr: Son değişiklik zamanı
+  desc_en: Last modification time
+  desc_source: curated
+- name: VIRTUALINVEN
+  type: smallint
+  nullable: true
+- name: LONGITUDE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Boylam
+  desc_en: Longitude
+  desc_source: curated
+- name: LATITUTE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Enlem
+  desc_en: Latitude
+  desc_source: curated
+- name: TELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 2
+  desc_en: Phone area code 2
+  desc_source: curated
+- name: TELNRS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: TELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 1
+  desc_en: Phone area code 1
+  desc_source: curated
+- name: TELEXTNUMS2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon dahili numarası 2
+  desc_en: Phone extension 2
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: TELNRS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: curated
+- name: TELEXTNUMS1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon dahili numarası 1
+  desc_en: Phone extension 1
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: curated
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: SHPAGNCOD
+  type: varchar(13)
+  nullable: true
+  desc_tr: Taşıyıcı kodu
+  desc_en: Shipping agent code
+  desc_source: curated
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: AREACODE
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIWHOUSE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIWHOUSE_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - NR
+  include:
+  - VIRTUALINVEN
+  - COSTGRP
+- name: CAPIWHOUSE_I3
+  unique: false
+  primary: false
+  keys:
+  - FIRMNR
+  - NAME
+- name: CAPIWHOUSE_I4
+  unique: false
+  primary: false
+  keys:
+  - VIRTUALINVEN
+  - NR

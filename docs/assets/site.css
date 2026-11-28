@@ -1,0 +1,253 @@
+/* =========================================================================
+   Logo Tiger 3 Veritabanı Rehberi — "Sürekli form" tasarım sistemi
+   Kaynak fikir: ERP raporlarının basıldığı yeşil bantlı, kenarı delikli
+   sürekli form kağıdı. Bantlar yoğun tablolarda satır takibini kolaylaştırır.
+   ========================================================================= */
+
+/* ---------- Tokenlar: açık tema (kağıt) ---------- */
+:root,
+[data-md-color-scheme="default"] {
+  --paper: #fafbf7;
+  --paper-raised: #ffffff;
+  --ink: #1d2733;
+  --ink-soft: #4a5563;
+  --ink-faint: #6b7583;
+  --band: #e8f1e4;          /* yeşil form bandı */
+  --band-rule: #cfe0c8;
+  --rule: #d9ddd3;
+  --carbon: #2f3b9c;        /* karbon kopya mavisi — tek vurgu rengi */
+  --carbon-soft: #e7e9f7;
+  --ok: #2e7d4f;
+  --ok-soft: #e3f1e8;
+  --warn: #8a5a00;
+  --warn-soft: #f6ecd6;
+  --mute-soft: #eceeea;
+  --hole: #e2e5dc;
+  --th-bg: #1d2733;
+  --th-fg: #fafbf7;
+
+  --md-default-bg-color: var(--paper);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-soft);
+  --md-default-fg-color--lighter: var(--ink-faint);
+  --md-default-fg-color--lightest: var(--rule);
+  --md-primary-fg-color: var(--paper);
+  --md-primary-fg-color--light: var(--paper);
+  --md-primary-fg-color--dark: var(--paper);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--ink-soft);
+  --md-accent-fg-color: var(--carbon);
+  --md-accent-fg-color--transparent: var(--carbon-soft);
+  --md-typeset-color: var(--ink);
+  --md-typeset-a-color: var(--carbon);
+  --md-code-bg-color: #f0f2ec;
+  --md-code-fg-color: var(--ink);
+  --md-typeset-table-color: var(--rule);
+  --md-footer-bg-color: var(--ink);
+  --md-footer-bg-color--dark: #141b24;
+}
+
+/* ---------- Tokenlar: koyu tema (gece vardiyası çıktısı) ---------- */
+[data-md-color-scheme="slate"] {
+  --paper: #13171b;
+  --paper-raised: #181d22;
+  --ink: #e3e8e4;
+  --ink-soft: #b4bcb6;
+  --ink-faint: #8d968f;
+  --band: #18211b;
+  --band-rule: #26352a;
+  --rule: #2c333a;
+  --carbon: #9ba5f5;
+  --carbon-soft: #232848;
+  --ok: #7ccf9c;
+  --ok-soft: #173024;
+  --warn: #e6b65c;
+  --warn-soft: #332810;
+  --mute-soft: #22282e;
+  --hole: #0c0f12;
+  --th-bg: #26313b;
+  --th-fg: #e3e8e4;
+
+  --md-default-bg-color: var(--paper);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-soft);
+  --md-default-fg-color--lighter: var(--ink-faint);
+  --md-default-fg-color--lightest: var(--rule);
+  --md-primary-fg-color: var(--paper);
+  --md-primary-fg-color--light: var(--paper);
+  --md-primary-fg-color--dark: var(--paper);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--ink-soft);
+  --md-accent-fg-color: var(--carbon);
+  --md-accent-fg-color--transparent: var(--carbon-soft);
+  --md-typeset-color: var(--ink);
+  --md-typeset-a-color: var(--carbon);
+  --md-code-bg-color: #1b2127;
+  --md-code-fg-color: var(--ink);
+  --md-typeset-table-color: var(--rule);
+  --md-footer-bg-color: #0d1013;
+  --md-footer-bg-color--dark: #090b0d;
+}
+
+/* ---------- Kabuk ---------- */
+body { background: var(--paper); }
+.md-header {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  border-bottom: 1px solid var(--rule);
+}
+.md-header__title { font-family: var(--md-code-font-family); font-weight: 600; letter-spacing: -0.01em; }
+.md-tabs { background: var(--paper); color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.md-tabs__link { opacity: 1; font-size: .72rem; }
+.md-tabs__item--active .md-tabs__link { color: var(--carbon); font-weight: 700; }
+.md-search__form { background: var(--mute-soft); border-radius: 6px; }
+.md-search__input, .md-search__input::placeholder, .md-search__icon { color: var(--ink-soft); }
+.md-nav__link--active, .md-nav__link:focus, .md-nav__link:hover { color: var(--carbon); }
+
+/* ---------- Tipografi ---------- */
+.md-typeset { font-size: .8rem; line-height: 1.6; }
+.md-typeset p, .md-typeset li { max-width: 72ch; }
+.md-typeset h1 {
+  font-family: var(--md-code-font-family);
+  font-weight: 600;
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: .4em;
+}
+.md-typeset h2 {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+  padding-bottom: .35em;
+  border-bottom: 2px solid var(--ink);
+}
+.md-typeset h3 { font-family: var(--md-code-font-family); font-weight: 600; font-size: .95rem; margin-top: 1.8em; }
+.md-typeset code { border-radius: 3px; font-size: .86em; }
+.md-typeset a:focus-visible, .md-typeset button:focus-visible, .md-typeset input:focus-visible, .md-typeset select:focus-visible {
+  outline: 2px solid var(--carbon); outline-offset: 2px;
+}
+
+/* ---------- Yeşil bantlı tablolar (sürekli form) ---------- */
+.md-typeset__table { width: 100%; }
+.md-typeset table:not([class]) {
+  border: 1px solid var(--band-rule);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: .72rem;
+  display: table;
+  width: 100%;
+  background: var(--paper-raised);
+}
+.md-typeset table:not([class]) th {
+  background: var(--th-bg);
+  color: var(--th-fg);
+  font-weight: 600;
+  font-size: .68rem;
+  padding: .55em .9em;
+  white-space: nowrap;
+}
+.md-typeset table:not([class]) td {
+  border-top: none;
+  padding: .45em .9em;
+  vertical-align: top;
+}
+/* üçerli bant: 3 satır yeşil, 3 satır beyaz — gerçek sürekli form ritmi */
+.md-typeset table:not([class]) tbody tr:nth-child(6n+1),
+.md-typeset table:not([class]) tbody tr:nth-child(6n+2),
+.md-typeset table:not([class]) tbody tr:nth-child(6n+3) { background: var(--band); }
+.md-typeset table:not([class]) tbody tr:nth-child(6n+3) td { border-bottom: 1px solid var(--band-rule); }
+.md-typeset table:not([class]) tbody tr:hover { background: var(--carbon-soft); }
+.md-typeset table:not([class]) td:first-child { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.md-typeset table:not([class]) td code { background: transparent; padding: 0; font-weight: 600; color: var(--ink); }
+.md-typeset table:not([class]) td a code { color: var(--carbon); }
+
+/* ---------- Alan tablosu hücre parçaları ---------- */
+.md-typeset .ty { display: block; font-family: var(--md-code-font-family); font-size: .64rem; color: var(--ink-faint); }
+.md-typeset .en { display: block; color: var(--ink-faint); font-size: .66rem; }
+.md-typeset .pk { font-family: var(--md-code-font-family); font-size: .6rem; color: var(--carbon); font-weight: 700; margin-left: .3em; }
+
+/* ---------- Tablo başlık bilgileri ---------- */
+.md-typeset .facts {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.8rem;
+  margin: 0 0 1.6rem; padding: .7rem 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.md-typeset .facts div { display: flex; flex-direction: column; }
+.md-typeset .facts dt { font-size: .62rem; color: var(--ink-faint); margin: 0; }
+.md-typeset .facts dd { margin: 0; font-family: var(--md-code-font-family); font-weight: 600; font-size: .8rem; }
+.md-typeset .lede { font-size: .9rem; color: var(--ink-soft); max-width: 60ch; }
+.md-typeset .lede .en { font-size: .72rem; margin-top: .2rem; }
+
+/* ---------- Ana sayfa: sürekli form ---------- */
+.md-typeset .form-sheet {
+  position: relative;
+  margin: 1.2rem 0 2.4rem;
+  padding: 1.6rem 3.2rem 1.4rem;
+  background:
+    repeating-linear-gradient(to bottom, var(--band) 0 2.4rem, var(--paper-raised) 2.4rem 4.8rem);
+  border-left: 1px dashed var(--band-rule);
+  border-right: 1px dashed var(--band-rule);
+}
+/* kenar delikleri (tractor feed) */
+.md-typeset .form-sheet::before,
+.md-typeset .form-sheet::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 2.2rem;
+  background: radial-gradient(circle at 50% 50%, var(--hole) 0 .32rem, transparent .36rem) 0 .6rem / 100% 1.2rem repeat-y;
+}
+.md-typeset .form-sheet::before { left: 0; }
+.md-typeset .form-sheet::after { right: 0; }
+.md-typeset .form-sheet h1 { margin: 0 0 .2rem; font-size: 2.4rem; }
+.md-typeset .form-sheet .lede { margin: 0 0 1.4rem; color: var(--ink-soft); }
+
+/* Ana sayfa kapıları: üç büyük bağlantı */
+.md-typeset .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.md-typeset .doors a {
+  display: flex; flex-direction: column; gap: .3rem;
+  padding: .9rem 1rem 1rem 0; min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink); text-decoration: none;
+}
+.md-typeset .doors a + a { padding-left: 1rem; border-left: 1px solid var(--rule); }
+.md-typeset .doors strong { font-family: var(--md-code-font-family); font-size: 1.05rem; font-weight: 600; color: var(--carbon); }
+.md-typeset .doors span { font-size: .74rem; color: var(--ink-soft); }
+.md-typeset .doors a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Fiş türleri: arama ---------- */
+.md-typeset .codefilter { position: sticky; top: 3.4rem; z-index: 2; background: var(--paper); padding: .6rem 0 .8rem; }
+.md-typeset .codefilter input {
+  font: 600 .95rem/1.2 var(--md-code-font-family);
+  color: var(--ink); background: var(--paper-raised);
+  border: 1.5px solid var(--ink); border-radius: 0;
+  padding: .55rem .7rem; min-height: 44px; width: 100%; max-width: 32rem;
+}
+.md-typeset .codefilter input::placeholder { color: var(--ink-faint); font-weight: 400; }
+.md-typeset .codefilter-none { display: block; margin-top: .6rem; color: var(--ink-soft); }
+.md-typeset .codefilter-none[hidden] { display: none; }
+.md-typeset .is-hidden { display: none !important; }
+
+/* Kod tabloları: dar kod sütunu, okunur genişlik */
+.md-typeset .codes { max-width: 44rem; }
+.md-typeset .codes td:first-child, .md-typeset .codes th:first-child,
+.md-typeset .chain td:nth-child(1), .md-typeset .chain td:nth-child(3), .md-typeset .chain td:nth-child(4) {
+  width: 1%; white-space: nowrap; font-family: var(--md-code-font-family); font-weight: 600; color: var(--ink);
+}
+.md-typeset .chain td:nth-child(2), .md-typeset .chain td:nth-child(5) { white-space: nowrap; }
+.md-typeset .chain th { white-space: normal; }
+
+@media (max-width: 44.9375em) {
+  .md-typeset h1 { font-size: 1.6rem; }
+  .md-typeset .form-sheet { padding: 1.2rem 1.6rem 1rem; }
+  .md-typeset .form-sheet::before, .md-typeset .form-sheet::after { width: 1.1rem; background-size: 100% 1.2rem; }
+  .md-typeset .form-sheet h1 { font-size: 1.7rem; }
+  .md-typeset .doors { grid-template-columns: 1fr; }
+  .md-typeset .doors a + a { padding-left: 0; border-left: 0; }
+  .md-typeset .codefilter { top: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

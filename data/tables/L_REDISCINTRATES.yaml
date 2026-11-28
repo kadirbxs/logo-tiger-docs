@@ -1,0 +1,44 @@
+table: L_REDISCINTRATES
+short: L_REDISCINTRATES
+level: system
+desc_tr: Reeskont faiz oranları
+desc_en: Rediscount interest rates
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: RATEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oran tarihi
+  desc_en: Rate date
+  desc_source: curated
+- name: RATE
+  type: float
+  nullable: true
+  desc_tr: Oran
+  desc_en: Rate
+  desc_source: curated
+indexes:
+- name: REDISCINTRATES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: REDISCINTRATES_I2
+  unique: true
+  primary: false
+  keys:
+  - CRTYPE
+  - RATEDATE

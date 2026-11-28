@@ -1,0 +1,164 @@
+table: LG_XXX_FINTBLHEADER
+short: FINTBLHEADER
+level: firm
+desc_tr: Mali tablo tanımları
+desc_en: Financial statement definitions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TABTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tablo türü
+  desc_en: Table type
+  desc_source: community
+- name: TABNAME
+  type: varchar(81)
+  nullable: true
+  desc_tr: Tablo adı
+  desc_en: Table name
+  desc_source: community
+- name: ITEMSZ
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: TOTALTYP
+  type: smallint
+  nullable: true
+  desc_tr: Toplam tipi
+  desc_en: Total type
+  desc_source: community
+- name: CURRTYP
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: community
+- name: REPLEVEL
+  type: smallint
+  nullable: true
+  desc_tr: Rapor seviyesi
+  desc_en: Report level
+  desc_source: community
+- name: TABLEMULT
+  type: int
+  nullable: true
+  desc_tr: Tablo katsayısı
+  desc_en: Table factor
+  desc_source: community
+- name: TABLEGENEXP
+  type: varchar(31)
+  nullable: true
+  desc_tr: Tablo açıklaması
+  desc_en: Table general description
+  desc_source: community
+- name: TABLEEXP
+  type: varchar(81)
+  nullable: true
+  desc_tr: Tablo açıklaması
+  desc_en: Table description
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_FINTBLHEADER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_FINTBLHEADER_I2
+  unique: false
+  primary: false
+  keys:
+  - TABTYPE
+  - TABNAME

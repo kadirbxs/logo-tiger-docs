@@ -1,0 +1,138 @@
+table: LG_XXX_YY_ANBDGTALLOCPRD
+short: ANBDGTALLOCPRD
+level: period
+desc_tr: Analitik bütçe aktarım satırı dönem dağılımları
+desc_en: Analytic budget allocation line period breakdowns
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Fiş saati
+  desc_en: Voucher time
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: SRCBDGTREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak bütçe referansı
+  desc_en: Source budget reference
+  desc_source: curated
+- name: DSTBDGTREF
+  type: int
+  nullable: true
+- name: BDALLOCFCREF
+  type: int
+  nullable: true
+- name: BDALLOCLNREF
+  type: int
+  nullable: true
+- name: SRCACCREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak hesap referansı
+  desc_en: Source account reference
+  desc_source: curated
+- name: SRCCRSACCREF
+  type: int
+  nullable: true
+- name: SRCCRSRACCREF
+  type: int
+  nullable: true
+- name: DSTACCREF
+  type: int
+  nullable: true
+- name: DSTCRSACCREF
+  type: int
+  nullable: true
+- name: DSTCRSRACCREF
+  type: int
+  nullable: true
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: PRDNO
+  type: smallint
+  nullable: true
+  desc_tr: Dönem numarası
+  desc_en: Period number
+  desc_source: curated
+- name: PRDBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Dönem başlangıç tarihi
+  desc_en: Period start date
+  desc_source: curated
+- name: PRDENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Dönem bitiş tarihi
+  desc_en: Period end date
+  desc_source: curated
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: curated
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: curated
+- name: SITEID
+  type: int
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+indexes:
+- name: I021_06_ANBDGTALLOCPRD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_ANBDGTALLOCPRD_I2
+  unique: true
+  primary: false
+  keys:
+  - BDALLOCFCREF
+  - BDALLOCLNREF
+  - LINENO_

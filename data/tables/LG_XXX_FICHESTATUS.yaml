@@ -1,0 +1,53 @@
+table: LG_XXX_FICHESTATUS
+short: FICHESTATUS
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: NAME
+  type: varchar(251)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: DEFAULT_
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+indexes:
+- name: I021_FICHESTATUS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_FICHESTATUS_I2
+  unique: true
+  primary: false
+  keys:
+  - TYP
+  - NAME

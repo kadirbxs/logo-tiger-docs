@@ -1,0 +1,106 @@
+table: L_DYNREP
+short: L_DYNREP
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REPID
+  type: int
+  nullable: true
+- name: MODULEID
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: REPORTGRPID
+  type: smallint
+  nullable: true
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: curated
+- name: REPORTOWNER
+  type: smallint
+  nullable: true
+- name: REPORTTYPE
+  type: smallint
+  nullable: true
+- name: GETTFROMFILTER
+  type: smallint
+  nullable: true
+- name: PRNTTALLPAGES
+  type: smallint
+  nullable: true
+- name: GETSHWDETFILTER
+  type: smallint
+  nullable: true
+- name: ENGINEVER
+  type: int
+  nullable: true
+  desc_tr: Rapor motoru sürümü
+  desc_en: Report engine version
+  desc_source: curated
+- name: REPORTVER
+  type: varchar(17)
+  nullable: true
+- name: DONTPRNTMSTRDETNOTEX
+  type: smallint
+  nullable: true
+  desc_tr: Detay kaydı yoksa ana kaydı yazdırma
+  desc_en: Do not print master record when no detail exists
+  desc_source: curated
+- name: NAME
+  type: varchar(129)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: NAME_LNGLISTID
+  type: int
+  nullable: true
+- name: TITLE
+  type: varchar(129)
+  nullable: true
+  desc_tr: Başlık
+  desc_en: Title
+  desc_source: curated
+- name: TITLE_LNGLISTID
+  type: int
+  nullable: true
+- name: DBTYPE
+  type: smallint
+  nullable: true
+- name: USERCANSORTGRP
+  type: smallint
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+- name: FLNAMEFORNAV
+  type: varchar(101)
+  nullable: true
+indexes:
+- name: DYNREP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: DYNREP_I2
+  unique: true
+  primary: false
+  keys:
+  - REPID

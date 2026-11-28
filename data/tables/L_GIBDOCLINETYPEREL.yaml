@@ -1,0 +1,35 @@
+table: L_GIBDOCLINETYPEREL
+short: L_GIBDOCLINETYPEREL
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GIBBOOKTYPE
+  type: smallint
+  nullable: true
+- name: GIBDOCTYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB belge türü referansı
+  desc_en: GIB document type reference
+  desc_source: curated
+- name: GIBLINETYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB satır türü referansı
+  desc_en: GIB line type reference
+  desc_source: curated
+indexes:
+- name: GIBDOCLINETYPEREL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,134 @@
+table: LG_XXX_REPAYPLANSLN
+short: REPAYPLANSLN
+level: firm
+desc_tr: Banka geri ödeme planı satırları
+desc_en: Bank repayment plan lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REPAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Geri ödeme planları referansı
+  desc_en: Back payment plans reference
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Geri ödeme planı satır numarası
+  desc_en: Back payment plan line number
+  desc_source: community
+- name: FORMULA
+  type: varchar(31)
+  nullable: true
+  desc_tr: Geri ödeme planı formülü
+  desc_en: Repayment plan formula
+  desc_source: curated
+- name: CONDITION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Geri ödeme plan koşulu
+  desc_en: Back payment plan condition
+  desc_source: community
+- name: DAY
+  type: varchar(8)
+  nullable: true
+  desc_tr: Geri ödeme plan günü
+  desc_en: Back payment plan day
+  desc_source: community
+- name: MONTH
+  type: varchar(6)
+  nullable: true
+  desc_tr: Geri ödeme planı ayı
+  desc_en: Repayment plan month
+  desc_source: curated
+- name: YEAR
+  type: varchar(6)
+  nullable: true
+  desc_tr: Geri ödeme planı yılı
+  desc_en: Back payment plan year
+  desc_source: community
+- name: RNDVALUE
+  type: float
+  nullable: true
+  desc_tr: Geri ödeme planı yuvarlama tabanı
+  desc_en: Back payment plan rounding base
+  desc_source: community
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: Geri ödeme planı indirim oranı
+  desc_en: Back payment plan discount rate
+  desc_source: community
+- name: POSCOMSN
+  type: float
+  nullable: true
+  desc_tr: Geri ödeme planı hizmet komisyonu
+  desc_en: Back payment plan service commission
+  desc_source: community
+- name: POINTCOMSN
+  type: float
+  nullable: true
+  desc_tr: Geri ödeme planı puan komisyonu
+  desc_en: Back payment plan point commission
+  desc_source: community
+- name: DUEDIFFCOMSN
+  type: float
+  nullable: true
+  desc_tr: Geri ödeme planı vade farkı
+  desc_en: Repayment plan due date difference charge
+  desc_source: curated
+- name: CALCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tutar hesabı
+  desc_en: Amount account
+  desc_source: community
+- name: REPAYDAY
+  type: varchar(8)
+  nullable: true
+  desc_tr: Geri ödeme günü
+  desc_en: Back payment day
+  desc_source: community
+- name: REPAYMONTH
+  type: varchar(6)
+  nullable: true
+  desc_tr: Geri ödeme ayı
+  desc_en: Back payment month
+  desc_source: community
+- name: FORMULA1
+  type: varchar(31)
+  nullable: true
+  desc_tr: Formül 1
+  desc_en: Formula 1
+  desc_source: curated
+- name: FORMULA2
+  type: varchar(31)
+  nullable: true
+  desc_tr: Formül 2
+  desc_en: Formula 2
+  desc_source: curated
+- name: FORMULA3
+  type: varchar(31)
+  nullable: true
+  desc_tr: Formül 3
+  desc_en: Formula 3
+  desc_source: curated
+indexes:
+- name: I021_REPAYPLANSLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_REPAYPLANSLN_I2
+  unique: true
+  primary: false
+  keys:
+  - REPAYPLANREF
+  - LINENO_

@@ -1,0 +1,127 @@
+table: LG_XXX_LNOPASGN
+short: LNOPASGN
+level: firm
+desc_tr: Reçete satırı - operasyon atamaları
+desc_en: BOM line to operation assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: BOMLINEREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi satırı referansı
+  desc_en: Bill of material line reference
+  desc_source: community
+  references:
+  - table: L_BOMLINE
+    field: LOGICALREF
+    source: community
+- name: ROUTINGREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rotası referansı
+  desc_en: Production route reference
+  desc_source: community
+  references:
+  - table: L_ROUTING
+    field: LOGICALREF
+    source: community
+- name: ROUTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rota satırı referansı
+  desc_en: Production route line reference
+  desc_source: community
+  references:
+  - table: L_RTNGLINE
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_LNOPASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_LNOPASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF
+  - BOMLINEREF
+- name: I021_LNOPASGN_I3
+  unique: true
+  primary: false
+  keys:
+  - ROUTLINEREF
+  - BOMLINEREF
+- name: I021_LNOPASGN_I4
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF

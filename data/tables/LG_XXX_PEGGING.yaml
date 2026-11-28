@@ -1,0 +1,211 @@
+table: LG_XXX_PEGGING
+short: PEGGING
+level: firm
+desc_tr: Üretim karşılama bağlantıları
+desc_en: Production pegging links
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PEGTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket bağlantısı türü
+  desc_en: Transaction connection type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Giriş bağlantısı
+    en: Input Connection
+    source: community
+  - code: 1
+    tr: Çıkış bağlantısı
+    en: Output Connection
+    source: community
+- name: PEGREF
+  type: int
+  nullable: true
+  desc_tr: Hareket bağlantısı referansı
+  desc_en: Transaction connection reference
+  desc_source: community
+- name: RELTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İlişki türü
+  desc_en: Relation type
+  desc_source: community
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: SUBCONTREF
+  type: int
+  nullable: true
+  desc_tr: Fason sipariş referansı
+  desc_en: Subcontracting order reference
+  desc_source: community
+- name: PORDFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fişi referansı
+  desc_en: Order voucher reference
+  desc_source: community
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+- name: PORDLINEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş satırı referansı
+  desc_en: Order line reference
+  desc_source: community
+  references:
+  - table: L_ORFLINE
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: CANCHANGE
+  type: smallint
+  nullable: true
+  desc_tr: Değişebilir
+  desc_en: Changeable
+  desc_source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: PRODLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri satır referansı
+  desc_en: Production order line reference
+  desc_source: community
+  references:
+  - table: L_POLINE
+    field: LOGICALREF
+    source: community
+- name: OTHERPEGREF
+  type: int
+  nullable: true
+  desc_tr: Diğer bağlantı (pegging) kaydı referansı
+  desc_en: Other pegging reference
+  desc_source: curated
+  references:
+  - table: L_PEGGING
+    field: LOGICALREF
+    source: community
+- name: PERIODNR
+  type: int
+  nullable: true
+  desc_tr: Periyot numarası
+  desc_en: Period number
+  desc_source: community
+- name: MRPPROPREF
+  type: int
+  nullable: true
+  desc_tr: MRP önerisi referansı
+  desc_en: MRP proposal reference
+  desc_source: curated
+  references:
+  - table: L_MRPPROPOSAL
+    field: LOGICALREF
+    source: community
+- name: PDEMFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Talep fişi referansı
+  desc_en: Demand slip reference
+  desc_source: curated
+- name: PDEMLINEREF
+  type: int
+  nullable: true
+  desc_tr: Talep satırı referansı
+  desc_en: Demand line reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: PRODORDTYP
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_PEGGING_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PEGGING_I2
+  unique: false
+  primary: false
+  keys:
+  - PEGTYPE
+  - PEGREF
+- name: I021_PEGGING_I3
+  unique: false
+  primary: false
+  keys:
+  - PEGREF
+  - PEGTYPE
+  - RELTYPE
+- name: I021_PEGGING_I4
+  unique: false
+  primary: false
+  keys:
+  - PORDFICHEREF
+- name: I021_PEGGING_I5
+  unique: false
+  primary: false
+  keys:
+  - PORDLINEREF

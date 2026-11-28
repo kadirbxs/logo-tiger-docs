@@ -1,0 +1,68 @@
+table: LG_XXX_POACCREF
+short: POACCREF
+level: firm
+desc_tr: Üretim emri muhasebe hesap bağlantıları
+desc_en: Production order GL account links
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+- name: TYP
+  type: smallint
+  nullable: true
+  desc_tr: Genel Muh.Hesabı bağlantı türü
+  desc_en: G.L. account connection type
+  desc_source: community
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: OVHDREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider (çıkış) kart referansı
+  desc_en: Overhead (outgoing) card reference
+  desc_source: community
+- name: STREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: community
+- name: OVHDTRANTYP
+  type: smallint
+  nullable: true
+  desc_tr: Genel gider hareket türü
+  desc_en: Overhead transaction type
+  desc_source: community
+indexes:
+- name: I021_POACCREF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

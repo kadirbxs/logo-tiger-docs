@@ -1,0 +1,51 @@
+table: L_STATUSINFO
+short: L_STATUSINFO
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INFOTYP
+  type: smallint
+  nullable: true
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: DESCRIPTION
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: FROMWHERE
+  type: smallint
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: STATUSINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: STATUSINFO_I2
+  unique: true
+  primary: false
+  keys:
+  - INFOTYP
+  - NR
+  - FROMWHERE

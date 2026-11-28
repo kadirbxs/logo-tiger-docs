@@ -1,0 +1,142 @@
+table: LG_XXX_YY_VRNTINVENS
+short: VRNTINVENS
+level: period
+desc_tr: Varyant aylık alış/satış toplamları
+desc_en: Variant monthly purchase/sales totals
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: MONTH_
+  type: smallint
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: curated
+- name: SALES_AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Satış miktarı
+  desc_en: Sales quantity
+  desc_source: curated
+- name: SALES_CASHAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı
+  desc_en: Sales amount
+  desc_source: curated
+- name: SALES_CURRAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı (raporlama dövizi)
+  desc_en: Sales amount (reporting currency)
+  desc_source: curated
+- name: SALES_VATAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış KDV tutarı
+  desc_en: Sales VAT amount
+  desc_source: curated
+- name: SALES_DISCAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış indirim tutarı
+  desc_en: Sales discount amount
+  desc_source: curated
+- name: SALES_RETAMNT
+  type: float
+  nullable: true
+- name: PURCHASES_AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Alım miktarı
+  desc_en: Purchase quantity
+  desc_source: curated
+- name: PURCHASES_CASHAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım tutarı
+  desc_en: Purchase amount
+  desc_source: curated
+- name: PURCHASES_CURRAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım tutarı (raporlama dövizi)
+  desc_en: Purchase amount (reporting currency)
+  desc_source: curated
+- name: PURCHASES_VATAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım KDV tutarı
+  desc_en: Purchase VAT amount
+  desc_source: curated
+- name: PURCHASES_DISCAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım indirim tutarı
+  desc_en: Purchase discount amount
+  desc_source: curated
+- name: PURCHASES_RETAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım iade tutarı
+  desc_en: Purchase return amount
+  desc_source: curated
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: MTRLINC
+  type: smallint
+  nullable: true
+- name: VIRTUALINVEN
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_VRNTINVENS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_VRNTINVENS_I2
+  unique: true
+  primary: false
+  keys:
+  - PURCHASES_CASHAMNT
+  - INVENNO
+  - MONTH_
+  - PURCHASES_AMOUNT
+- name: I021_06_VRNTINVENS_I3
+  unique: true
+  primary: false
+  keys:
+  - STOCKREF
+  - PURCHASES_CASHAMNT
+  - INVENNO
+  - MONTH_
+  - PURCHASES_AMOUNT

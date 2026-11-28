@@ -1,0 +1,253 @@
+table: LG_XXX_ITMFACTP
+short: ITMFACTP
+level: firm
+desc_tr: Malzeme fabrika planlama bilgileri
+desc_en: Item plant planning information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: SPECIALIZED
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROCURECLASS
+  type: smallint
+  nullable: true
+  desc_tr: Temin türü
+  desc_en: Procurement type
+  desc_source: community
+- name: LOWLEVELCODE
+  type: int
+  nullable: true
+  desc_tr: Düşük seviye kodu
+  desc_en: Low level code
+  desc_source: community
+- name: DIVLOTSIZE
+  type: smallint
+  nullable: true
+  desc_tr: Bölünebilir lot büyüklüğü
+  desc_en: Divisible lot size
+  desc_source: community
+- name: MRPCNTRL
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PLANPOLICY
+  type: smallint
+  nullable: true
+  desc_tr: Planlama metodu
+  desc_en: Planning method
+  desc_source: community
+- name: LOTSIZINGMTD
+  type: smallint
+  nullable: true
+  desc_tr: Lot belirleme yöntemi
+  desc_en: Lot determination method
+  desc_source: community
+- name: FIXEDLOTSIZE
+  type: float
+  nullable: true
+  desc_tr: Sabit lot büyüklüğü
+  desc_en: Fixed lot size
+  desc_source: community
+- name: YIELD
+  type: float
+  nullable: true
+  desc_tr: Verimlilik
+  desc_en: Efficiency
+  desc_source: community
+- name: MINORDERQTY
+  type: float
+  nullable: true
+  desc_tr: Asgari sipariş miktarı
+  desc_en: Minimum order quantity
+  desc_source: community
+- name: MAXORDERQTY
+  type: float
+  nullable: true
+  desc_tr: Azami sipariş miktarı
+  desc_en: Maximum order quantity
+  desc_source: community
+- name: MULTORDERQTY
+  type: float
+  nullable: true
+  desc_tr: Tam katları
+  desc_en: Exact multiples
+  desc_source: community
+- name: MINORDERDAY
+  type: float
+  nullable: true
+  desc_tr: Asgari sipariş (gün)
+  desc_en: Minimum order day
+  desc_source: community
+- name: MAXORDERDAY
+  type: float
+  nullable: true
+  desc_tr: Azami sipariş (gün bazında)
+  desc_en: Maximum order day
+  desc_source: community
+- name: REORDERPOINT
+  type: float
+  nullable: true
+  desc_tr: Yeniden sipariş noktası
+  desc_en: Reorder point
+  desc_source: curated
+- name: AUTOMTRISSUE
+  type: smallint
+  nullable: true
+  desc_tr: Otomatik malzeme çekişi
+  desc_en: Automatic material withdrawal
+  desc_source: community
+- name: PLANNERREF
+  type: varchar(25)
+  nullable: true
+  desc_tr: Planlayan referansı
+  desc_en: Planner reference
+  desc_source: community
+- name: BUYERREF
+  type: varchar(25)
+  nullable: true
+  desc_tr: Müşteri referansı
+  desc_en: Customer reference
+  desc_source: community
+- name: SELADMINREF
+  type: varchar(25)
+  nullable: true
+  desc_tr: Satış sorumlusu kodu
+  desc_en: Sales manager code
+  desc_source: curated
+- name: CSTANALYSTREF
+  type: varchar(25)
+  nullable: true
+  desc_tr: Maliyet analizi referansı
+  desc_en: Cost specialist reference
+  desc_source: community
+- name: DEFSERILOTNO
+  type: varchar(101)
+  nullable: true
+  desc_tr: Lot / seri numarası ilk değeri
+  desc_en: Lot / serial number first value
+  desc_source: community
+- name: AUTOLOTOUTMTD
+  type: smallint
+  nullable: true
+  desc_tr: Sarf ve firelerde lot belirleme yöntemi
+  desc_en: For Usages/Scarps lot determination method
+  desc_source: community
+- name: LOTPARTY
+  type: smallint
+  nullable: true
+  desc_tr: Üretimden giriş lot büyüklüğü
+  desc_en: Lot size of inputs from production
+  desc_source: community
+- name: OUTLOTSIZE
+  type: float
+  nullable: true
+  desc_tr: Çıkışlar lot büyüklüğü
+  desc_en: Lot size of outputs
+  desc_source: community
+- name: COUNTFORMPS
+  type: smallint
+  nullable: true
+  desc_tr: MPS ye giriş
+  desc_en: Enter to MPS
+  desc_source: community
+- name: LOTSIZINGMTD2
+  type: smallint
+  nullable: true
+  desc_tr: Lot belirleme yöntemi 2
+  desc_en: Lot determination method 2
+  desc_source: community
+- name: FIXEDLOTSIZE2
+  type: float
+  nullable: true
+  desc_tr: Sabit lot büyüklüğü 2
+  desc_en: Fixed lot size 2
+  desc_source: community
+- name: YIELD2
+  type: float
+  nullable: true
+  desc_tr: Verimlilik 2
+  desc_en: Efficiency 2
+  desc_source: community
+- name: MINORDERQTY2
+  type: float
+  nullable: true
+  desc_tr: Asgari sipariş miktarı 2
+  desc_en: Minimum order quantity 2
+  desc_source: community
+- name: MAXORDERQTY2
+  type: float
+  nullable: true
+  desc_tr: Azami sipariş miktarı 2
+  desc_en: Maximum order quantity 2
+  desc_source: community
+- name: MULTORDERQTY2
+  type: float
+  nullable: true
+  desc_tr: Tam katları 2
+  desc_en: Exact multiples 2
+  desc_source: community
+- name: CHECKALLINVENS
+  type: smallint
+  nullable: true
+  desc_tr: Tüm ambarlara bakılacak
+  desc_en: Check all warehouses
+  desc_source: community
+- name: PRODUCTIONFACT
+  type: smallint
+  nullable: true
+  desc_tr: Üretim fabrikası
+  desc_en: Production factory
+  desc_source: community
+- name: PROCUREINVEN
+  type: smallint
+  nullable: true
+  desc_tr: Temin ambarı
+  desc_en: Procurement warehouse
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_ITMFACTP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITMFACTP_I2
+  unique: true
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - FACTORYNR

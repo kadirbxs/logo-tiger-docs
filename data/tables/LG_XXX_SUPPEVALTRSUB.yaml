@@ -1,0 +1,95 @@
+table: LG_XXX_SUPPEVALTRSUB
+short: SUPPEVALTRSUB
+level: firm
+desc_tr: Tedarikçi değerlendirme hareketi alt satırları
+desc_en: Supplier evaluation transaction sub-lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SPEVALFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme fişi referansı
+  desc_en: Supplier evaluation slip reference
+  desc_source: curated
+- name: SPEVALTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme hareketi referansı
+  desc_en: Supplier evaluation transaction reference
+  desc_source: curated
+- name: SPEVALTRSETREF
+  type: int
+  nullable: true
+- name: SPEVALCRSETREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter seti referansı
+  desc_en: Supplier evaluation criteria set reference
+  desc_source: curated
+- name: SPEVALCRSETLNREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter seti satırı referansı
+  desc_en: Supplier evaluation criteria set line reference
+  desc_source: curated
+- name: SPEVALCRREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriteri referansı
+  desc_en: Supplier evaluation criterion reference
+  desc_source: curated
+- name: SPEVALCRLNREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter satırı referansı
+  desc_en: Supplier evaluation criterion line reference
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: WEIGHT
+  type: float
+  nullable: true
+  desc_tr: Ağırlık
+  desc_en: Weight
+  desc_source: curated
+- name: SCORE
+  type: float
+  nullable: true
+  desc_tr: Puan
+  desc_en: Score
+  desc_source: curated
+indexes:
+- name: I021_SUPPEVALTRSUB_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

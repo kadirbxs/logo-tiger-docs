@@ -1,0 +1,77 @@
+table: LG_XXX_YY_LDXRECDELREQ
+short: LDXRECDELREQ
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: DOCREF
+  type: int
+  nullable: true
+  desc_tr: Belge referansı
+  desc_en: Document reference
+  desc_source: curated
+- name: DOCTRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Belge işlem türü
+  desc_en: Document transaction type
+  desc_source: curated
+- name: DOCNUMBER
+  type: varchar(26)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+- name: DOCAUXCODE
+  type: varchar(25)
+  nullable: true
+- name: DOCDESC
+  type: varchar(51)
+  nullable: true
+  desc_tr: Belge açıklaması
+  desc_en: Document description
+  desc_source: curated
+- name: ARPLID
+  type: varchar(25)
+  nullable: true
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: PARAM1
+  type: int
+  nullable: true
+- name: PARAM2
+  type: varchar(25)
+  nullable: true
+- name: PARAM3
+  type: int
+  nullable: true
+- name: PARAM4
+  type: varchar(25)
+  nullable: true
+indexes:
+- name: I021_06_LDXRECDELREQ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,735 @@
+table: LG_XXX_TAXDECLLINE
+short: TAXDECLLINE
+level: firm
+desc_tr: Vergi beyannamesi satırları
+desc_en: Tax declaration lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TAXDECLREF
+  type: int
+  nullable: true
+  desc_tr: Beyanname referansı
+  desc_en: Tax declaration reference
+  desc_source: curated
+- name: LISTTYP
+  type: smallint
+  nullable: true
+- name: LINENR
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: TXTARR1
+  type: varchar(201)
+  nullable: true
+- name: TXTARR2
+  type: varchar(201)
+  nullable: true
+- name: TXTARR3
+  type: varchar(201)
+  nullable: true
+- name: TXTARR4
+  type: varchar(201)
+  nullable: true
+- name: TXTARR5
+  type: varchar(201)
+  nullable: true
+- name: TXTARR6
+  type: varchar(201)
+  nullable: true
+- name: TXTARR7
+  type: varchar(201)
+  nullable: true
+- name: TXTARR8
+  type: varchar(201)
+  nullable: true
+- name: TXTARR9
+  type: varchar(201)
+  nullable: true
+- name: TXTARR10
+  type: varchar(201)
+  nullable: true
+- name: TXTARR11
+  type: varchar(201)
+  nullable: true
+- name: TXTARR12
+  type: varchar(201)
+  nullable: true
+- name: TXTARR13
+  type: varchar(201)
+  nullable: true
+- name: TXTARR14
+  type: varchar(201)
+  nullable: true
+- name: TXTARR15
+  type: varchar(201)
+  nullable: true
+- name: TXTARR16
+  type: varchar(201)
+  nullable: true
+- name: TXTARR17
+  type: varchar(201)
+  nullable: true
+- name: TXTARR18
+  type: varchar(201)
+  nullable: true
+- name: TXTARR19
+  type: varchar(201)
+  nullable: true
+- name: TXTARR20
+  type: varchar(201)
+  nullable: true
+- name: TXTARR21
+  type: varchar(201)
+  nullable: true
+- name: TXTARR22
+  type: varchar(201)
+  nullable: true
+- name: TXTARR23
+  type: varchar(201)
+  nullable: true
+- name: TXTARR24
+  type: varchar(201)
+  nullable: true
+- name: TXTARR25
+  type: varchar(201)
+  nullable: true
+- name: DTARR1
+  type: datetime
+  nullable: true
+- name: DTARR2
+  type: datetime
+  nullable: true
+- name: DTARR3
+  type: datetime
+  nullable: true
+- name: NUMARR1
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 1
+  desc_en: Numeric value 1
+  desc_source: curated
+- name: NUMARR2
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 2
+  desc_en: Numeric value 2
+  desc_source: curated
+- name: NUMARR3
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 3
+  desc_en: Numeric value 3
+  desc_source: curated
+- name: NUMARR4
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 4
+  desc_en: Numeric value 4
+  desc_source: curated
+- name: NUMARR5
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 5
+  desc_en: Numeric value 5
+  desc_source: curated
+- name: NUMARR6
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 6
+  desc_en: Numeric value 6
+  desc_source: curated
+- name: NUMARR7
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 7
+  desc_en: Numeric value 7
+  desc_source: curated
+- name: NUMARR8
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 8
+  desc_en: Numeric value 8
+  desc_source: curated
+- name: NUMARR9
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 9
+  desc_en: Numeric value 9
+  desc_source: curated
+- name: NUMARR10
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 10
+  desc_en: Numeric value 10
+  desc_source: curated
+- name: NUMARR11
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 11
+  desc_en: Numeric value 11
+  desc_source: curated
+- name: NUMARR12
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 12
+  desc_en: Numeric value 12
+  desc_source: curated
+- name: NUMARR13
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 13
+  desc_en: Numeric value 13
+  desc_source: curated
+- name: NUMARR14
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 14
+  desc_en: Numeric value 14
+  desc_source: curated
+- name: NUMARR15
+  type: float
+  nullable: true
+  desc_tr: Sayısal değer 15
+  desc_en: Numeric value 15
+  desc_source: curated
+- name: INTARR1
+  type: smallint
+  nullable: true
+- name: INTARR2
+  type: smallint
+  nullable: true
+- name: INTARR3
+  type: smallint
+  nullable: true
+- name: INTARR4
+  type: smallint
+  nullable: true
+- name: INTARR5
+  type: smallint
+  nullable: true
+- name: ACCARR1_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR1_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR1_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR1_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR1_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 1 başlangıç kodu
+  desc_en: Account range 1 start code
+  desc_source: curated
+- name: ACCARR1_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 1 bitiş kodu
+  desc_en: Account range 1 end code
+  desc_source: curated
+- name: ACCARR1_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR1_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR1_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR1_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 1 formülü
+  desc_en: Account range 1 formula
+  desc_source: curated
+- name: ACCARR1_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 1 toplamı
+  desc_en: Account range 1 total
+  desc_source: curated
+- name: ACCARR2_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR2_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR2_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR2_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR2_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 2 başlangıç kodu
+  desc_en: Account range 2 start code
+  desc_source: curated
+- name: ACCARR2_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 2 bitiş kodu
+  desc_en: Account range 2 end code
+  desc_source: curated
+- name: ACCARR2_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR2_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR2_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR2_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 2 formülü
+  desc_en: Account range 2 formula
+  desc_source: curated
+- name: ACCARR2_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 2 toplamı
+  desc_en: Account range 2 total
+  desc_source: curated
+- name: ACCARR3_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR3_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR3_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR3_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR3_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 3 başlangıç kodu
+  desc_en: Account range 3 start code
+  desc_source: curated
+- name: ACCARR3_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 3 bitiş kodu
+  desc_en: Account range 3 end code
+  desc_source: curated
+- name: ACCARR3_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR3_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR3_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR3_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 3 formülü
+  desc_en: Account range 3 formula
+  desc_source: curated
+- name: ACCARR3_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 3 toplamı
+  desc_en: Account range 3 total
+  desc_source: curated
+- name: ACCARR4_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR4_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR4_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR4_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR4_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 4 başlangıç kodu
+  desc_en: Account range 4 start code
+  desc_source: curated
+- name: ACCARR4_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 4 bitiş kodu
+  desc_en: Account range 4 end code
+  desc_source: curated
+- name: ACCARR4_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR4_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR4_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR4_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 4 formülü
+  desc_en: Account range 4 formula
+  desc_source: curated
+- name: ACCARR4_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 4 toplamı
+  desc_en: Account range 4 total
+  desc_source: curated
+- name: ACCARR5_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR5_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR5_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR5_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR5_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 5 başlangıç kodu
+  desc_en: Account range 5 start code
+  desc_source: curated
+- name: ACCARR5_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 5 bitiş kodu
+  desc_en: Account range 5 end code
+  desc_source: curated
+- name: ACCARR5_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR5_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR5_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR5_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 5 formülü
+  desc_en: Account range 5 formula
+  desc_source: curated
+- name: ACCARR5_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 5 toplamı
+  desc_en: Account range 5 total
+  desc_source: curated
+- name: ACCARR6_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR6_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR6_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR6_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR6_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 6 başlangıç kodu
+  desc_en: Account range 6 start code
+  desc_source: curated
+- name: ACCARR6_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 6 bitiş kodu
+  desc_en: Account range 6 end code
+  desc_source: curated
+- name: ACCARR6_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR6_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR6_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR6_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 6 formülü
+  desc_en: Account range 6 formula
+  desc_source: curated
+- name: ACCARR6_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 6 toplamı
+  desc_en: Account range 6 total
+  desc_source: curated
+- name: ACCARR7_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR7_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR7_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR7_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR7_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 7 başlangıç kodu
+  desc_en: Account range 7 start code
+  desc_source: curated
+- name: ACCARR7_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 7 bitiş kodu
+  desc_en: Account range 7 end code
+  desc_source: curated
+- name: ACCARR7_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR7_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR7_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR7_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 7 formülü
+  desc_en: Account range 7 formula
+  desc_source: curated
+- name: ACCARR7_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 7 toplamı
+  desc_en: Account range 7 total
+  desc_source: curated
+- name: SITEID
+  type: int
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: TAXDECCHCK1
+  type: smallint
+  nullable: true
+- name: TAXDECCHCK2
+  type: smallint
+  nullable: true
+- name: TAXDECCHCK3
+  type: smallint
+  nullable: true
+- name: TAXDECCHCK4
+  type: smallint
+  nullable: true
+- name: COUNTRYCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: ITEMDEFS
+  type: varchar(256)
+  nullable: true
+- name: ITEMAMOUNTS
+  type: varchar(256)
+  nullable: true
+- name: TAXASSESSMENTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR9_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR9_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: ACCARR9_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 9 başlangıç kodu
+  desc_en: Account range 9 start code
+  desc_source: curated
+- name: ACCARR8_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 8 toplamı
+  desc_en: Account range 8 total
+  desc_source: curated
+- name: ACCARR9_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR9_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR9_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR9_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 9 formülü
+  desc_en: Account range 9 formula
+  desc_source: curated
+- name: ACCARR9_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 9 toplamı
+  desc_en: Account range 9 total
+  desc_source: curated
+- name: ACCARR9_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 9 bitiş kodu
+  desc_en: Account range 9 end code
+  desc_source: curated
+- name: ACCARR9_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR9_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR8_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR8_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR8_ITEMNAME
+  type: varchar(201)
+  nullable: true
+- name: INTARR6
+  type: smallint
+  nullable: true
+- name: INTARR7
+  type: smallint
+  nullable: true
+- name: ACCARR8_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR8_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR8_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR8_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 8 formülü
+  desc_en: Account range 8 formula
+  desc_source: curated
+- name: ACCARR8_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 8 başlangıç kodu
+  desc_en: Account range 8 start code
+  desc_source: curated
+- name: ACCARR8_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 8 bitiş kodu
+  desc_en: Account range 8 end code
+  desc_source: curated
+- name: ACCARR8_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR10_REMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR10_ACCTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR10_TOTTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR10_TOTAL
+  type: float
+  nullable: true
+  desc_tr: Hesap aralığı 10 toplamı
+  desc_en: Account range 10 total
+  desc_source: curated
+- name: ACCARR10_FORMULA
+  type: varchar(201)
+  nullable: true
+  desc_tr: Hesap aralığı 10 formülü
+  desc_en: Account range 10 formula
+  desc_source: curated
+- name: ACCARR10_ENDCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 10 bitiş kodu
+  desc_en: Account range 10 end code
+  desc_source: curated
+- name: ACCARR10_ITEMTYPE
+  type: smallint
+  nullable: true
+- name: ACCARR10_ITEMLEVEL
+  type: smallint
+  nullable: true
+- name: ACCARR10_ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: ACCARR10_BEGCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Hesap aralığı 10 başlangıç kodu
+  desc_en: Account range 10 start code
+  desc_source: curated
+- name: ACCARR10_ITEMNAME
+  type: varchar(201)
+  nullable: true
+indexes:
+- name: I021_TAXDECLLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_TAXDECLLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - TAXDECLREF
+  - LISTTYP
+  - LINENR

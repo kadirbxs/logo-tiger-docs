@@ -1,0 +1,110 @@
+table: LG_XXX_RTNGLINE
+short: RTNGLINE
+level: firm
+desc_tr: Üretim rotası satırları
+desc_en: Production routing lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ROUTINGREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rotası referansı
+  desc_en: Production route reference
+  desc_source: community
+  references:
+  - table: L_ROUTING
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: COSTRELATED
+  type: smallint
+  nullable: true
+  desc_tr: Bağlı maliyet
+  desc_en: Cost related
+  desc_source: community
+- name: PLANRELATED
+  type: smallint
+  nullable: true
+  desc_tr: Planlama (related)
+  desc_en: Planning related
+  desc_source: community
+- name: OUTITEMREF
+  type: int
+  nullable: true
+  desc_tr: Koşul malzeme (sınıf) referansı
+  desc_en: Conditioning material (class) reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: LINEEXP
+  type: varchar(51)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_RTNGLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_RTNGLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - ROUTINGREF
+  - LINENO_

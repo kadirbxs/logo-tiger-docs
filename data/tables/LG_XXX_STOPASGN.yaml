@@ -1,0 +1,58 @@
+table: LG_XXX_STOPASGN
+short: STOPASGN
+level: firm
+desc_tr: Duruş nedeni - iş istasyonu atamaları
+desc_en: Stop reason to workstation assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: CAUSEREF
+  type: int
+  nullable: true
+  desc_tr: Sebep referansı
+  desc_en: Reason reference
+  desc_source: community
+  references:
+  - table: L_STOPCAUSE
+    field: LOGICALREF
+    source: community
+- name: AFFECTSCOST
+  type: smallint
+  nullable: true
+  desc_tr: Maliyeti etkiler
+  desc_en: Affects cost
+  desc_source: community
+- name: AFFECTSPLAN
+  type: smallint
+  nullable: true
+  desc_tr: Planı etkiler
+  desc_en: Affects plan
+  desc_source: community
+indexes:
+- name: I021_STOPASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_STOPASGN_I2
+  unique: true
+  primary: false
+  keys:
+  - WSREF
+  - CAUSEREF

@@ -1,0 +1,1589 @@
+table: LG_XXX_ITEMS
+short: ITEMS
+level: firm
+desc_tr: Malzeme kartları
+desc_en: Item cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme kartı durumu
+  desc_en: Item card status
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Aktif
+    en: Active
+    source: community
+  - code: 1
+    tr: Pasif
+    en: Passive
+    source: community
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme kartı türü
+  desc_en: Item card type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: (TM) Ticari Mal
+    en: (TM) Commercial Good
+    source: community
+  - code: 2
+    tr: (KK) Karma Koli
+    en: (KK) Mixed case
+    source: community
+  - code: 3
+    tr: (DM) Depozitolu Mal
+    en: (DM) Deposited Item
+    source: community
+  - code: 4
+    tr: (SK) Sabit Kıymet
+    en: (SK) Fixed Asset
+    source: community
+  - code: 10
+    tr: (HM) Hammadde
+    en: (HM) Raw Material
+    source: community
+  - code: 11
+    tr: (YM) Yarı Mamul
+    en: (YM) Semi Finished Good
+    source: community
+  - code: 12
+    tr: (MM) Mamul
+    en: (MM) Finished Good
+    source: community
+  - code: 13
+    tr: (TK) Tüketim Malı
+    en: (TK) Consumer Goods
+    source: community
+  - code: 20
+    tr: (MS) Malzeme Sınıfı (Genel)
+    en: (MS) Material Class (General)
+    source: community
+  - code: 21
+    tr: (MT) Malzeme Sınıfı (Tablolu)
+    en: (MT) Material Clas
+    source: community
+- name: CODE
+  type: varchar(100)
+  nullable: true
+  desc_tr: Malzeme kartı kodu
+  desc_en: Item card code
+  desc_source: community
+- name: NAME
+  type: varchar(500)
+  nullable: true
+  desc_tr: Malzeme açıklaması
+  desc_en: Item description
+  desc_source: curated
+- name: STGRPCODE
+  type: varchar(100)
+  nullable: true
+  desc_tr: Malzeme grup kodu
+  desc_en: Item group code
+  desc_source: community
+- name: PRODUCERCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Üretici kodu
+  desc_en: Producer code
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CLASSTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Sınıf türü
+  desc_en: Class type
+  desc_source: curated
+- name: PURCHBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Satınalmada kullanılır
+  desc_en: Used in purchasing
+  desc_source: curated
+- name: SALESBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Satış ve dağıtımda kullanılır
+  desc_en: Used in sales and distribution
+  desc_source: curated
+- name: MTRLBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme yönetiminde kullanılır
+  desc_en: Used in material management
+  desc_source: curated
+- name: VAT
+  type: float
+  nullable: true
+  desc_tr: Alış KDV oranı
+  desc_en: Purchase VAT rate
+  desc_source: curated
+- name: PAYMENTREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: TRACKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İzleme yöntemi
+  desc_en: Tracking method
+  desc_source: community
+  enum:
+  - code: 0
+    tr: İzleme Yapılmayacak
+    en: No Tracking
+    source: community
+  - code: 1
+    tr: Lot Numarasına Göre
+    en: Lot Number
+    source: community
+  - code: 2
+    tr: Seri Numarasına Göre
+    en: Serial Number
+    source: community
+- name: LOCTRACKING
+  type: smallint
+  nullable: true
+  desc_tr: Stok yeri takibi
+  desc_en: Location tracking
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: TOOL
+  type: smallint
+  nullable: true
+  desc_tr: Araç
+  desc_en: Tool
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: AUTOINCSL
+  type: smallint
+  nullable: true
+  desc_tr: Otomatik Lot/Seri numarası artırımı
+  desc_en: Automatic increase lot / serial number
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: DIVLOTSIZE
+  type: smallint
+  nullable: true
+  desc_tr: Bölünebilir lot büyüklüğü
+  desc_en: Dividable lot size
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: SHELFLIFE
+  type: float
+  nullable: true
+  desc_tr: Raf ömrü
+  desc_en: Shelf life
+  desc_source: community
+- name: SHELFDATE
+  type: smallint
+  nullable: true
+  desc_tr: Raf ömrü birimi
+  desc_en: Shelf life unit
+  desc_source: curated
+  enum:
+  - code: 0
+    tr: Gün
+    en: Day
+    source: community
+  - code: 1
+    tr: Hafta
+    en: Week
+    source: community
+  - code: 2
+    tr: Ay
+    en: Month
+    source: community
+  - code: 3
+    tr: Yıl
+    en: Year
+    source: community
+- name: DOMINANTREFS1
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (genel bilgiler)
+  desc_en: Parent material class reference (general information)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS2
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (ambar parametreleri)
+  desc_en: Parent material class reference (warehouse parameters)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS3
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (fabrika parametreleri)
+  desc_en: Parent material class reference (factory parameters)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS4
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (iş istasyonu parametreleri)
+  desc_en: Parent material class reference (workstation parameters)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS5
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (birimler)
+  desc_en: Parent material class reference (units)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS6
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (fiyatlar)
+  desc_en: Parent material class reference (prices)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS7
+  type: int
+  nullable: true
+  desc_tr: Tablolu malzeme sınıfı referansı
+  desc_en: Material class reference with table
+  desc_source: community
+- name: DOMINANTREFS8
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (müşteri/tedarikçi bağlantıları)
+  desc_en: Parent material class reference (customer/supplier links)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS9
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (muhasebe hesapları)
+  desc_en: Parent material class reference (GL accounts)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS10
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (kalite kontrol kriter setleri)
+  desc_en: Parent material class reference (inspection criteria sets)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS11
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı (reçete bağlantıları)
+  desc_en: Parent material class reference (bill of materials links)
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: DOMINANTREFS12
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: IMAGEINC
+  type: smallint
+  nullable: true
+  desc_tr: Resim içeriyor
+  desc_en: Contains image
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: DEPRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman türü
+  desc_en: Depreciation type
+  desc_source: community
+- name: DEPRRATE
+  type: float
+  nullable: true
+  desc_tr: Amortisman oranı
+  desc_en: Depreciation rate
+  desc_source: community
+- name: DEPRDUR
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman süresi
+  desc_en: Depreciation duration
+  desc_source: community
+- name: SALVAGEVAL
+  type: float
+  nullable: true
+  desc_tr: Hurda değeri
+  desc_en: Salvage value
+  desc_source: community
+- name: REVALFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Yeniden değerleme
+  desc_en: Revaluation
+  desc_source: community
+- name: REVDEPRFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Değerleme amortismanı
+  desc_en: Revaluation depreciations
+  desc_source: community
+- name: PARTDEP
+  type: smallint
+  nullable: true
+  desc_tr: Parçalı amortisman
+  desc_en: Partial depreciation
+  desc_source: community
+- name: DEPRTYPE2
+  type: smallint
+  nullable: true
+  desc_tr: Ulusal amortisman türü
+  desc_en: National depreciation type
+  desc_source: community
+- name: DEPRRATE2
+  type: float
+  nullable: true
+  desc_tr: Ulusal amortisman oranı
+  desc_en: National depreciation rate
+  desc_source: community
+- name: DEPRDUR2
+  type: smallint
+  nullable: true
+  desc_tr: Ulusal amortisman süresi
+  desc_en: National depreciation duration
+  desc_source: community
+- name: REVALFLAG2
+  type: smallint
+  nullable: true
+  desc_tr: Ulusal yeniden değerleme
+  desc_en: National revaluation
+  desc_source: community
+- name: REVDEPRFLAG2
+  type: smallint
+  nullable: true
+  desc_tr: Ulusal değerleme amortismanı
+  desc_en: National revaluation depreciations
+  desc_source: community
+- name: PARTDEP2
+  type: smallint
+  nullable: true
+  desc_tr: Ulusal parçalı amortisman
+  desc_en: National partial depreciation
+  desc_source: community
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onaylama bilgisi
+  desc_en: Approval information
+  desc_source: community
+- name: UNITSETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: QCCSETREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol kriter seti referansı
+  desc_en: Inspection criteria set reference
+  desc_source: community
+  references:
+  - table: L_QCSET
+    field: LOGICALREF
+    source: community
+- name: DISTAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tablolu malzeme sınıfı dağıtım miktarı
+  desc_en: Material class with table distribution amount
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: UNIVID
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: DISTLOTUNITS
+  type: smallint
+  nullable: true
+  desc_tr: Lot birimleri dağıtılabilir
+  desc_en: Lot units can be distributed
+  desc_source: curated
+- name: COMBLOTUNITS
+  type: smallint
+  nullable: true
+  desc_tr: Lot birimleri birleştirilebilir
+  desc_en: Lot units can be combined
+  desc_source: community
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: DISTPOINT
+  type: float
+  nullable: true
+  desc_tr: Dağıtım noktası
+  desc_en: Distribution point
+  desc_source: community
+- name: CAMPPOINT
+  type: float
+  nullable: true
+  desc_tr: Kampanya puanı
+  desc_en: Campaign points
+  desc_source: curated
+- name: CANUSEINTRNS
+  type: smallint
+  nullable: true
+  desc_tr: Hareketlerde kullanılabilir
+  desc_en: This can be used in transactions
+  desc_source: community
+- name: ISONR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Malzeme ISO numarası
+  desc_en: Item ISO number
+  desc_source: community
+- name: GROUPNR
+  type: varchar(9)
+  nullable: true
+  desc_tr: Intrastat numarası
+  desc_en: Intrastat number
+  desc_source: community
+- name: PRODCOUNTRY
+  type: varchar(13)
+  nullable: true
+  desc_tr: Üretildiği ülke
+  desc_en: Country of production
+  desc_source: community
+- name: ADDTAXREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi referansı
+  desc_en: Additional tax reference
+  desc_source: community
+  references:
+  - table: L_ADDTAX
+    field: LOGICALREF
+    source: community
+- name: QPRODAMNT
+  type: float
+  nullable: true
+  desc_tr: Hızlı üretim miktarı
+  desc_en: Fast production quantity
+  desc_source: community
+- name: QPRODUOM
+  type: int
+  nullable: true
+  desc_tr: Hızlı üretim birimi
+  desc_en: Fast production unit
+  desc_source: community
+- name: QPRODSRCINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Hızlı üretim ambarı
+  desc_en: Fast production warehouse
+  desc_source: community
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: PACKET
+  type: smallint
+  nullable: true
+  desc_tr: Paket
+  desc_en: Package
+  desc_source: community
+- name: SALVAGEVAL2
+  type: float
+  nullable: true
+  desc_tr: Uluslararası hurda değeri
+  desc_en: International salvage value
+  desc_source: community
+- name: SELLVAT
+  type: float
+  nullable: true
+  desc_tr: Satış KDV oranı
+  desc_en: Sales VAT rate
+  desc_source: curated
+- name: RETURNVAT
+  type: float
+  nullable: true
+  desc_tr: İade KDV oranı
+  desc_en: Return VAT rate
+  desc_source: community
+- name: LOGOID
+  type: varchar(25)
+  nullable: true
+  desc_tr: Logo ID
+  desc_en: Logo ID
+  desc_source: community
+- name: LIDCONFIRMED
+  type: smallint
+  nullable: true
+  desc_tr: Logo ID onaylı
+  desc_en: Logo ID confirmed
+  desc_source: curated
+- name: GTIPCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: GTİP kodu
+  desc_en: Customs tariff (GTIP) code
+  desc_source: curated
+- name: EXPCTGNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: İhracat kategori numarası
+  desc_en: Export category number
+  desc_source: community
+- name: B2CCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: E-Mağaza kodu
+  desc_en: E-Store code
+  desc_source: community
+- name: MARKREF
+  type: int
+  nullable: true
+  desc_tr: Marka referansı
+  desc_en: Brand reference
+  desc_source: curated
+- name: IMAGE2INC
+  type: smallint
+  nullable: true
+  desc_tr: İkinci resim var
+  desc_en: Has second image
+  desc_source: curated
+- name: AVRWHDURATION
+  type: float
+  nullable: true
+  desc_tr: Stokta kalma süresi
+  desc_en: Average warehouse duration
+  desc_source: community
+- name: EXTCARDFLAGS
+  type: int
+  nullable: true
+  desc_tr: Firma ilişkisi
+  desc_en: Company relation
+  desc_source: community
+- name: MINORDAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Asgari sipariş miktarı
+  desc_en: Minimum order quantity
+  desc_source: curated
+- name: FREIGHTPLACE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sevkiyat çıkış yeri
+  desc_en: Delivery output point
+  desc_source: community
+- name: FREIGHTTYPCODE1
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 1
+  desc_en: Freight type code 1
+  desc_source: curated
+- name: FREIGHTTYPCODE2
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 2
+  desc_en: Freight type code 2
+  desc_source: curated
+- name: FREIGHTTYPCODE3
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 3
+  desc_en: Freight type code 3
+  desc_source: curated
+- name: FREIGHTTYPCODE4
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 4
+  desc_en: Freight type code 4
+  desc_source: curated
+- name: FREIGHTTYPCODE5
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 5
+  desc_en: Freight type code 5
+  desc_source: curated
+- name: FREIGHTTYPCODE6
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 6
+  desc_en: Freight type code 6
+  desc_source: curated
+- name: FREIGHTTYPCODE7
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 7
+  desc_en: Freight type code 7
+  desc_source: curated
+- name: FREIGHTTYPCODE8
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 8
+  desc_en: Freight type code 8
+  desc_source: curated
+- name: FREIGHTTYPCODE9
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 9
+  desc_en: Freight type code 9
+  desc_source: curated
+- name: FREIGHTTYPCODE10
+  type: varchar(13)
+  nullable: true
+  desc_tr: Nakliye türü kodu 10
+  desc_en: Freight type code 10
+  desc_source: curated
+- name: STATECODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Eyalet kodu
+  desc_en: State code
+  desc_source: community
+- name: STATENAME
+  type: varchar(41)
+  nullable: true
+  desc_tr: Eyalet ismi
+  desc_en: State name
+  desc_source: community
+- name: EXPCATEGORY
+  type: varchar(25)
+  nullable: true
+  desc_tr: İhraç kategorisi
+  desc_en: Export category
+  desc_source: community
+- name: LOSTFACTOR
+  type: float
+  nullable: true
+  desc_tr: Fire faktörü
+  desc_en: Scrap rate
+  desc_source: community
+- name: TEXTINCENG
+  type: smallint
+  nullable: true
+  desc_tr: İngilizce ek açıklama (metin) var
+  desc_en: Has attached english text
+  desc_source: curated
+- name: EANBARCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Ürün barkodu (EAN)
+  desc_en: Product barcode (EAN)
+  desc_source: community
+- name: DEPRCLASSTYPE
+  type: varchar(31)
+  nullable: true
+- name: WFLOWCRDREF
+  type: int
+  nullable: true
+  desc_tr: İş akış kartı referansı
+  desc_en: Workflow card reference
+  desc_source: curated
+  references:
+  - table: L_WFTASK
+    field: LOGICALREF
+    source: community
+- name: SELLPRVAT
+  type: float
+  nullable: true
+  desc_tr: Perakende satış KDV oranı
+  desc_en: Retail sales VAT rate
+  desc_source: curated
+- name: RETURNPRVAT
+  type: float
+  nullable: true
+  desc_tr: Perakende iade KDV oranı
+  desc_en: Retail return VAT rate
+  desc_source: curated
+- name: LOWLEVELCODES1
+  type: int
+  nullable: true
+- name: LOWLEVELCODES2
+  type: int
+  nullable: true
+- name: LOWLEVELCODES3
+  type: int
+  nullable: true
+- name: LOWLEVELCODES4
+  type: int
+  nullable: true
+- name: LOWLEVELCODES5
+  type: int
+  nullable: true
+- name: LOWLEVELCODES6
+  type: int
+  nullable: true
+- name: LOWLEVELCODES7
+  type: int
+  nullable: true
+- name: LOWLEVELCODES8
+  type: int
+  nullable: true
+- name: LOWLEVELCODES9
+  type: int
+  nullable: true
+- name: LOWLEVELCODES10
+  type: int
+  nullable: true
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: QPRODDEPART
+  type: smallint
+  nullable: true
+  desc_tr: Hızlı üretim bölümü
+  desc_en: Quick production department
+  desc_source: curated
+- name: CANCONFIGURE
+  type: smallint
+  nullable: true
+- name: CHARSETREF
+  type: int
+  nullable: true
+  desc_tr: Özellik seti referansı
+  desc_en: Characteristic set reference
+  desc_source: curated
+- name: CANDEDUCT
+  type: smallint
+  nullable: true
+  desc_tr: Tevkifat uygulanabilir
+  desc_en: Withholding applicable
+  desc_source: curated
+- name: CONSCODEREF
+  type: int
+  nullable: true
+- name: SPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: SPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 3
+  desc_en: Special code 3
+  desc_source: curated
+- name: SPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 4
+  desc_en: Special code 4
+  desc_source: curated
+- name: SPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 5
+  desc_en: Special code 5
+  desc_source: curated
+- name: EXPENSE
+  type: smallint
+  nullable: true
+- name: ORIGIN
+  type: varchar(25)
+  nullable: true
+  desc_tr: Menşei
+  desc_en: Origin
+  desc_source: curated
+- name: NAME2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Malzeme açıklaması 2
+  desc_en: Item description 2
+  desc_source: curated
+- name: COMPKDVUSE
+  type: smallint
+  nullable: true
+- name: USEDINPERIODS
+  type: smallint
+  nullable: true
+- name: EXIMTAX1
+  type: float
+  nullable: true
+- name: EXIMTAX2
+  type: float
+  nullable: true
+- name: EXIMTAX3
+  type: float
+  nullable: true
+- name: EXIMTAX4
+  type: float
+  nullable: true
+- name: EXIMTAX5
+  type: float
+  nullable: true
+- name: PRODUCTLEVEL
+  type: smallint
+  nullable: true
+- name: APPSPEVATMATRAH
+  type: smallint
+  nullable: true
+- name: NAME3
+  type: varchar(500)
+  nullable: true
+  desc_tr: Malzeme açıklaması 3
+  desc_en: Item description 3
+  desc_source: curated
+- name: FACOSTKEYS
+  type: smallint
+  nullable: true
+- name: KKLINESDISABLE
+  type: smallint
+  nullable: true
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: SALEDEDUCTPART1
+  type: smallint
+  nullable: true
+  desc_tr: Satış tevkifat oranı (pay)
+  desc_en: Sales withholding rate (numerator)
+  desc_source: curated
+- name: SALEDEDUCTPART2
+  type: smallint
+  nullable: true
+  desc_tr: Satış tevkifat oranı (payda)
+  desc_en: Sales withholding rate (denominator)
+  desc_source: curated
+- name: PURCDEDUCTPART1
+  type: smallint
+  nullable: true
+  desc_tr: Alış tevkifat oranı (pay)
+  desc_en: Purchase withholding rate (numerator)
+  desc_source: curated
+- name: PURCDEDUCTPART2
+  type: smallint
+  nullable: true
+  desc_tr: Alış tevkifat oranı (payda)
+  desc_en: Purchase withholding rate (denominator)
+  desc_source: curated
+- name: CATEGORYID
+  type: varchar(51)
+  nullable: true
+- name: CATEGORYNAME
+  type: varchar(256)
+  nullable: true
+- name: KEYWORD1
+  type: varchar(121)
+  nullable: true
+  desc_tr: Anahtar kelime 1
+  desc_en: Keyword 1
+  desc_source: curated
+- name: KEYWORD2
+  type: varchar(121)
+  nullable: true
+  desc_tr: Anahtar kelime 2
+  desc_en: Keyword 2
+  desc_source: curated
+- name: KEYWORD3
+  type: varchar(121)
+  nullable: true
+  desc_tr: Anahtar kelime 3
+  desc_en: Keyword 3
+  desc_source: curated
+- name: KEYWORD4
+  type: varchar(121)
+  nullable: true
+  desc_tr: Anahtar kelime 4
+  desc_en: Keyword 4
+  desc_source: curated
+- name: KEYWORD5
+  type: varchar(121)
+  nullable: true
+  desc_tr: Anahtar kelime 5
+  desc_en: Keyword 5
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: DEMANDMEETSORTFLD1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Talep karşılama sıralama alanı 1
+  desc_en: Demand fulfillment sort field 1
+  desc_source: curated
+- name: DEMANDMEETSORTFLD2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Talep karşılama sıralama alanı 2
+  desc_en: Demand fulfillment sort field 2
+  desc_source: curated
+- name: DEMANDMEETSORTFLD3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Talep karşılama sıralama alanı 3
+  desc_en: Demand fulfillment sort field 3
+  desc_source: curated
+- name: DEMANDMEETSORTFLD4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Talep karşılama sıralama alanı 4
+  desc_en: Demand fulfillment sort field 4
+  desc_source: curated
+- name: DEMANDMEETSORTFLD5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Talep karşılama sıralama alanı 5
+  desc_en: Demand fulfillment sort field 5
+  desc_source: curated
+- name: DEDUCTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Tevkifat kodu
+  desc_en: Withholding code
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: NAME4
+  type: varchar(500)
+  nullable: true
+  desc_tr: Malzeme açıklaması 4
+  desc_en: Item description 4
+  desc_source: curated
+- name: QPRODSUBAMNT
+  type: float
+  nullable: true
+- name: QPRODSUBUOM
+  type: int
+  nullable: true
+- name: QPRODSUBSRCINDEX
+  type: smallint
+  nullable: true
+- name: QPRODSUBDEPART
+  type: smallint
+  nullable: true
+- name: PORDAMNTTOLERANCE
+  type: float
+  nullable: true
+  desc_tr: Satınalma siparişi miktar toleransı
+  desc_en: Purchase order quantity tolerance
+  desc_source: curated
+- name: SORDAMNTTOLERANCE
+  type: float
+  nullable: true
+  desc_tr: Satış siparişi miktar toleransı
+  desc_en: Sales order quantity tolerance
+  desc_source: curated
+- name: MULTIADDTAX
+  type: smallint
+  nullable: true
+  desc_tr: Çoklu ek vergi
+  desc_en: Multiple additional taxes
+  desc_source: curated
+- name: CPACODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: CPA kodu
+  desc_en: CPA code
+  desc_source: curated
+- name: PUBLICCOUNTRYREF
+  type: int
+  nullable: true
+- name: FAUSEFULLIFECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu
+  desc_en: Useful life code
+  desc_source: curated
+- name: FAUSEFULLIFECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu 2
+  desc_en: Useful life code 2
+  desc_source: curated
+- name: MOLDMAINTBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kalıp bakım başlangıç tarihi
+  desc_en: Mold maintenance start date
+  desc_source: curated
+- name: MOLDMAINTTYPE
+  type: smallint
+  nullable: true
+- name: MOLDLIFEASRATIO
+  type: smallint
+  nullable: true
+- name: MOLDMAINTPERIOD
+  type: float
+  nullable: true
+  desc_tr: Kalıp bakım periyodu
+  desc_en: Mold maintenance period
+  desc_source: curated
+- name: GAINTYPE
+  type: smallint
+  nullable: true
+- name: OBTAINTYPE
+  type: smallint
+  nullable: true
+- name: MOLDMAINTPERUNIT
+  type: smallint
+  nullable: true
+  desc_tr: Kalıp bakım periyodu birimi
+  desc_en: Mold maintenance period unit
+  desc_source: curated
+- name: MOLDUSAGELIFE
+  type: float
+  nullable: true
+  desc_tr: Kalıp kullanım ömrü
+  desc_en: Mold usage life
+  desc_source: curated
+- name: MOLDLIFETRACKTYPE
+  type: smallint
+  nullable: true
+- name: MOLD
+  type: smallint
+  nullable: true
+  desc_tr: Kalıp
+  desc_en: Mold
+  desc_source: curated
+- name: MOLDFACTOR
+  type: smallint
+  nullable: true
+- name: MOLDMAINTLIFE
+  type: float
+  nullable: true
+- name: MOLDMAINTLIFETYPE
+  type: smallint
+  nullable: true
+- name: MOLDMAINTNUMBER
+  type: int
+  nullable: true
+- name: LEVELCONTROL
+  type: smallint
+  nullable: true
+- name: NOTIFYCRDREF
+  type: int
+  nullable: true
+- name: NODISCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: İndirim uygulanmaz
+  desc_en: No discount applied
+  desc_source: curated
+- name: FORECASTCODE
+  type: varchar(25)
+  nullable: true
+- name: SALESLIMITQUANTITY
+  type: float
+  nullable: true
+- name: EXIMREGTYPREF
+  type: int
+  nullable: true
+  desc_tr: Rejim türü referansı
+  desc_en: Customs regime type reference
+  desc_source: curated
+- name: PROFITMARGINRATE
+  type: float
+  nullable: true
+  desc_tr: Kâr marjı oranı
+  desc_en: Profit margin rate
+  desc_source: curated
+- name: ORDCMPRICETYPECODE
+  type: varchar(21)
+  nullable: true
+- name: PAYERID
+  type: varchar(37)
+  nullable: true
+- name: PAYERACTIVE
+  type: smallint
+  nullable: true
+- name: PURCHDEDUCTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Alış tevkifat kodu
+  desc_en: Purchase withholding code
+  desc_source: curated
+- name: ADDTAXSALESBRWS
+  type: smallint
+  nullable: true
+- name: DRAFTOFFERBRWS
+  type: smallint
+  nullable: true
+- name: PRODCLREF
+  type: int
+  nullable: true
+- name: PURCHDISPRATETOT
+  type: float
+  nullable: true
+- name: SALESDISPRATETOT
+  type: float
+  nullable: true
+- name: ADDTAXPURCHBRWS
+  type: smallint
+  nullable: true
+- name: PAYERSALESPRICE
+  type: float
+  nullable: true
+- name: UETDSTRANSPORTMODE
+  type: smallint
+  nullable: true
+- name: UETDSUNCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: U-ETDS UN numarası (tehlikeli madde)
+  desc_en: U-ETDS UN number (dangerous goods)
+  desc_source: curated
+- name: UETDSUNDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: U-ETDS UN numarası açıklaması (tehlikeli madde)
+  desc_en: U-ETDS UN number description (dangerous goods)
+  desc_source: curated
+- name: UETDSTRANSPORTTYPE
+  type: smallint
+  nullable: true
+- name: UETDSLOADTYPE
+  type: varchar(5)
+  nullable: true
+  desc_tr: U-ETDS yük türü kodu
+  desc_en: U-ETDS load type code
+  desc_source: curated
+- name: UETDSLOADTYPEDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: U-ETDS yük türü açıklaması
+  desc_en: U-ETDS load type description
+  desc_source: curated
+- name: PAYERSUBTITLE
+  type: varchar(256)
+  nullable: true
+- name: PAYERBARCODE
+  type: varchar(256)
+  nullable: true
+- name: PAYERPURCHPRICE
+  type: float
+  nullable: true
+- name: UETDSLOADUNIT
+  type: varchar(5)
+  nullable: true
+  desc_tr: U-ETDS yük birimi
+  desc_en: U-ETDS load unit
+  desc_source: curated
+- name: TSENR
+  type: varchar(41)
+  nullable: true
+  desc_tr: TSE numarası
+  desc_en: TSE (turkish standards institution) number
+  desc_source: curated
+- name: PAYERNAME
+  type: varchar(256)
+  nullable: true
+- name: TIBBICIHAZ
+  type: smallint
+  nullable: true
+  desc_tr: Tıbbi cihaz
+  desc_en: Medical device
+  desc_source: curated
+- name: GTIN_UNO
+  type: varchar(101)
+  nullable: true
+- name: MATERIALTYPE
+  type: smallint
+  nullable: true
+- name: CLASSIFICATION_
+  type: smallint
+  nullable: true
+- name: LOCALTYRATE
+  type: float
+  nullable: true
+indexes:
+- name: I021_ITEMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITEMS_I10
+  unique: false
+  primary: false
+  keys:
+  - MTRLBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - CODE
+- name: I021_ITEMS_I11
+  unique: false
+  primary: false
+  keys:
+  - UNITSETREF
+- name: I021_ITEMS_I12
+  unique: false
+  primary: false
+  keys:
+  - PURCHBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - NAME
+- name: I021_ITEMS_I13
+  unique: false
+  primary: false
+  keys:
+  - SALESBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - NAME
+- name: I021_ITEMS_I14
+  unique: false
+  primary: false
+  keys:
+  - MTRLBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - NAME
+- name: I021_ITEMS_I15
+  unique: false
+  primary: false
+  keys:
+  - LOGOID
+- name: I021_ITEMS_I16
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_ITEMS_I17
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - NAME
+- name: I021_ITEMS_I18
+  unique: false
+  primary: false
+  keys:
+  - DOMINANTREFS5
+- name: I021_ITEMS_I19
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - DOMINANTREFS5
+- name: I021_ITEMS_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_ITEMS_I20
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CARDTYPE
+- name: I021_ITEMS_I21
+  unique: true
+  primary: false
+  keys:
+  - CLASSTYPE
+  - DOMINANTREFS5
+  - LOGICALREF
+- name: I021_ITEMS_I22
+  unique: true
+  primary: false
+  keys:
+  - LOWLEVELCODES1
+  - LOWLEVELCODES2
+  - LOWLEVELCODES3
+  - LOWLEVELCODES4
+  - LOWLEVELCODES5
+  - LOWLEVELCODES6
+  - LOWLEVELCODES7
+  - LOGICALREF
+- name: I021_ITEMS_I23
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID
+- name: I021_ITEMS_I24
+  unique: false
+  primary: false
+  keys:
+  - GUID
+- name: I021_ITEMS_I25
+  unique: false
+  primary: false
+  keys:
+  - CODE
+  - MARKREF
+- name: I021_ITEMS_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_ITEMS_I4
+  unique: false
+  primary: false
+  keys:
+  - PRODUCERCODE
+- name: I021_ITEMS_I5
+  unique: false
+  primary: false
+  keys:
+  - STGRPCODE
+- name: I021_ITEMS_I6
+  unique: false
+  primary: false
+  keys:
+  - CLASSTYPE
+  - ACTIVE
+  - CODE
+- name: I021_ITEMS_I7
+  unique: false
+  primary: false
+  keys:
+  - CLASSTYPE
+  - ACTIVE
+  - NAME
+- name: I021_ITEMS_I8
+  unique: false
+  primary: false
+  keys:
+  - PURCHBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - CODE
+- name: I021_ITEMS_I9
+  unique: false
+  primary: false
+  keys:
+  - SALESBRWS
+  - CLASSTYPE
+  - ACTIVE
+  - CODE
+- name: IX_ACTIVE
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  include:
+  - SPECODE5
+  - SPECODE4
+  - SPECODE
+  - NAME2
+  - PRODUCERCODE
+  - NAME3
+  - NAME
+  - CODE
+  - STGRPCODE
+  - PRODCOUNTRY
+  - NAME4
+- name: IX_LG_021_ITEMS_CODE_ACTIVE
+  unique: false
+  primary: false
+  keys:
+  - CODE
+  - ACTIVE
+- name: IX_LG_021_ITEMS_LOGICALREF
+  unique: false
+  primary: false
+  keys:
+  - LOGICALREF

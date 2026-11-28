@@ -1,0 +1,50 @@
+table: L_GIBFAREGTYPE
+short: L_GIBFAREGTYPE
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: GIBCODE
+  type: varchar(21)
+  nullable: true
+  desc_tr: GİB kodu
+  desc_en: Revenue administration (GIB) code
+  desc_source: curated
+- name: NOTIFNO
+  type: varchar(21)
+  nullable: true
+- name: ITEMNO
+  type: varchar(21)
+  nullable: true
+- name: GIBDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: GİB açıklaması
+  desc_en: Revenue administration (GIB) description
+  desc_source: curated
+- name: RATE
+  type: float
+  nullable: true
+  desc_tr: Oran
+  desc_en: Rate
+  desc_source: curated
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: curated
+indexes:
+- name: GIBFAREGTYPE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,37 @@
+table: LG_XXX_YY_FOLDER
+short: FOLDER
+level: period
+desc_tr: Doküman dizin bilgileri
+desc_en: Document directory information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+- name: FPATH
+  type: varchar(201)
+  nullable: true
+  desc_tr: Dosya yolu
+  desc_en: Path of file
+  desc_source: community
+indexes:
+- name: I021_06_FOLDER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_FOLDER_I2
+  unique: false
+  primary: false
+  keys:
+  - LINETYPE

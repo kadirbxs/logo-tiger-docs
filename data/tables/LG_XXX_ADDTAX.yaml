@@ -1,0 +1,162 @@
+table: LG_XXX_ADDTAX
+short: ADDTAX
+level: firm
+desc_tr: Ek vergiler
+desc_en: Additional taxes
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TAXGROUPID
+  type: varchar(31)
+  nullable: true
+  desc_tr: Ek vergi grubu ID
+  desc_en: Additional tax group ID
+  desc_source: community
+- name: TAXCODE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Ek vergi kodu
+  desc_en: Additional tax code
+  desc_source: community
+- name: TAXDEF
+  type: varchar(61)
+  nullable: true
+  desc_tr: Ek vergi açıklaması
+  desc_en: Additional tax description
+  desc_source: community
+- name: ADDTOCOST
+  type: smallint
+  nullable: true
+  desc_tr: Maliyete eklenir
+  desc_en: Added to cost
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: EFFECTKDV
+  type: smallint
+  nullable: true
+  desc_tr: KDV matrahını etkiler
+  desc_en: Affects VAT base
+  desc_source: curated
+- name: INLINENET
+  type: smallint
+  nullable: true
+- name: GLOBALCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Global kod
+  desc_en: Global code
+  desc_source: curated
+- name: CANTEFFECTCOST
+  type: smallint
+  nullable: true
+- name: MULTIPLEADDTAX
+  type: smallint
+  nullable: true
+  desc_tr: Çoklu ek vergi
+  desc_en: Multiple additional taxes
+  desc_source: curated
+- name: MULTIPLEORDERNO
+  type: smallint
+  nullable: true
+- name: EFFECTTAXVAL
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_ADDTAX_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ADDTAX_I2
+  unique: true
+  primary: false
+  keys:
+  - TAXCODE
+- name: I021_ADDTAX_I3
+  unique: false
+  primary: false
+  keys:
+  - TAXDEF

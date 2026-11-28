@@ -1,0 +1,50 @@
+table: L_DYNREPUSRR
+short: L_DYNREPUSRR
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: REPID
+  type: int
+  nullable: true
+- name: ALLOWCUSTDSGN
+  type: smallint
+  nullable: true
+- name: ALLOWCUSTDSGNSEL
+  type: smallint
+  nullable: true
+- name: ALLOWUSEREPORT
+  type: smallint
+  nullable: true
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+indexes:
+- name: DYNREPUSRR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: DYNREPUSRR_I2
+  unique: false
+  primary: false
+  keys:
+  - USERNR
+  - FIRMNR

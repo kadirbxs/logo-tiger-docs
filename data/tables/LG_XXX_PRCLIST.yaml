@@ -1,0 +1,520 @@
+table: LG_XXX_PRCLIST
+short: PRCLIST
+level: firm
+desc_tr: Alış/satış fiyatları
+desc_en: Purchase/sales prices
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme ya da hizmet kartı referansı
+  desc_en: Material or service card reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+    condition: MTRLTYPE = 2, 3
+- name: CLIENTCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap kodu
+  desc_en: Customer/vendor account code
+  desc_source: curated
+- name: CLSPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu
+  desc_en: Account special code
+  desc_source: curated
+- name: PAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: PRICE
+  type: float
+  nullable: true
+  desc_tr: Birim fiyat
+  desc_en: Unit price
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: INCVAT
+  type: smallint
+  nullable: true
+  desc_tr: KDV dahil / hariç
+  desc_en: VAT included / excluded
+  desc_source: community
+- name: CURRENCY
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: PTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiyat türü
+  desc_en: Price type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Satınalam fiyatı
+    en: Purchase Price
+    source: community
+  - code: 2
+    tr: Satış fiyatı
+    en: Sales Price
+    source: community
+- name: MTRLTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü (malzeme ya da hizmet)
+  desc_en: Card type (material or service)
+  desc_source: curated
+- name: LEADTIME
+  type: int
+  nullable: true
+  desc_tr: Temin süresi
+  desc_en: Lead time
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: CONDITION
+  type: varchar(81)
+  nullable: true
+  desc_tr: Koşul
+  desc_en: Condition
+  desc_source: community
+- name: SHIPTYP
+  type: varchar(11)
+  nullable: true
+  desc_tr: Teslimat şekli
+  desc_en: Delivery type
+  desc_source: community
+- name: SPECIALIZED
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: UNITCONVERT
+  type: smallint
+  nullable: true
+  desc_tr: Birim çevrimi yapılacak
+  desc_en: Apply unit conversion
+  desc_source: curated
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç saati
+  desc_en: Start time
+  desc_source: curated
+- name: ENDTIME
+  type: int
+  nullable: true
+  desc_tr: Bitiş saati
+  desc_en: End time
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fiyat kartı açıklaması
+  desc_en: Price card description
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Fiyat kartı kodu
+  desc_en: Price card code
+  desc_source: curated
+- name: GRPCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Grup kodu
+  desc_en: Group code
+  desc_source: community
+- name: ORDERNR
+  type: smallint
+  nullable: true
+  desc_tr: Sıra numarası
+  desc_en: Sort order
+  desc_source: curated
+- name: GENIUSPAYTYPE
+  type: varchar(3)
+  nullable: true
+  desc_tr: POS ödeme türü
+  desc_en: POS payment type
+  desc_source: community
+- name: GENIUSSHPNR
+  type: int
+  nullable: true
+- name: PRCALTERTYP1
+  type: smallint
+  nullable: true
+- name: PRCALTERLMT1
+  type: float
+  nullable: true
+- name: PRCALTERTYP2
+  type: smallint
+  nullable: true
+- name: PRCALTERLMT2
+  type: float
+  nullable: true
+- name: PRCALTERTYP3
+  type: smallint
+  nullable: true
+- name: PRCALTERLMT3
+  type: float
+  nullable: true
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: curated
+- name: PURCHCONTREF
+  type: int
+  nullable: true
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: COSTVAL
+  type: float
+  nullable: true
+- name: CLTRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap ticari işlem grubu
+  desc_en: Account trading group
+  desc_source: curated
+- name: CLCYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap yetki kodu
+  desc_en: Account authorization code
+  desc_source: curated
+- name: CLSPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 2
+  desc_en: Account special code 2
+  desc_source: curated
+- name: CLSPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 3
+  desc_en: Account special code 3
+  desc_source: curated
+- name: CLSPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 4
+  desc_en: Account special code 4
+  desc_source: curated
+- name: CLSPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Cari hesap özel kodu 5
+  desc_en: Account special code 5
+  desc_source: curated
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: VARIANTCODE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Varyant kodu
+  desc_en: Variant code
+  desc_source: curated
+- name: WFLOWCRDREF
+  type: int
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: MARKREF
+  type: int
+  nullable: true
+  desc_tr: Marka referansı
+  desc_en: Brand reference
+  desc_source: curated
+- name: TRSPECODE
+  type: varchar(17)
+  nullable: true
+- name: NOTIFYCRDREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_PRCLIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PRCLIST_I10
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - ACTIVE
+  - DEFINITION_
+- name: I021_PRCLIST_I11
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - DEFINITION_
+- name: I021_PRCLIST_I12
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+  - BEGDATE
+  - ENDDATE
+- name: I021_PRCLIST_I13
+  unique: false
+  primary: false
+  keys:
+  - BEGDATE
+  - ENDDATE
+- name: I021_PRCLIST_I14
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID
+- name: I021_PRCLIST_I2
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - CARDREF
+  - MTRLTYPE
+  - CLIENTCODE
+- name: I021_PRCLIST_I3
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - MTRLTYPE
+  - ACTIVE
+  - CARDREF
+- name: I021_PRCLIST_I4
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - ACTIVE
+  - CARDREF
+  - BEGDATE
+  - ENDDATE
+- name: I021_PRCLIST_I5
+  unique: false
+  primary: false
+  keys:
+  - UOMREF
+- name: I021_PRCLIST_I6
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - MTRLTYPE
+  - CARDREF
+  - SPECIALIZED
+- name: I021_PRCLIST_I7
+  unique: true
+  primary: false
+  keys:
+  - PTYPE
+  - ACTIVE
+  - CODE
+- name: I021_PRCLIST_I8
+  unique: false
+  primary: false
+  keys:
+  - PTYPE
+  - CODE
+- name: I021_PRCLIST_I9
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+  - ACTIVE
+- name: IX_CODE
+  unique: false
+  primary: false
+  keys:
+  - CODE
+- name: IX_LG_021_PRCLIST_CARDREF_PRIORITY
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+  - PRIORITY
+  include:
+  - PRICE
+  - CURRENCY
+- name: IX_PRIORITY
+  unique: false
+  primary: false
+  keys:
+  - PRIORITY
+  include:
+  - CARDREF

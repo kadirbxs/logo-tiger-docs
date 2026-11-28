@@ -1,0 +1,35 @@
+table: LG_XXX_FINTBLLINEACC
+short: FINTBLLINEACC
+level: firm
+desc_tr: Mali tablo satırı hesap bağlantıları
+desc_en: Financial statement line account links
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TBLREF
+  type: int
+  nullable: true
+- name: LNREF
+  type: int
+  nullable: true
+- name: TBLTYP
+  type: smallint
+  nullable: true
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+indexes:
+- name: I021_FINTBLLINEACC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

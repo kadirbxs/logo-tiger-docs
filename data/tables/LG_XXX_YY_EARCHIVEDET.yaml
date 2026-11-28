@@ -1,0 +1,458 @@
+table: LG_XXX_YY_EARCHIVEDET
+short: EARCHIVEDET
+level: period
+desc_tr: e-Arşiv fatura detayları
+desc_en: e-Archive invoice details
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVOICEREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoice reference
+  desc_source: curated
+- name: INSTALLMENTNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: Taksit sayısı
+  desc_en: Number of installments
+  desc_source: curated
+- name: EARCHIVESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: E-Arşiv durumu
+  desc_en: E-Archive status
+  desc_source: curated
+- name: SENDMOD
+  type: smallint
+  nullable: true
+  desc_tr: Gönderim şekli
+  desc_en: Sending method
+  desc_source: curated
+- name: INTSALESADDR
+  type: varchar(101)
+  nullable: true
+  desc_tr: İnternet satışı web adresi
+  desc_en: Internet sale web address
+  desc_source: curated
+- name: INTPAYMENTDESC
+  type: varchar(51)
+  nullable: true
+  desc_tr: İnternet satışı ödeme açıklaması
+  desc_en: Internet sale payment description
+  desc_source: curated
+- name: INTPAYMENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İnternet satışı ödeme şekli
+  desc_en: Internet sale payment method
+  desc_source: curated
+- name: INTPAYMENTAGENT
+  type: varchar(51)
+  nullable: true
+  desc_tr: İnternet satışı ödeme aracısı
+  desc_en: Internet sale payment agent
+  desc_source: curated
+- name: INTPAYMENTDATE
+  type: int
+  nullable: true
+  desc_tr: İnternet satışı ödeme tarihi
+  desc_en: Internet sale payment date
+  desc_source: curated
+- name: OCKSERIALNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: ÖKC seri (sicil) numarası
+  desc_en: Cash register (ÖKC) serial number
+  desc_source: curated
+- name: OCKZNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: ÖKC Z raporu numarası
+  desc_en: Cash register (ÖKC) Z report number
+  desc_source: curated
+- name: OCKFICHENUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: ÖKC fiş numarası
+  desc_en: Cash register (ÖKC) receipt number
+  desc_source: curated
+- name: OCKFICHEDATE
+  type: int
+  nullable: true
+  desc_tr: ÖKC fiş tarihi
+  desc_en: Cash register (ÖKC) receipt date
+  desc_source: curated
+- name: STFREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişi referansı
+  desc_en: Item slip reference
+  desc_source: curated
+- name: ISCOMP
+  type: smallint
+  nullable: true
+- name: TAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(201)
+  nullable: true
+  desc_tr: Unvan
+  desc_en: Title
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir
+  desc_en: City
+  desc_source: curated
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: curated
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke
+  desc_en: Country
+  desc_source: curated
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Postal code
+  desc_source: curated
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: curated
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt
+  desc_en: District
+  desc_source: curated
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: curated
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe
+  desc_en: Town
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: ISPERCURR
+  type: smallint
+  nullable: true
+- name: INSTEADOFDESP
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye yerine geçer
+  desc_en: Replaces dispatch note
+  desc_source: curated
+- name: TAXOFFICE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Vergi dairesi
+  desc_en: Tax office
+  desc_source: curated
+- name: TELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 1
+  desc_en: Phone area code 1
+  desc_source: curated
+- name: TELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 2
+  desc_en: Phone area code 2
+  desc_source: curated
+- name: TELNRS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: curated
+- name: TELNRS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: curated
+- name: OLDEARCHIVESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Önceki e-Arşiv durumu
+  desc_en: Previous e-Archive status
+  desc_source: curated
+- name: DRIVERNAME1
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü adı 1
+  desc_en: Driver first name 1
+  desc_source: curated
+- name: DRIVERNAME2
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü adı 2
+  desc_en: Driver first name 2
+  desc_source: curated
+- name: DRIVERNAME3
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü adı 3
+  desc_en: Driver first name 3
+  desc_source: curated
+- name: DRIVERSURNAME1
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü soyadı 1
+  desc_en: Driver surname 1
+  desc_source: curated
+- name: DRIVERSURNAME2
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü soyadı 2
+  desc_en: Driver surname 2
+  desc_source: curated
+- name: DRIVERSURNAME3
+  type: varchar(31)
+  nullable: true
+  desc_tr: Sürücü soyadı 3
+  desc_en: Driver surname 3
+  desc_source: curated
+- name: DRIVERTCKNO1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Sürücü T.C. kimlik numarası 1
+  desc_en: Driver turkish ID number 1
+  desc_source: curated
+- name: DRIVERTCKNO2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Sürücü T.C. kimlik numarası 2
+  desc_en: Driver turkish ID number 2
+  desc_source: curated
+- name: DRIVERTCKNO3
+  type: varchar(16)
+  nullable: true
+  desc_tr: Sürücü T.C. kimlik numarası 3
+  desc_en: Driver turkish ID number 3
+  desc_source: curated
+- name: PLATENUM1
+  type: varchar(31)
+  nullable: true
+  desc_tr: Plaka 1
+  desc_en: Plate number 1
+  desc_source: curated
+- name: PLATENUM2
+  type: varchar(31)
+  nullable: true
+  desc_tr: Plaka 2
+  desc_en: Plate number 2
+  desc_source: curated
+- name: PLATENUM3
+  type: varchar(31)
+  nullable: true
+  desc_tr: Plaka 3
+  desc_en: Plate number 3
+  desc_source: curated
+- name: CHASSISNUM1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şasi numarası 1
+  desc_en: Chassis number 1
+  desc_source: curated
+- name: CHASSISNUM2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şasi numarası 2
+  desc_en: Chassis number 2
+  desc_source: curated
+- name: CHASSISNUM3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şasi numarası 3
+  desc_en: Chassis number 3
+  desc_source: curated
+- name: RESPONSECODE
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt kodu
+  desc_en: Response code
+  desc_source: curated
+- name: RESPONSESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt durumu
+  desc_en: Response status
+  desc_source: curated
+- name: STATUSDESC
+  type: varchar(256)
+  nullable: true
+  desc_tr: Durum açıklaması
+  desc_en: Status description
+  desc_source: curated
+- name: ORDFCREF
+  type: int
+  nullable: true
+- name: CHAINDELIVERY
+  type: smallint
+  nullable: true
+- name: SELLERCLIENTREF
+  type: int
+  nullable: true
+- name: RESPONSECODEDESP
+  type: smallint
+  nullable: true
+  desc_tr: E-İrsaliye yanıt kodu
+  desc_en: E-Dispatch response code
+  desc_source: curated
+- name: RESPONSESTATUSDESP
+  type: smallint
+  nullable: true
+  desc_tr: E-İrsaliye yanıt durumu
+  desc_en: E-Dispatch response status
+  desc_source: curated
+- name: STATUSDESCDESP
+  type: varchar(256)
+  nullable: true
+  desc_tr: E-İrsaliye durum açıklaması
+  desc_en: E-Dispatch status description
+  desc_source: curated
+- name: ENRGPLATENUM
+  type: varchar(31)
+  nullable: true
+  desc_tr: Şarj hizmeti araç plaka numarası
+  desc_en: Charged vehicle plate number
+  desc_source: curated
+- name: ENRGCARID
+  type: varchar(18)
+  nullable: true
+  desc_tr: Şarj hizmeti araç kimlik numarası
+  desc_en: Charged vehicle identification number
+  desc_source: curated
+- name: CHRGBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Şarj başlangıç tarihi
+  desc_en: Charging start date
+  desc_source: curated
+- name: CHRGBEGTIME
+  type: int
+  nullable: true
+  desc_tr: Şarj başlangıç saati
+  desc_en: Charging start time
+  desc_source: curated
+- name: CHRGENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Şarj bitiş tarihi
+  desc_en: Charging end date
+  desc_source: curated
+- name: CHRGENDTIME
+  type: int
+  nullable: true
+  desc_tr: Şarj bitiş saati
+  desc_en: Charging end time
+  desc_source: curated
+- name: ESURAPORID
+  type: varchar(37)
+  nullable: true
+- name: ESURAPORIDDATE
+  type: datetime
+  nullable: true
+- name: BUYERCLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Alıcı cari hesap referansı
+  desc_en: Buyer account reference
+  desc_source: curated
+- name: ISFOREIGNPLATE
+  type: smallint
+  nullable: true
+  desc_tr: Yabancı plaka
+  desc_en: Foreign plate
+  desc_source: curated
+indexes:
+- name: I021_06_EARCHIVEDET_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EARCHIVEDET_I2
+  unique: false
+  primary: false
+  keys:
+  - INVOICEREF
+- name: I021_06_EARCHIVEDET_I3
+  unique: false
+  primary: false
+  keys:
+  - STFREF
+- name: I021_06_EARCHIVEDET_I4
+  unique: false
+  primary: false
+  keys:
+  - ORDFCREF

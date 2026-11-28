@@ -1,0 +1,309 @@
+table: LG_XXX_ITMUNITA
+short: ITMUNITA
+level: firm
+desc_tr: Malzeme birim atamaları
+desc_en: Item unit assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: UNITLINEREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: BARCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Barkod
+  desc_en: Barcode
+  desc_source: community
+- name: MTRLCLAS
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme yönetiminde kullanılır
+  desc_en: Used in material management
+  desc_source: curated
+- name: PURCHCLAS
+  type: smallint
+  nullable: true
+  desc_tr: Satınalmada kullanılır
+  desc_en: Used in purchasing
+  desc_source: curated
+- name: SALESCLAS
+  type: smallint
+  nullable: true
+  desc_tr: Satış ve dağıtımda kullanılır
+  desc_en: Used in sales and distribution
+  desc_source: curated
+- name: MTRLPRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme yönetimi önceliği
+  desc_en: Material management priority
+  desc_source: community
+- name: PURCHPRIORTY
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma önceliği
+  desc_en: Purchasing priority
+  desc_source: curated
+- name: SALESPRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Satış dağıtım önceliği
+  desc_en: Sales / distribution priority
+  desc_source: community
+- name: WIDTH
+  type: float
+  nullable: true
+  desc_tr: Genişlik
+  desc_en: Width
+  desc_source: community
+- name: LENGTH
+  type: float
+  nullable: true
+  desc_tr: Uzunluk
+  desc_en: Length
+  desc_source: community
+- name: HEIGHT
+  type: float
+  nullable: true
+  desc_tr: Yükseklik
+  desc_en: Height
+  desc_source: community
+- name: AREA
+  type: float
+  nullable: true
+  desc_tr: Alan
+  desc_en: Area
+  desc_source: community
+- name: VOLUME_
+  type: float
+  nullable: true
+  desc_tr: Hacim
+  desc_en: Volume
+  desc_source: community
+- name: WEIGHT
+  type: float
+  nullable: true
+  desc_tr: Ağırlık
+  desc_en: Weight
+  desc_source: community
+- name: WIDTHREF
+  type: int
+  nullable: true
+  desc_tr: Genişlik birimi referansı
+  desc_en: Width unit reference
+  desc_source: curated
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: LENGTHREF
+  type: int
+  nullable: true
+  desc_tr: Uzunluk birimi referansı
+  desc_en: Length unit reference
+  desc_source: curated
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: HEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Yükseklik birimi referansı
+  desc_en: Height unit reference
+  desc_source: curated
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: AREAREF
+  type: int
+  nullable: true
+  desc_tr: Alan birim referansı
+  desc_en: Area unit reference
+  desc_source: community
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: VOLUMEREF
+  type: int
+  nullable: true
+  desc_tr: Hacim birimi referansı
+  desc_en: Volume unit reference
+  desc_source: curated
+- name: WEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Ağırlık birimi referansı
+  desc_en: Weight unit reference
+  desc_source: curated
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: GROSSVOLUME
+  type: float
+  nullable: true
+  desc_tr: Bürüt hacim
+  desc_en: Gross volume
+  desc_source: community
+- name: GROSSWEIGHT
+  type: float
+  nullable: true
+  desc_tr: Bürüt ağırlık
+  desc_en: Gross weight
+  desc_source: community
+- name: GROSSVOLREF
+  type: int
+  nullable: true
+  desc_tr: Bürüt hacim birim referansı
+  desc_en: Gross volume unit reference
+  desc_source: community
+- name: GROSSWGHTREF
+  type: int
+  nullable: true
+  desc_tr: Bürüt ağırlık birim referansı
+  desc_en: Gross weight unit reference
+  desc_source: community
+  references:
+  - table: L_ITMUNITA
+    field: LOGICALREF
+    source: community
+- name: CONVFACT1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 1
+  desc_en: Conversion factor 1
+  desc_source: curated
+- name: CONVFACT2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 2
+  desc_en: Conversion factor 2
+  desc_source: curated
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: BARCODE2
+  type: varchar(101)
+  nullable: true
+  desc_tr: Barkod 2
+  desc_en: Barcode 2
+  desc_source: curated
+- name: BARCODE3
+  type: varchar(101)
+  nullable: true
+  desc_tr: Barkod 3
+  desc_en: Barcode 3
+  desc_source: curated
+- name: WBARCODE
+  type: varchar(101)
+  nullable: true
+- name: WBARCODESHIFT
+  type: smallint
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: FORMULA
+  type: varchar(251)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: curated
+indexes:
+- name: I021_ITMUNITA_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITMUNITA_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - LINENR
+- name: I021_ITMUNITA_I3
+  unique: false
+  primary: false
+  keys:
+  - BARCODE
+- name: I021_ITMUNITA_I4
+  unique: true
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - UNITLINEREF
+- name: I021_ITMUNITA_I5
+  unique: false
+  primary: false
+  keys:
+  - UNITLINEREF
+- name: I021_ITMUNITA_I6
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID

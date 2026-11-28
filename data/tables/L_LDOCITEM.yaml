@@ -1,0 +1,56 @@
+table: L_LDOCITEM
+short: L_LDOCITEM
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FOLDERID
+  type: int
+  nullable: true
+  desc_tr: Klasör numarası
+  desc_en: Folder ID
+  desc_source: curated
+- name: DOCUMENTNAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Belge adı
+  desc_en: Document name
+  desc_source: curated
+- name: DOCUMENTDESC
+  type: varchar(101)
+  nullable: true
+  desc_tr: Belge açıklaması
+  desc_en: Document description
+  desc_source: curated
+- name: DOCUMENTTYPE
+  type: varchar(21)
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: LDOCITEM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: LDOCITEM_I2
+  unique: true
+  primary: false
+  keys:
+  - FOLDERID
+  - DOCUMENTNAME

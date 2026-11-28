@@ -1,0 +1,43 @@
+table: L_CAPIWEBCONN
+short: L_CAPIWEBCONN
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: USERNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: PASSWORD
+  type: varchar(32)
+  nullable: true
+  desc_tr: Şifre
+  desc_en: Password
+  desc_source: curated
+indexes:
+- name: CAPIWEBCONN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIWEBCONN_I2
+  unique: true
+  primary: false
+  keys:
+  - NR

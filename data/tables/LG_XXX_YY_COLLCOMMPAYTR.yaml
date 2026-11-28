@@ -1,0 +1,229 @@
+table: LG_XXX_YY_COLLCOMMPAYTR
+short: COLLCOMMPAYTR
+level: period
+desc_tr: Teminat komisyon ödeme hareketleri
+desc_en: Collateral commission payment transactions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: COLLATCARDREF
+  type: int
+  nullable: true
+  desc_tr: Teminat kartı referansı
+  desc_en: Collateral card reference
+  desc_source: curated
+- name: COLLATROLLREF
+  type: int
+  nullable: true
+  desc_tr: Teminat bordrosu referansı
+  desc_en: Collateral slip reference
+  desc_source: curated
+- name: COLLATTRNREF
+  type: int
+  nullable: true
+  desc_tr: Teminat hareketi referansı
+  desc_en: Collateral transaction reference
+  desc_source: curated
+- name: PERNR
+  type: smallint
+  nullable: true
+- name: TRANSTYPE
+  type: smallint
+  nullable: true
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst kayıt referansı
+  desc_en: Parent record reference
+  desc_source: curated
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: OPRDATE
+  type: datetime
+  nullable: true
+  desc_tr: İşlem tarihi
+  desc_en: Operation date
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: COMMISSIONTOTAL
+  type: float
+  nullable: true
+  desc_tr: Komisyon toplamı
+  desc_en: Commission total
+  desc_source: curated
+- name: BSMVTOTAL
+  type: float
+  nullable: true
+  desc_tr: BSMV toplamı
+  desc_en: BSMV total
+  desc_source: curated
+- name: STAMPTAXTOTAL
+  type: float
+  nullable: true
+  desc_tr: Damga vergisi toplamı
+  desc_en: Stamp tax total
+  desc_source: curated
+- name: BNFCHREF
+  type: int
+  nullable: true
+  desc_tr: Banka fişi referansı
+  desc_en: Bank voucher reference
+  desc_source: curated
+- name: MODIFIED
+  type: smallint
+  nullable: true
+  desc_tr: Değiştirildi
+  desc_en: Modified
+  desc_source: curated
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: TRRATECR
+  type: float
+  nullable: true
+- name: TRRATEACC
+  type: float
+  nullable: true
+- name: EARLYINTRATE
+  type: float
+  nullable: true
+  desc_tr: Erken ödeme faiz oranı
+  desc_en: Early payment interest rate
+  desc_source: curated
+- name: EARLYINTTOT
+  type: float
+  nullable: true
+  desc_tr: Erken ödeme faiz tutarı
+  desc_en: Early payment interest amount
+  desc_source: curated
+- name: LATEINTRATE
+  type: float
+  nullable: true
+  desc_tr: Gecikme faizi oranı
+  desc_en: Late interest rate
+  desc_source: curated
+- name: LATEINTTOT
+  type: float
+  nullable: true
+  desc_tr: Gecikme faizi tutarı
+  desc_en: Late interest amount
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICALREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir
+  desc_en: Carry-over
+  desc_source: curated
+indexes:
+- name: I021_06_COLLCOMMPAYTR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_COLLCOMMPAYTR_I2
+  unique: false
+  primary: false
+  keys:
+  - COLLATCARDREF

@@ -1,0 +1,163 @@
+table: LG_XXX_CRDACREF
+short: CRDACREF
+level: firm
+desc_tr: Kart muhasebe hesap bağlantıları
+desc_en: Card GL account links
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Malzeme
+    en: Item Card
+    source: community
+  - code: 3
+    tr: Alınan Hizmet
+    en: Services Purchased
+    source: community
+  - code: 4
+    tr: Satılan Hizmet
+    en: Services Sales
+    source: community
+  - code: 5
+    tr: Cari Hesap
+    en: AR / AP
+    source: community
+  - code: 8
+    tr: Kasa Hareketi
+    en: Safe Deposit Transaction
+    source: community
+  - code: 9
+    tr: Alış Promosyonu
+    en: Purchase Promotion
+    source: community
+  - code: 10
+    tr: Satış Promosyonu
+    en: Sales Promotion
+    source: community
+  - code: 11
+    tr: Alış İndirimi
+    en: Purchase Discount
+    source: community
+  - code: 12
+    tr: Satış İndirimi
+    en: Sales Discount
+    source: community
+  - code: 13
+    tr: Alış Masrafı
+    en: Purchase Surcharge
+    source: community
+  - code: 14
+    tr: Satış Masrafı
+    en: Sales Surcharge
+    source: community
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap kartı referansı
+  desc_en: Account receivable / payable card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=1
+  - table: L_SRVCARD
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=3,4
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=5
+  - table: L_KSCARD
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=8
+  - table: L_PRCARDS
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=9,10
+  - table: L_DECARDS
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=11,12,13,14
+- name: TYP
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+indexes:
+- name: I021_CRDACREF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CRDACREF_I2
+  unique: true
+  primary: false
+  keys:
+  - TRCODE
+  - CARDREF
+  - TYP

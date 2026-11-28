@@ -1,0 +1,2186 @@
+table: LG_XXX_PRCARDS
+short: PRCARDS
+level: firm
+desc_tr: Promosyon kartları
+desc_en: Promotion cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Promosyon kartı kodu
+  desc_en: Promotion card code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Promosyon kartı açıklaması
+  desc_en: Promotion card description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kart türü
+  desc_en: Card type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Alış Promosyonu
+    en: Purchase Promotion
+    source: community
+  - code: 2
+    tr: Satış Promosyonu
+    en: Sales Promotion
+    source: community
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: MTRLTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme türü
+  desc_en: Item type
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: COUNTER
+  type: int
+  nullable: true
+  desc_tr: Sayaç
+  desc_en: Counter
+  desc_source: community
+- name: PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES1_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES1_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES1_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES1_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES1_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES1_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES1_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES1_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES1_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES1_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 1 varyant referansı
+  desc_en: Promotion line 1 variant reference
+  desc_source: curated
+- name: PROMLINES2_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES2_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES2_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES2_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES2_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES2_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES2_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES2_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES2_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES2_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 2 varyant referansı
+  desc_en: Promotion line 2 variant reference
+  desc_source: curated
+- name: PROMLINES3_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES3_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES3_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES3_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES3_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES3_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES3_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES3_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES3_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES3_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 3 varyant referansı
+  desc_en: Promotion line 3 variant reference
+  desc_source: curated
+- name: PROMLINES4_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES4_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES4_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES4_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES4_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES4_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES4_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES4_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES4_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES4_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 4 varyant referansı
+  desc_en: Promotion line 4 variant reference
+  desc_source: curated
+- name: PROMLINES5_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES5_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES5_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES5_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES5_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES5_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES5_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES5_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES5_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES5_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 5 varyant referansı
+  desc_en: Promotion line 5 variant reference
+  desc_source: curated
+- name: PROMLINES6_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES6_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES6_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES6_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES6_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES6_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES6_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES6_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES6_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES6_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 6 varyant referansı
+  desc_en: Promotion line 6 variant reference
+  desc_source: curated
+- name: PROMLINES7_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES7_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES7_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES7_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES7_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES7_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES7_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES7_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES7_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES7_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 7 varyant referansı
+  desc_en: Promotion line 7 variant reference
+  desc_source: curated
+- name: PROMLINES8_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES8_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES8_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES8_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES8_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES8_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES8_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES8_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES8_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES8_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 8 varyant referansı
+  desc_en: Promotion line 8 variant reference
+  desc_source: curated
+- name: PROMLINES9_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES9_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES9_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES9_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES9_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES9_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES9_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES9_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES9_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES9_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 9 varyant referansı
+  desc_en: Promotion line 9 variant reference
+  desc_source: curated
+- name: PROMLINES10_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES10_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES10_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES10_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES10_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES10_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES10_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES10_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES10_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES10_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 10 varyant referansı
+  desc_en: Promotion line 10 variant reference
+  desc_source: curated
+- name: PROMLINES11_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES11_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES11_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES11_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES11_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES11_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES11_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES11_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES11_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES11_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 11 varyant referansı
+  desc_en: Promotion line 11 variant reference
+  desc_source: curated
+- name: PROMLINES12_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES12_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES12_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES12_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES12_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES12_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES12_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES12_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES12_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES12_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 12 varyant referansı
+  desc_en: Promotion line 12 variant reference
+  desc_source: curated
+- name: PROMLINES13_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES13_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES13_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES13_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES13_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES13_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES13_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES13_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES13_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES13_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 13 varyant referansı
+  desc_en: Promotion line 13 variant reference
+  desc_source: curated
+- name: PROMLINES14_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES14_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES14_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES14_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES14_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES14_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES14_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES14_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES14_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES14_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 14 varyant referansı
+  desc_en: Promotion line 14 variant reference
+  desc_source: curated
+- name: PROMLINES15_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: PROMLINES15_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: PROMLINES15_PRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat
+  desc_en: Price
+  desc_source: community
+- name: PROMLINES15_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: PROMLINES15_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PROMLINES15_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Veri merkezi
+  desc_en: Data processing site
+  desc_source: community
+- name: PROMLINES15_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt durumu
+  desc_en: Record status
+  desc_source: community
+- name: PROMLINES15_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Orijinal kayıt referansı
+  desc_en: Original record reference
+  desc_source: community
+- name: PROMLINES15_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: PROMLINES15_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 15 varyant referansı
+  desc_en: Promotion line 15 variant reference
+  desc_source: curated
+- name: PROMLINES16_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 16 malzeme referansı
+  desc_en: Promotion line 16 item reference
+  desc_source: curated
+- name: PROMLINES16_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 16 formülü
+  desc_en: Promotion line 16 formula
+  desc_source: curated
+- name: PROMLINES16_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 16 fiyatı
+  desc_en: Promotion line 16 price
+  desc_source: curated
+- name: PROMLINES16_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 16 yuvarlama tabanı
+  desc_en: Promotion line 16 rounding base
+  desc_source: curated
+- name: PROMLINES16_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 16 birim referansı
+  desc_en: Promotion line 16 unit reference
+  desc_source: curated
+- name: PROMLINES16_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 16 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 16 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES16_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 16 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 16 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES16_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 16 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 16 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES16_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 16 iş akışı durumu
+  desc_en: Promotion line 16 workflow status
+  desc_source: curated
+- name: PROMLINES16_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 16 varyant referansı
+  desc_en: Promotion line 16 variant reference
+  desc_source: curated
+- name: PROMLINES17_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 17 malzeme referansı
+  desc_en: Promotion line 17 item reference
+  desc_source: curated
+- name: PROMLINES17_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 17 formülü
+  desc_en: Promotion line 17 formula
+  desc_source: curated
+- name: PROMLINES17_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 17 fiyatı
+  desc_en: Promotion line 17 price
+  desc_source: curated
+- name: PROMLINES17_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 17 yuvarlama tabanı
+  desc_en: Promotion line 17 rounding base
+  desc_source: curated
+- name: PROMLINES17_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 17 birim referansı
+  desc_en: Promotion line 17 unit reference
+  desc_source: curated
+- name: PROMLINES17_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 17 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 17 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES17_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 17 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 17 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES17_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 17 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 17 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES17_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 17 iş akışı durumu
+  desc_en: Promotion line 17 workflow status
+  desc_source: curated
+- name: PROMLINES17_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 17 varyant referansı
+  desc_en: Promotion line 17 variant reference
+  desc_source: curated
+- name: PROMLINES18_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 18 malzeme referansı
+  desc_en: Promotion line 18 item reference
+  desc_source: curated
+- name: PROMLINES18_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 18 formülü
+  desc_en: Promotion line 18 formula
+  desc_source: curated
+- name: PROMLINES18_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 18 fiyatı
+  desc_en: Promotion line 18 price
+  desc_source: curated
+- name: PROMLINES18_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 18 yuvarlama tabanı
+  desc_en: Promotion line 18 rounding base
+  desc_source: curated
+- name: PROMLINES18_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 18 birim referansı
+  desc_en: Promotion line 18 unit reference
+  desc_source: curated
+- name: PROMLINES18_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 18 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 18 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES18_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 18 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 18 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES18_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 18 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 18 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES18_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 18 iş akışı durumu
+  desc_en: Promotion line 18 workflow status
+  desc_source: curated
+- name: PROMLINES18_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 18 varyant referansı
+  desc_en: Promotion line 18 variant reference
+  desc_source: curated
+- name: PROMLINES19_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 19 malzeme referansı
+  desc_en: Promotion line 19 item reference
+  desc_source: curated
+- name: PROMLINES19_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 19 formülü
+  desc_en: Promotion line 19 formula
+  desc_source: curated
+- name: PROMLINES19_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 19 fiyatı
+  desc_en: Promotion line 19 price
+  desc_source: curated
+- name: PROMLINES19_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 19 yuvarlama tabanı
+  desc_en: Promotion line 19 rounding base
+  desc_source: curated
+- name: PROMLINES19_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 19 birim referansı
+  desc_en: Promotion line 19 unit reference
+  desc_source: curated
+- name: PROMLINES19_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 19 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 19 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES19_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 19 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 19 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES19_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 19 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 19 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES19_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 19 iş akışı durumu
+  desc_en: Promotion line 19 workflow status
+  desc_source: curated
+- name: PROMLINES19_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 19 varyant referansı
+  desc_en: Promotion line 19 variant reference
+  desc_source: curated
+- name: PROMLINES20_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 20 malzeme referansı
+  desc_en: Promotion line 20 item reference
+  desc_source: curated
+- name: PROMLINES20_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 20 formülü
+  desc_en: Promotion line 20 formula
+  desc_source: curated
+- name: PROMLINES20_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 20 fiyatı
+  desc_en: Promotion line 20 price
+  desc_source: curated
+- name: PROMLINES20_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 20 yuvarlama tabanı
+  desc_en: Promotion line 20 rounding base
+  desc_source: curated
+- name: PROMLINES20_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 20 birim referansı
+  desc_en: Promotion line 20 unit reference
+  desc_source: curated
+- name: PROMLINES20_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 20 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 20 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES20_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 20 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 20 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES20_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 20 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 20 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES20_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 20 iş akışı durumu
+  desc_en: Promotion line 20 workflow status
+  desc_source: curated
+- name: PROMLINES20_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 20 varyant referansı
+  desc_en: Promotion line 20 variant reference
+  desc_source: curated
+- name: PROMLINES21_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 21 malzeme referansı
+  desc_en: Promotion line 21 item reference
+  desc_source: curated
+- name: PROMLINES21_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 21 formülü
+  desc_en: Promotion line 21 formula
+  desc_source: curated
+- name: PROMLINES21_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 21 fiyatı
+  desc_en: Promotion line 21 price
+  desc_source: curated
+- name: PROMLINES21_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 21 yuvarlama tabanı
+  desc_en: Promotion line 21 rounding base
+  desc_source: curated
+- name: PROMLINES21_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 21 birim referansı
+  desc_en: Promotion line 21 unit reference
+  desc_source: curated
+- name: PROMLINES21_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 21 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 21 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES21_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 21 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 21 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES21_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 21 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 21 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES21_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 21 iş akışı durumu
+  desc_en: Promotion line 21 workflow status
+  desc_source: curated
+- name: PROMLINES21_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 21 varyant referansı
+  desc_en: Promotion line 21 variant reference
+  desc_source: curated
+- name: PROMLINES22_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 22 malzeme referansı
+  desc_en: Promotion line 22 item reference
+  desc_source: curated
+- name: PROMLINES22_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 22 formülü
+  desc_en: Promotion line 22 formula
+  desc_source: curated
+- name: PROMLINES22_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 22 fiyatı
+  desc_en: Promotion line 22 price
+  desc_source: curated
+- name: PROMLINES22_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 22 yuvarlama tabanı
+  desc_en: Promotion line 22 rounding base
+  desc_source: curated
+- name: PROMLINES22_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 22 birim referansı
+  desc_en: Promotion line 22 unit reference
+  desc_source: curated
+- name: PROMLINES22_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 22 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 22 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES22_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 22 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 22 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES22_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 22 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 22 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES22_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 22 iş akışı durumu
+  desc_en: Promotion line 22 workflow status
+  desc_source: curated
+- name: PROMLINES22_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 22 varyant referansı
+  desc_en: Promotion line 22 variant reference
+  desc_source: curated
+- name: PROMLINES23_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 23 malzeme referansı
+  desc_en: Promotion line 23 item reference
+  desc_source: curated
+- name: PROMLINES23_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 23 formülü
+  desc_en: Promotion line 23 formula
+  desc_source: curated
+- name: PROMLINES23_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 23 fiyatı
+  desc_en: Promotion line 23 price
+  desc_source: curated
+- name: PROMLINES23_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 23 yuvarlama tabanı
+  desc_en: Promotion line 23 rounding base
+  desc_source: curated
+- name: PROMLINES23_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 23 birim referansı
+  desc_en: Promotion line 23 unit reference
+  desc_source: curated
+- name: PROMLINES23_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 23 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 23 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES23_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 23 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 23 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES23_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 23 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 23 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES23_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 23 iş akışı durumu
+  desc_en: Promotion line 23 workflow status
+  desc_source: curated
+- name: PROMLINES23_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 23 varyant referansı
+  desc_en: Promotion line 23 variant reference
+  desc_source: curated
+- name: PROMLINES24_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 24 malzeme referansı
+  desc_en: Promotion line 24 item reference
+  desc_source: curated
+- name: PROMLINES24_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 24 formülü
+  desc_en: Promotion line 24 formula
+  desc_source: curated
+- name: PROMLINES24_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 24 fiyatı
+  desc_en: Promotion line 24 price
+  desc_source: curated
+- name: PROMLINES24_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 24 yuvarlama tabanı
+  desc_en: Promotion line 24 rounding base
+  desc_source: curated
+- name: PROMLINES24_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 24 birim referansı
+  desc_en: Promotion line 24 unit reference
+  desc_source: curated
+- name: PROMLINES24_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 24 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 24 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES24_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 24 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 24 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES24_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 24 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 24 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES24_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 24 iş akışı durumu
+  desc_en: Promotion line 24 workflow status
+  desc_source: curated
+- name: PROMLINES24_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 24 varyant referansı
+  desc_en: Promotion line 24 variant reference
+  desc_source: curated
+- name: PROMLINES25_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 25 malzeme referansı
+  desc_en: Promotion line 25 item reference
+  desc_source: curated
+- name: PROMLINES25_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 25 formülü
+  desc_en: Promotion line 25 formula
+  desc_source: curated
+- name: PROMLINES25_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 25 fiyatı
+  desc_en: Promotion line 25 price
+  desc_source: curated
+- name: PROMLINES25_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 25 yuvarlama tabanı
+  desc_en: Promotion line 25 rounding base
+  desc_source: curated
+- name: PROMLINES25_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 25 birim referansı
+  desc_en: Promotion line 25 unit reference
+  desc_source: curated
+- name: PROMLINES25_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 25 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 25 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES25_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 25 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 25 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES25_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 25 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 25 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES25_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 25 iş akışı durumu
+  desc_en: Promotion line 25 workflow status
+  desc_source: curated
+- name: PROMLINES25_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 25 varyant referansı
+  desc_en: Promotion line 25 variant reference
+  desc_source: curated
+- name: PROMLINES26_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 26 malzeme referansı
+  desc_en: Promotion line 26 item reference
+  desc_source: curated
+- name: PROMLINES26_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 26 formülü
+  desc_en: Promotion line 26 formula
+  desc_source: curated
+- name: PROMLINES26_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 26 fiyatı
+  desc_en: Promotion line 26 price
+  desc_source: curated
+- name: PROMLINES26_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 26 yuvarlama tabanı
+  desc_en: Promotion line 26 rounding base
+  desc_source: curated
+- name: PROMLINES26_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 26 birim referansı
+  desc_en: Promotion line 26 unit reference
+  desc_source: curated
+- name: PROMLINES26_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 26 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 26 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES26_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 26 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 26 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES26_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 26 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 26 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES26_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 26 iş akışı durumu
+  desc_en: Promotion line 26 workflow status
+  desc_source: curated
+- name: PROMLINES26_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 26 varyant referansı
+  desc_en: Promotion line 26 variant reference
+  desc_source: curated
+- name: PROMLINES27_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 27 malzeme referansı
+  desc_en: Promotion line 27 item reference
+  desc_source: curated
+- name: PROMLINES27_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 27 formülü
+  desc_en: Promotion line 27 formula
+  desc_source: curated
+- name: PROMLINES27_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 27 fiyatı
+  desc_en: Promotion line 27 price
+  desc_source: curated
+- name: PROMLINES27_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 27 yuvarlama tabanı
+  desc_en: Promotion line 27 rounding base
+  desc_source: curated
+- name: PROMLINES27_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 27 birim referansı
+  desc_en: Promotion line 27 unit reference
+  desc_source: curated
+- name: PROMLINES27_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 27 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 27 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES27_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 27 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 27 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES27_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 27 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 27 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES27_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 27 iş akışı durumu
+  desc_en: Promotion line 27 workflow status
+  desc_source: curated
+- name: PROMLINES27_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 27 varyant referansı
+  desc_en: Promotion line 27 variant reference
+  desc_source: curated
+- name: PROMLINES28_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 28 malzeme referansı
+  desc_en: Promotion line 28 item reference
+  desc_source: curated
+- name: PROMLINES28_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 28 formülü
+  desc_en: Promotion line 28 formula
+  desc_source: curated
+- name: PROMLINES28_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 28 fiyatı
+  desc_en: Promotion line 28 price
+  desc_source: curated
+- name: PROMLINES28_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 28 yuvarlama tabanı
+  desc_en: Promotion line 28 rounding base
+  desc_source: curated
+- name: PROMLINES28_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 28 birim referansı
+  desc_en: Promotion line 28 unit reference
+  desc_source: curated
+- name: PROMLINES28_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 28 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 28 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES28_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 28 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 28 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES28_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 28 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 28 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES28_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 28 iş akışı durumu
+  desc_en: Promotion line 28 workflow status
+  desc_source: curated
+- name: PROMLINES28_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 28 varyant referansı
+  desc_en: Promotion line 28 variant reference
+  desc_source: curated
+- name: PROMLINES29_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 29 malzeme referansı
+  desc_en: Promotion line 29 item reference
+  desc_source: curated
+- name: PROMLINES29_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 29 formülü
+  desc_en: Promotion line 29 formula
+  desc_source: curated
+- name: PROMLINES29_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 29 fiyatı
+  desc_en: Promotion line 29 price
+  desc_source: curated
+- name: PROMLINES29_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 29 yuvarlama tabanı
+  desc_en: Promotion line 29 rounding base
+  desc_source: curated
+- name: PROMLINES29_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 29 birim referansı
+  desc_en: Promotion line 29 unit reference
+  desc_source: curated
+- name: PROMLINES29_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 29 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 29 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES29_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 29 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 29 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES29_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 29 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 29 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES29_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 29 iş akışı durumu
+  desc_en: Promotion line 29 workflow status
+  desc_source: curated
+- name: PROMLINES29_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 29 varyant referansı
+  desc_en: Promotion line 29 variant reference
+  desc_source: curated
+- name: PROMLINES30_STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 30 malzeme referansı
+  desc_en: Promotion line 30 item reference
+  desc_source: curated
+- name: PROMLINES30_FORMULA
+  type: varchar(81)
+  nullable: true
+  desc_tr: Promosyon satırı 30 formülü
+  desc_en: Promotion line 30 formula
+  desc_source: curated
+- name: PROMLINES30_PRICE
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 30 fiyatı
+  desc_en: Promotion line 30 price
+  desc_source: curated
+- name: PROMLINES30_RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Promosyon satırı 30 yuvarlama tabanı
+  desc_en: Promotion line 30 rounding base
+  desc_source: curated
+- name: PROMLINES30_UOMREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 30 birim referansı
+  desc_en: Promotion line 30 unit reference
+  desc_source: curated
+- name: PROMLINES30_SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 30 kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Promotion line 30 site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES30_RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon satırı 30 kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Promotion line 30 record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROMLINES30_ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 30 kaynak sitedeki orijinal kayıt numarası
+  desc_en: Promotion line 30 original record ID at the source site
+  desc_source: curated
+- name: PROMLINES30_WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 30 iş akışı durumu
+  desc_en: Promotion line 30 workflow status
+  desc_source: curated
+- name: PROMLINES30_VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Promosyon satırı 30 varyant referansı
+  desc_en: Promotion line 30 variant reference
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: FICHEMODUL
+  type: smallint
+  nullable: true
+  desc_tr: Fiş modül numarası
+  desc_en: Voucher module number
+  desc_source: community
+- name: FICHETYPES1
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme fiş türü
+  desc_en: Item vouchers
+  desc_source: community
+- name: FICHETYPES2
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma fişleri
+  desc_en: Purchasing vouchers
+  desc_source: community
+- name: FICHETYPES3
+  type: smallint
+  nullable: true
+  desc_tr: Satış dağıtım fişleri
+  desc_en: Sales and distribution vouchers
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Promosyon kartı durumu
+  desc_en: Promotion card status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: ORDFCMODUL
+  type: smallint
+  nullable: true
+  desc_tr: Siparişte kullanım yeri
+  desc_en: Usage point at order
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Alınan sipariş
+    en: Sales Order
+    source: community
+  - code: 2
+    tr: Verilen sipariş
+    en: Purchase Order
+    source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_PRCARDS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PRCARDS_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CODE
+- name: I021_PRCARDS_I3
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - DEFINITION_
+- name: I021_PRCARDS_I4
+  unique: false
+  primary: false
+  keys:
+  - STOCKREF
+  - BEGDATE
+- name: I021_PRCARDS_I5
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - PROMLINES17_UOMREF
+  - CODE
+- name: I021_PRCARDS_I6
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - PROMLINES17_UOMREF
+  - DEFINITION_

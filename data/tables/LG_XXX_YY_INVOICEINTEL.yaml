@@ -1,0 +1,128 @@
+table: LG_XXX_YY_INVOICEINTEL
+short: INVOICEINTEL
+level: period
+desc_tr: Fatura ek açıklamaları
+desc_en: Invoice additional notes
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVOICEREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoice reference
+  desc_source: community
+  references:
+  - table: L_INVOICE
+    field: LOGICALREF
+    source: community
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: AR/AP reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: INVOICEINFO1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 1
+  desc_en: Invoice additional note 1
+  desc_source: community
+- name: INVOICEINFO2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 2
+  desc_en: Invoice additional note 2
+  desc_source: community
+- name: INVOICEINFO3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 3
+  desc_en: Invoice additional note 3
+  desc_source: community
+- name: INVOICEINFO4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura ek bilgisi 4
+  desc_en: Invoice additional info 4
+  desc_source: curated
+- name: INVOICEINFO5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 5
+  desc_en: Invoice additional note 5
+  desc_source: community
+- name: INVOICEINFO6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 6
+  desc_en: Invoice additional note 6
+  desc_source: community
+- name: INVOICEINFO7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 7
+  desc_en: Invoice additional note 7
+  desc_source: community
+- name: INVOICEINFO8
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 8
+  desc_en: Invoice additional note 8
+  desc_source: community
+- name: INVOICEINFO9
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 9
+  desc_en: Invoice additional note 9
+  desc_source: community
+- name: INVOICEINFO10
+  type: varchar(51)
+  nullable: true
+  desc_tr: Fatura istihbarat bilgisi 10
+  desc_en: Invoice additional note 10
+  desc_source: community
+- name: INTELDESC
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ek açıklama
+  desc_en: Additional description
+  desc_source: community
+- name: LINENUM
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+indexes:
+- name: I021_06_INVOICEINTEL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_INVOICEINTEL_I2
+  unique: false
+  primary: false
+  keys:
+  - INVOICEREF
+- name: I021_06_INVOICEINTEL_I3
+  unique: false
+  primary: false
+  keys:
+  - CLIENTREF
+- name: I021_06_INVOICEINTEL_I4
+  unique: false
+  primary: false
+  keys:
+  - INVOICEREF
+  - LINENUM

@@ -1,0 +1,52 @@
+table: LG_XXX_WSATTVAS
+short: WSATTVAS
+level: firm
+desc_tr: İş istasyonu özellik değeri atamaları
+desc_en: Workstation characteristic value assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSATTRIBASGNREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu özellik ataması referansı
+  desc_en: Workstation characteristic assignment reference
+  desc_source: curated
+  references:
+  - table: L_WSATTASG
+    field: LOGICALREF
+    source: community
+- name: WSATTRIBVALREF
+  type: int
+  nullable: true
+  desc_tr: Özellik değeri referansı
+  desc_en: Characteristic value reference
+  desc_source: community
+  references:
+  - table: L_WSCHVAL
+    field: LOGICALREF
+    source: community
+indexes:
+- name: I021_WSATTVAS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_WSATTVAS_I2
+  unique: false
+  primary: false
+  keys:
+  - WSATTRIBASGNREF
+  - WSATTRIBVALREF
+- name: I021_WSATTVAS_I3
+  unique: false
+  primary: false
+  keys:
+  - WSATTRIBVALREF
+  - WSATTRIBASGNREF

@@ -1,0 +1,59 @@
+table: L_ORGDEFS
+short: L_ORGDEFS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CHARTID
+  type: int
+  nullable: true
+- name: REVDATE
+  type: datetime
+  nullable: true
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: CODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: EXP
+  type: varchar(41)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: GROUPING
+  type: smallint
+  nullable: true
+indexes:
+- name: ORGDEFS_I1
+  unique: true
+  primary: false
+  keys:
+  - CODE
+  - REVDATE
+- name: ORGDEFS_I2
+  unique: true
+  primary: false
+  keys:
+  - CHARTID
+  - REVDATE
+- name: ORGDEFS_I3
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

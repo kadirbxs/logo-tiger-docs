@@ -1,0 +1,261 @@
+table: LG_XXX_YY_INVEXIMINFO
+short: INVEXIMINFO
+level: period
+desc_tr: Fatura dış ticaret bilgileri
+desc_en: Invoice import/export information
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: EXIMGRPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Dış ticaret işlem grubu
+  desc_en: Foreign trade group
+  desc_source: curated
+- name: EXIMFCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İthalat / ihracat fiş türü
+  desc_en: Foreign trade slip type
+  desc_source: curated
+- name: EXIMFILECODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Dosya kodu
+  desc_en: File code
+  desc_source: community
+- name: EXIMFILENAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Dosya adı
+  desc_en: File name
+  desc_source: community
+- name: INVOICEREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoices reference
+  desc_source: community
+- name: NOTIFYCLREF
+  type: int
+  nullable: true
+  desc_tr: Bildirim yapılacak taraf (notify) cari hesap referansı
+  desc_en: Notify party account reference
+  desc_source: curated
+- name: CONSULTCLREF
+  type: int
+  nullable: true
+  desc_tr: Gümrük müşaviri cari hesap referansı
+  desc_en: Customs consultant account reference
+  desc_source: curated
+- name: FREIGHTCLREF
+  type: int
+  nullable: true
+  desc_tr: Nakliyeci cari hesap referansı
+  desc_en: Freight forwarder account reference
+  desc_source: curated
+- name: COUNTRYTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Varış - çıkış ülke tipi
+  desc_en: Destination - origin country type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Member States of European Union (EU)
+    en: Member States of European Union (EU)
+    source: community
+  - code: 2
+    tr: Member States of European Coal and Steel Community (ECSC)
+    en: Member States of European Coal and Steel Community (ECSC)
+    source: community
+  - code: 3
+    tr: Member States of European Free Trade Association (EFTA)
+    en: Member States of European Free Trade Association (EFTA)
+    source: community
+  - code: 4
+    tr: Pan-European System of Cumulation of Origin
+    en: Pan-European System of Cumulation of Origin
+    source: community
+  - code: 5
+    tr: The States
+    en: The States
+    source: community
+- name: COUNTRYREF
+  type: int
+  nullable: true
+  desc_tr: Ülke referansı
+  desc_en: Country reference
+  desc_source: curated
+- name: FREEZONEREF
+  type: int
+  nullable: true
+  desc_tr: Serbest bölge referansı
+  desc_en: Free zone reference
+  desc_source: curated
+- name: PAYTYPEREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme şekli referansı
+  desc_en: Payment type reference
+  desc_source: curated
+- name: BRBANKREF
+  type: int
+  nullable: true
+- name: CUSTOMREF
+  type: int
+  nullable: true
+  desc_tr: Gümrük idaresi referansı
+  desc_en: Customs office reference
+  desc_source: curated
+- name: CUSTDOCNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: GÇB / GGB no
+  desc_en: Number of customs declaration (Import-Export)
+  desc_source: community
+- name: CUSTDOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: GGB/GÇB tarihi
+  desc_en: Date of customs declaration (Import-Export)
+  desc_source: community
+- name: VEHICLENO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Araç numarası
+  desc_en: Vehicle number
+  desc_source: community
+- name: RESULTDATE
+  type: int
+  nullable: true
+  desc_tr: İntaç tarihi
+  desc_en: Custom clearance date
+  desc_source: community
+- name: SHPTYPREF
+  type: int
+  nullable: true
+  desc_tr: Teslimat şekli referansı
+  desc_en: Delivery type reference
+  desc_source: curated
+- name: SHPAGNREF
+  type: int
+  nullable: true
+  desc_tr: Taşıyıcı referansı
+  desc_en: Shipping agent reference
+  desc_source: curated
+- name: CURRCREREF
+  type: int
+  nullable: true
+  desc_tr: İhracat kredisi referansı
+  desc_en: Export credit reference
+  desc_source: curated
+- name: CURRCREPAR
+  type: float
+  nullable: true
+  desc_tr: Döviz paritesi
+  desc_en: Parity of foreign currency credit
+  desc_source: community
+- name: TOTFREIGHT
+  type: float
+  nullable: true
+  desc_tr: Navlun
+  desc_en: Freight
+  desc_source: community
+- name: TOTINSURANCE
+  type: float
+  nullable: true
+  desc_tr: Sigorta
+  desc_en: Insurance
+  desc_source: community
+- name: EXPRACCREF
+  type: int
+  nullable: true
+  desc_tr: Genel muhasebe hesapları
+  desc_en: General ledger accounts
+  desc_source: community
+- name: EXPRCNTRREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+- name: REGTYPREF
+  type: int
+  nullable: true
+- name: BANKREFNR
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka referans numarası
+  desc_en: Bank reference number
+  desc_source: curated
+- name: PCKCODESREF
+  type: int
+  nullable: true
+  desc_tr: Kap cinsi referansı
+  desc_en: Package type reference
+  desc_source: curated
+- name: CAPEUNIT
+  type: float
+  nullable: true
+- name: FILELINENR
+  type: smallint
+  nullable: true
+- name: EXPRAACCREF
+  type: int
+  nullable: true
+- name: EXPRACNTRREF
+  type: int
+  nullable: true
+- name: RESULTDATE0
+  type: datetime
+  nullable: true
+- name: CLOSEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kapanış tarihi
+  desc_en: Closing date
+  desc_source: curated
+- name: FILEREFNR
+  type: varchar(24)
+  nullable: true
+- name: TRNSEXPDSTTYPE
+  type: smallint
+  nullable: true
+- name: GCBETGB
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_INVEXIMINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_INVEXIMINFO_I2
+  unique: false
+  primary: false
+  keys:
+  - EXIMFILECODE
+- name: I021_06_INVEXIMINFO_I3
+  unique: false
+  primary: false
+  keys:
+  - EXIMFILENAME
+- name: I021_06_INVEXIMINFO_I4
+  unique: true
+  primary: false
+  keys:
+  - INVOICEREF
+- name: I021_06_INVEXIMINFO_I5
+  unique: false
+  primary: false
+  keys:
+  - EXIMFILECODE
+  - EXIMFCTYPE
+  - FILELINENR

@@ -1,0 +1,1123 @@
+table: LG_XXX_YY_BNFLINE
+short: BNFLINE
+level: period
+desc_tr: Banka hareketleri
+desc_en: Bank transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+  references:
+  - table: L_BNCARD
+    field: LOGICALREF
+    source: community
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+  references:
+  - table: L_BANKACC
+    field: LOGICALREF
+    source: community
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account receivable / payable reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: BNACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Banka genel muhasebe hesabı referansı
+  desc_en: Bank general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: BNCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Banka masraf merkezi referansı
+  desc_en: Bank cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: VIRMANREF
+  type: int
+  nullable: true
+  desc_tr: Virman satırı referansı
+  desc_en: Transfer line reference
+  desc_source: curated
+  references:
+  - table: L_BNFLINE
+    field: LOGICALREF
+    source: community
+- name: SOURCEFREF
+  type: int
+  nullable: true
+  desc_tr: Bağlı fiş referansı
+  desc_en: Parent voucher reference
+  desc_source: curated
+  references:
+  - table: CSROLL
+    field: LOGICALREF
+    source: db-verified
+    condition: MODULENR = 6
+  - table: BNFICHE
+    field: LOGICALREF
+    source: db-verified
+    condition: MODULENR = 7
+  - table: KSLINES
+    field: LOGICALREF
+    source: db-verified
+    condition: MODULENR = 10
+- name: TRANSTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: SIGN
+  type: smallint
+  nullable: true
+  desc_tr: Borç/Alacak işareti
+  desc_en: Debit / credit sign
+  desc_source: community
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: community
+  enum:
+  - code: 6
+    tr: Çek/Senet
+    en: Checks/P.notes
+    source: community
+  - code: 7
+    tr: Banka
+    en: Bank
+    source: community
+  - code: 10
+    tr: Kasa
+    en: Safe Deposit
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: TRANNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Hareket numarası
+  desc_en: Transaction number
+  desc_source: community
+- name: DOCODE
+  type: varchar(33)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: community
+- name: LINEEXP
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: community
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+  references:
+  - table: L_EMFICHE
+    field: LOGICALREF
+    source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: CLBNBRANCHNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap banka şube numarası
+  desc_en: Bank branch number of the account
+  desc_source: curated
+- name: CLBNACCOUNTNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Cari hesap banka hesap numarası
+  desc_en: Bank account number of the account
+  desc_source: curated
+- name: BNTRACKINGNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka izleme numarası
+  desc_en: Bank tracking number
+  desc_source: community
+- name: TRNSTATE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket durumu
+  desc_en: Transaction status
+  desc_source: community
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: DISCFLAG
+  type: smallint
+  nullable: true
+  desc_tr: İndirim satırı
+  desc_en: Discount line
+  desc_source: curated
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: İndirim oranı
+  desc_en: Discount rate
+  desc_source: community
+- name: VATRATE
+  type: float
+  nullable: true
+  desc_tr: KDV oranı
+  desc_en: VAT rate
+  desc_source: community
+- name: ARCLOSEAMOUNT
+  type: float
+  nullable: true
+- name: DISCACCREF
+  type: int
+  nullable: true
+  desc_tr: İndirim genel muhasebe hesabı referansı
+  desc_en: Discount general ledger account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: DISCCENREF
+  type: int
+  nullable: true
+  desc_tr: İndirim masraf merkezi referansı
+  desc_en: Discount cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: VATRACCREF
+  type: int
+  nullable: true
+  desc_tr: KDV muhasebe hesabı referansı
+  desc_en: VAT GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: VATRCENREF
+  type: int
+  nullable: true
+  desc_tr: KDV masraf merkezi referansı
+  desc_en: VAT cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: PAYMENTREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: BANKPROCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Banka hareket türü
+  desc_en: Bank transaction type
+  desc_source: community
+- name: BANKPROCCODE
+  type: smallint
+  nullable: true
+  desc_tr: Banka hareket kodu
+  desc_en: Bank transaction code
+  desc_source: community
+- name: TRANSDUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: OPSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Hareket durumu
+  desc_en: Transaction status
+  desc_source: community
+- name: INFIDX
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi
+  desc_en: Inflation index
+  desc_source: community
+- name: EXIMFICHENO
+  type: varchar(31)
+  nullable: true
+  desc_tr: İthalat/ihracat fiş numarası
+  desc_en: Import/export voucher number
+  desc_source: curated
+- name: BNTRANVATINC
+  type: smallint
+  nullable: true
+  desc_tr: KDV dahil / hariç
+  desc_en: VAT included / excluded
+  desc_source: community
+- name: BNTRANVATRAT
+  type: float
+  nullable: true
+  desc_tr: KDV oranı
+  desc_en: VAT rate
+  desc_source: community
+- name: BNTRANVATACCREF
+  type: int
+  nullable: true
+  desc_tr: KDV muhasebe hesabı referansı
+  desc_en: VAT G/L account reference
+  desc_source: community
+- name: BNTRANVATCENREF
+  type: int
+  nullable: true
+  desc_tr: KDV masraf merkezi referansı
+  desc_en: VAT cost center reference
+  desc_source: community
+- name: BNTRANVATTOT
+  type: float
+  nullable: true
+  desc_tr: KDV tutarı
+  desc_en: VAT amount
+  desc_source: community
+- name: CHEQINFO
+  type: varchar(121)
+  nullable: true
+  desc_tr: Çek bilgisi
+  desc_en: Check info
+  desc_source: community
+- name: EXIMINFOREF
+  type: int
+  nullable: true
+  desc_tr: İthalat/ihracat dosyası referansı
+  desc_en: Import/export file reference
+  desc_source: curated
+- name: EXIMINFOPAR
+  type: float
+  nullable: true
+  desc_tr: Eximbank kredisi paritesi
+  desc_en: Eximbank loan parity
+  desc_source: curated
+- name: EXCREREF
+  type: int
+  nullable: true
+  desc_tr: İhracat kredisi referansı
+  desc_en: Export credit reference
+  desc_source: curated
+- name: CRCARDWZD
+  type: smallint
+  nullable: true
+- name: COMSTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Komisyon türü
+  desc_en: Commission type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Puan Komisyonu
+    en: Point Commission
+    source: community
+  - code: 2
+    tr: Hizmet Komisyonu
+    en: Service Commission
+    source: community
+- name: PROVISIONREF
+  type: int
+  nullable: true
+- name: TRANGRPLINENO
+  type: smallint
+  nullable: true
+  desc_tr: İşlem grubu satır numarası
+  desc_en: Transaction group line number
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: TRANGRPDATE
+  type: datetime
+  nullable: true
+  desc_tr: İşlem grubu tarihi
+  desc_en: Transaction group date
+  desc_source: curated
+- name: TRANGRPNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: İşlem grubu numarası
+  desc_en: Transaction group number
+  desc_source: curated
+- name: BANKREFNR
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka referans numarası
+  desc_en: Bank reference number
+  desc_source: community
+- name: CUSTOMDOCNR
+  type: varchar(17)
+  nullable: true
+- name: DABLNREF
+  type: int
+  nullable: true
+- name: TRANSREF
+  type: int
+  nullable: true
+- name: AFFECTCOLLATRL
+  type: smallint
+  nullable: true
+  desc_tr: Teminat riskini etkiler
+  desc_en: Affects collateral risk
+  desc_source: curated
+- name: COLLATROLLREF
+  type: int
+  nullable: true
+  desc_tr: Teminat bordrosu referansı
+  desc_en: Collateral slip reference
+  desc_source: curated
+- name: COLLATTRNREF
+  type: int
+  nullable: true
+  desc_tr: Teminat hareketi referansı
+  desc_en: Collateral transaction reference
+  desc_source: curated
+- name: COLLATCARDREF
+  type: int
+  nullable: true
+  desc_tr: Teminat kartı referansı
+  desc_en: Collateral card reference
+  desc_source: curated
+- name: GRPFIRMTRANS
+  type: smallint
+  nullable: true
+  desc_tr: Grup şirketleri arası işlem
+  desc_en: Intercompany (group company) transaction
+  desc_source: curated
+- name: AFFECTRISK
+  type: smallint
+  nullable: true
+  desc_tr: Riski etkiler
+  desc_en: Affects risk
+  desc_source: curated
+- name: BNCRSOURCE
+  type: smallint
+  nullable: true
+- name: BNCRREF
+  type: int
+  nullable: true
+  desc_tr: Banka kredisi referansı
+  desc_en: Bank loan reference
+  desc_source: curated
+- name: BNCRLNTYPE
+  type: smallint
+  nullable: true
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: CSTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Çek/senet hareketi referansı
+  desc_en: Cheque/promissory note transaction reference
+  desc_source: curated
+- name: REFLECTED
+  type: smallint
+  nullable: true
+  desc_tr: Yansıtıldı
+  desc_en: Reflected
+  desc_source: curated
+- name: REFLACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Yansıtma muhasebe fişi referansı
+  desc_en: Reflection accounting voucher reference
+  desc_source: curated
+- name: IBAN
+  type: varchar(51)
+  nullable: true
+  desc_tr: IBAN numarası
+  desc_en: IBAN
+  desc_source: curated
+- name: BANKBRANCHS
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka şubesi
+  desc_en: Bank branch
+  desc_source: curated
+- name: BANKACCOUNTS
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesap numarası
+  desc_en: Bank account number
+  desc_source: curated
+- name: COSTOWNER
+  type: smallint
+  nullable: true
+- name: COSTACCOUNT
+  type: varchar(25)
+  nullable: true
+  desc_tr: Masraf muhasebe hesabı kodu
+  desc_en: Expense GL account code
+  desc_source: curated
+- name: COSTACCREF
+  type: int
+  nullable: true
+  desc_tr: Masraf muhasebe hesabı referansı
+  desc_en: Expense GL account reference
+  desc_source: curated
+- name: COSTTOT
+  type: float
+  nullable: true
+  desc_tr: Masraf toplamı
+  desc_en: Expense total
+  desc_source: curated
+- name: BSMVTOT
+  type: float
+  nullable: true
+  desc_tr: BSMV tutarı
+  desc_en: BSMV amount
+  desc_source: curated
+- name: BNTRCOSTACCREF
+  type: int
+  nullable: true
+- name: BNTRCOSTCENREF
+  type: int
+  nullable: true
+- name: BNBSMVACCREF
+  type: int
+  nullable: true
+  desc_tr: BSMV muhasebe hesabı referansı
+  desc_en: BSMV GL account reference
+  desc_source: curated
+- name: BNBSMVCENREF
+  type: int
+  nullable: true
+  desc_tr: BSMV masraf merkezi referansı
+  desc_en: BSMV cost center reference
+  desc_source: curated
+- name: REPCOSTTOT
+  type: float
+  nullable: true
+  desc_tr: Masraf toplamı (raporlama dövizi)
+  desc_en: Expense total (reporting currency)
+  desc_source: curated
+- name: REPBSMVTOT
+  type: float
+  nullable: true
+  desc_tr: BSMV toplamı (raporlama dövizi)
+  desc_en: BSMV total (reporting currency)
+  desc_source: curated
+- name: TRCOSTTOT
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden masraf toplamı
+  desc_en: Total expenses in transaction currency
+  desc_source: curated
+- name: TRBSMVTOT
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden BSMV toplamı
+  desc_en: Total BSMV (banking and insurance transaction tax) in transaction currency
+  desc_source: curated
+- name: CLTRCURR
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi türü
+  desc_en: Account transaction currency
+  desc_source: curated
+- name: CLTRRATE
+  type: float
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi kuru
+  desc_en: Account transaction currency rate
+  desc_source: curated
+- name: CLTRNET
+  type: float
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi cinsinden net tutar
+  desc_en: Net amount in account transaction currency
+  desc_source: curated
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+- name: BNINTACCREF
+  type: int
+  nullable: true
+  desc_tr: Faiz muhasebe hesabı referansı
+  desc_en: Interest GL account reference
+  desc_source: curated
+- name: BNINTCENREF
+  type: int
+  nullable: true
+  desc_tr: Faiz masraf merkezi referansı
+  desc_en: Interest cost center reference
+  desc_source: curated
+- name: BNKKDFACCREF
+  type: int
+  nullable: true
+  desc_tr: KKDF muhasebe hesabı referansı
+  desc_en: KKDF GL account reference
+  desc_source: curated
+- name: BNKKDFCENREF
+  type: int
+  nullable: true
+  desc_tr: KKDF masraf merkezi referansı
+  desc_en: KKDF cost center reference
+  desc_source: curated
+- name: BNFINCOSTACCREF
+  type: int
+  nullable: true
+- name: BNFINCOSTCENREF
+  type: int
+  nullable: true
+- name: DBS
+  type: smallint
+  nullable: true
+- name: CLFLINEREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap hareketi referansı
+  desc_en: Account transaction reference
+  desc_source: curated
+  references:
+  - table: CLFLINE
+    field: LOGICALREF
+    source: db-verified
+- name: KKBLOCKEDREF
+  type: int
+  nullable: true
+- name: CLFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap fişi referansı
+  desc_en: Account voucher reference
+  desc_source: curated
+- name: CRELETTERREF
+  type: int
+  nullable: true
+  desc_tr: Akreditif referansı
+  desc_en: Letter of credit reference
+  desc_source: curated
+- name: OFFERREF
+  type: int
+  nullable: true
+  desc_tr: Teklif referansı
+  desc_en: Offer reference
+  desc_source: curated
+- name: BNTRANCOSTTOTINC
+  type: smallint
+  nullable: true
+- name: CRCARDFCREF
+  type: int
+  nullable: true
+- name: CCPAYTRREF
+  type: int
+  nullable: true
+- name: EMFLINEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi satırı referansı
+  desc_en: Accounting voucher line reference
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+- name: BNTRCOSTACCREF2
+  type: int
+  nullable: true
+- name: BNCRTRRATE
+  type: float
+  nullable: true
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: PROCESSACCREF
+  type: int
+  nullable: true
+- name: PROCESSCENREF
+  type: int
+  nullable: true
+- name: CUSTTITLE
+  type: varchar(201)
+  nullable: true
+  desc_tr: Unvan
+  desc_en: Title (counterparty name)
+  desc_source: curated
+- name: BNGPADDR
+  type: varchar(201)
+  nullable: true
+  desc_tr: Gider pusulası adresi
+  desc_en: Expense voucher address
+  desc_source: curated
+- name: BNGPPLATE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Gider pusulası plaka numarası
+  desc_en: Expense voucher plate number
+  desc_source: curated
+- name: BNGPTAXACCREF
+  type: int
+  nullable: true
+  desc_tr: Gider pusulası stopaj muhasebe hesabı referansı
+  desc_en: Expense voucher withholding tax GL account reference
+  desc_source: curated
+- name: BNGPTAXCENREF
+  type: int
+  nullable: true
+  desc_tr: Gider pusulası stopaj masraf merkezi referansı
+  desc_en: Expense voucher withholding tax cost center reference
+  desc_source: curated
+- name: BNGPFUNDACCREF
+  type: int
+  nullable: true
+  desc_tr: Gider pusulası fon payı muhasebe hesabı referansı
+  desc_en: Expense voucher fund share GL account reference
+  desc_source: curated
+- name: BNGPFUNDCENREF
+  type: int
+  nullable: true
+  desc_tr: Gider pusulası fon payı masraf merkezi referansı
+  desc_en: Expense voucher fund share cost center reference
+  desc_source: curated
+- name: BNGPOPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Gider pusulası malzeme/hizmet türü
+  desc_en: Expense voucher item/service type
+  desc_source: curated
+- name: BNGPINCOMETAXRAT
+  type: float
+  nullable: true
+  desc_tr: Gider pusulası stopaj oranı
+  desc_en: Expense voucher withholding tax rate
+  desc_source: curated
+- name: BNGPFUNDSHARERAT
+  type: float
+  nullable: true
+  desc_tr: Gider pusulası fon payı oranı
+  desc_en: Expense voucher fund share rate
+  desc_source: curated
+- name: TYPECODE
+  type: varchar(5)
+  nullable: true
+- name: FUNDQUANTITY
+  type: float
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: TIME_
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: PAYTYPE
+  type: smallint
+  nullable: true
+- name: PAYINFO
+  type: smallint
+  nullable: true
+- name: SPECODE2
+  type: varchar(41)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: BNCRLONGDACCREF
+  type: int
+  nullable: true
+- name: BNCRLONGDCENREF
+  type: int
+  nullable: true
+- name: BNINTFYACCREF
+  type: int
+  nullable: true
+- name: BNINTFYCENREF
+  type: int
+  nullable: true
+- name: BNBSMVFYACCREF
+  type: int
+  nullable: true
+- name: BNBSMVFYCENREF
+  type: int
+  nullable: true
+- name: BNKKDFFYACCREF
+  type: int
+  nullable: true
+- name: BNKKDFFYCENREF
+  type: int
+  nullable: true
+- name: BNEXPACCRFMACCREF
+  type: int
+  nullable: true
+- name: BNEXPACCRFMCENREF
+  type: int
+  nullable: true
+- name: BNEXPACCRFYACCREF
+  type: int
+  nullable: true
+- name: BNEXPACCRFYCENREF
+  type: int
+  nullable: true
+- name: VATFLAG
+  type: smallint
+  nullable: true
+- name: EXPBNACCREF
+  type: int
+  nullable: true
+- name: EXPBNCENREF
+  type: int
+  nullable: true
+- name: EXPBANKREF
+  type: int
+  nullable: true
+- name: EXPPARENTREF
+  type: int
+  nullable: true
+- name: COSTTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_BNFLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_BNFLINE_I10
+  unique: false
+  primary: false
+  keys:
+  - SOURCEFREF
+  - MODULENR
+  - LINENR
+- name: I021_06_BNFLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - TRCODE
+  - TRANNO
+  - LINENR
+- name: I021_06_BNFLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - DATE_
+  - TRCODE
+  - TRANNO
+- name: I021_06_BNFLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - BNACCREF
+  - DATE_
+  - MODULENR
+  - TRCODE
+- name: I021_06_BNFLINE_I5
+  unique: false
+  primary: false
+  keys:
+  - MODULENR
+  - SOURCEFREF
+- name: I021_06_BNFLINE_I6
+  unique: false
+  primary: false
+  keys:
+  - BANKREF
+  - DATE_
+  - MODULENR
+  - TRCODE
+- name: I021_06_BNFLINE_I7
+  unique: false
+  primary: false
+  keys:
+  - ACCFICHEREF
+- name: I021_06_BNFLINE_I8
+  unique: false
+  primary: false
+  keys:
+  - SOURCEFREF
+  - LINENR
+- name: I021_06_BNFLINE_I9
+  unique: false
+  primary: false
+  keys:
+  - BNTRACKINGNO
+- name: I021_06_BNFLINE_I98
+  unique: true
+  primary: false
+  keys:
+  - BNACCREF
+  - LOGICALREF
+  include:
+  - SOURCEFREF
+- name: I021_06_BNFLINE_I99
+  unique: true
+  primary: false
+  keys:
+  - TRANSTYPE
+  - CCPAYTRREF
+  - BANKPROCTYPE
+  - LOGICALREF
+  include:
+  - TRNET

@@ -1,0 +1,49 @@
+table: LG_XXX_YY_STFCEXTINF
+short: STFCEXTINF
+level: period
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STFCREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişleri referansı
+  desc_en: Item vouchers reference
+  desc_source: community
+- name: ARTDESGES
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticaret cinsi
+  desc_en: Business type
+  desc_source: community
+- name: VERKEHRSZ
+  type: varchar(17)
+  nullable: true
+  desc_tr: Verkehrszweign
+  desc_en: Verkehrszweign
+  desc_source: community
+- name: VERFAHREN
+  type: varchar(17)
+  nullable: true
+  desc_tr: Verfahren (Export-Import)
+  desc_en: Verfahren (Export-Import)
+  desc_source: community
+indexes:
+- name: I021_06_STFCEXTINF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_STFCEXTINF_I2
+  unique: true
+  primary: false
+  keys:
+  - STFCREF

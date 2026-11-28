@@ -1,0 +1,142 @@
+table: LG_XXX_YY_COLLATRLTRAN
+short: COLLATRLTRAN
+level: period
+desc_tr: Teminat hareketleri
+desc_en: Collateral transactions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: COLLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Teminat kartı referansı
+  desc_en: Collateral card reference
+  desc_source: curated
+- name: COLLROLLREF
+  type: int
+  nullable: true
+  desc_tr: Teminat bordrosu referansı
+  desc_en: Collateral slip reference
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+- name: PROCTYPE
+  type: smallint
+  nullable: true
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+- name: STATNO
+  type: smallint
+  nullable: true
+  desc_tr: Statü numarası
+  desc_en: Status number
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: ACCREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: COSTREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+- name: CRSACCREF
+  type: int
+  nullable: true
+- name: CRSCOSTREF
+  type: int
+  nullable: true
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_06_COLLATRLTRAN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_COLLATRLTRAN_I2
+  unique: false
+  primary: false
+  keys:
+  - COLLCARDREF
+  - STATNO
+- name: I021_06_COLLATRLTRAN_I3
+  unique: false
+  primary: false
+  keys:
+  - COLLROLLREF
+  - LINENO_
+- name: I021_06_COLLATRLTRAN_I4
+  unique: false
+  primary: false
+  keys:
+  - DATE_

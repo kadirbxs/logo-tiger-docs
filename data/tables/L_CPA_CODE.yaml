@@ -1,0 +1,51 @@
+table: L_CPA_CODE
+short: L_CPA_CODE
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: CODEEMPTY
+  type: smallint
+  nullable: true
+- name: SELECTABLE
+  type: smallint
+  nullable: true
+  desc_tr: Seçilebilir
+  desc_en: Selectable
+  desc_source: curated
+indexes:
+- name: CPA_CODE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CPA_CODE_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: CPA_CODE_I3
+  unique: false
+  primary: false
+  keys:
+  - LEVEL_

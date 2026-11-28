@@ -1,0 +1,92 @@
+table: LG_XXX_SUPPCRSETSUB
+short: SUPPCRSETSUB
+level: firm
+desc_tr: Tedarikçi değerlendirme kriter seti alt satırları
+desc_en: Supplier evaluation criteria set sub-lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SPEVALCRSETREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter seti referansı
+  desc_en: Supplier evaluation criteria set reference
+  desc_source: curated
+- name: SPEVALCRSETLNREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter seti satırı referansı
+  desc_en: Supplier evaluation criteria set line reference
+  desc_source: curated
+- name: SPEVALCRREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriteri referansı
+  desc_en: Supplier evaluation criterion reference
+  desc_source: curated
+- name: SPEVALCRLNREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriter satırı referansı
+  desc_en: Supplier evaluation criterion line reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: WEIGHT
+  type: float
+  nullable: true
+  desc_tr: Ağırlık
+  desc_en: Weight
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_SUPPCRSETSUB_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SUPPCRSETSUB_I2
+  unique: true
+  primary: false
+  keys:
+  - SPEVALCRSETLNREF
+  - SPEVALCRLNREF
+- name: I021_SUPPCRSETSUB_I3
+  unique: false
+  primary: false
+  keys:
+  - SPEVALCRSETLNREF
+  - LINENO_

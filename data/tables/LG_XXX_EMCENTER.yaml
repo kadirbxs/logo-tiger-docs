@@ -1,0 +1,195 @@
+table: LG_XXX_EMCENTER
+short: EMCENTER
+level: firm
+desc_tr: Masraf merkezleri
+desc_en: Cost centers
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Masraf merkezi kodu
+  desc_en: Cost center code
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(101)
+  nullable: true
+  desc_tr: Masraf merkezi adı
+  desc_en: Cost center name
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: UNITS
+  type: varchar(5)
+  nullable: true
+  desc_tr: Birim
+  desc_en: Unit
+  desc_source: community
+- name: ADDINFOREF
+  type: int
+  nullable: true
+  desc_tr: Ek bilgi referansı
+  desc_en: Additional info reference
+  desc_source: curated
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICALREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: SPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 4
+  desc_en: Special code 4
+  desc_source: curated
+- name: SPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 5
+  desc_en: Special code 5
+  desc_source: curated
+- name: SPECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: SPECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 3
+  desc_en: Special code 3
+  desc_source: curated
+indexes:
+- name: I021_EMCENTER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_EMCENTER_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_EMCENTER_I3
+  unique: false
+  primary: false
+  keys:
+  - DEFINITION_
+- name: I021_EMCENTER_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_EMCENTER_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - DEFINITION_

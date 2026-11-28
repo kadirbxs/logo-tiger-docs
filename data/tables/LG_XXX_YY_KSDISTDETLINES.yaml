@@ -1,0 +1,246 @@
+table: LG_XXX_YY_KSDISTDETLINES
+short: KSDISTDETLINES
+level: period
+desc_tr: Kasa hareketi dağıtım detay satırları
+desc_en: Cash transaction distribution detail lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Kasa referansı
+  desc_en: Cash register reference
+  desc_source: curated
+  references:
+  - table: L_KSCARD
+    field: LOGICALREF
+    source: community
+- name: CASHTRANSREF
+  type: int
+  nullable: true
+  desc_tr: Kasa hareketi referansı
+  desc_en: Cash transaction reference
+  desc_source: curated
+  references:
+  - table: L_KSLINES
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: CSDISTTEMPLINE
+  type: smallint
+  nullable: true
+  enum:
+  - code: 0
+    tr: Karşı hesap
+    en: . Offset Account
+    source: community
+  - code: 1
+    tr: Kasa
+    en: . Safe Deposit
+    source: community
+- name: ACCREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: DISTRATE
+  type: float
+  nullable: true
+  desc_tr: Dağıtım oranı
+  desc_en: Distribution rate
+  desc_source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+  enum:
+  - code: 11
+    tr: ',12 :Cari hesap,'
+    en: ',12 :AR/AP,'
+    source: community
+  - code: 21
+    tr: '-22: Banka'
+    en: '-22: Bank'
+    source: community
+  - code: 31
+    tr: '-39: Fatura,'
+    en: '-39: Invoice,'
+    source: community
+  - code: 61
+    tr: '-64 : Çek/Senet,'
+    en: '-64 : Check/P.Notes,'
+    source: community
+  - code: 71
+    tr: -74 Kasa
+    en: -74 Safe Deposit
+    source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: community
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: SIGN
+  type: smallint
+  nullable: true
+  desc_tr: Borç/Alacak işareti
+  desc_en: Debit / credit sign
+  desc_source: community
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: DISTTEMPLNTYP
+  type: smallint
+  nullable: true
+  desc_tr: Kasa muhasebe dağıtım satır tipi
+  desc_en: Cash register G/L distribution line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Kasa
+    en: Safe Deposit
+    source: community
+  - code: 2
+    tr: Hareket
+    en: Transaction
+    source: community
+  - code: 3
+    tr: KDV
+    en: VAT
+    source: community
+indexes:
+- name: I021_06_KSDISTDETLINES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_KSDISTDETLINES_I2
+  unique: false
+  primary: false
+  keys:
+  - CASHTRANSREF
+- name: I021_06_KSDISTDETLINES_I3
+  unique: false
+  primary: false
+  keys:
+  - CENTERREF
+  - DATE_
+  - SIGN
+- name: I021_06_KSDISTDETLINES_I4
+  unique: false
+  primary: false
+  keys:
+  - PROJECTREF
+  - DATE_
+  - SIGN

@@ -1,0 +1,109 @@
+table: LG_XXX_QCLVAL
+short: QCLVAL
+level: firm
+desc_tr: Kalite kontrol değerleri
+desc_en: Quality control values
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kalite kontrol değeri kodu
+  desc_en: Inspection value code
+  desc_source: community
+- name: NAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Kalite kontrol değeri açıklaması
+  desc_en: Inspection value description
+  desc_source: community
+- name: SETREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol seti referansı
+  desc_en: Inspection set reference
+  desc_source: community
+  references:
+  - table: L_QCSET
+    field: LOGICALREF
+    source: community
+- name: LINEREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol satırı referansı
+  desc_en: Inspection line reference
+  desc_source: community
+  references:
+  - table: L_QCSLINE
+    field: LOGICALREF
+    source: community
+- name: TARGETFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Hedef işareti
+  desc_en: Target flag
+  desc_source: community
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+indexes:
+- name: I021_QCLVAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_QCLVAL_I2
+  unique: false
+  primary: false
+  keys:
+  - CODE
+- name: I021_QCLVAL_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_QCLVAL_I4
+  unique: false
+  primary: false
+  keys:
+  - LINEREF
+  - TARGETFLAG
+  - LINENO_
+- name: I021_QCLVAL_I5
+  unique: false
+  primary: false
+  keys:
+  - SETREF
+  - TARGETFLAG
+  - LINENO_
+- name: I021_QCLVAL_I6
+  unique: false
+  primary: false
+  keys:
+  - SETREF
+  - LINEREF
+  - TARGETFLAG
+  - LINENO_
+- name: I021_QCLVAL_I7
+  unique: false
+  primary: false
+  keys:
+  - SETREF
+  - LINEREF
+  - CODE

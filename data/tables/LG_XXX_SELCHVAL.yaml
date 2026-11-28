@@ -1,0 +1,46 @@
+table: LG_XXX_SELCHVAL
+short: SELCHVAL
+level: firm
+desc_tr: Malzeme özellik atamasında seçilen değerler
+desc_en: Selected values of item characteristic assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CHARASGNREF
+  type: int
+  nullable: true
+  desc_tr: Özellik ataması referansı
+  desc_en: Characteristic assignment reference
+  desc_source: community
+  references:
+  - table: L_CHARASGN
+    field: LOGICALREF
+    source: community
+- name: CHARVALREF
+  type: int
+  nullable: true
+  desc_tr: Özellik değeri referansı
+  desc_en: Characteristic value reference
+  desc_source: community
+  references:
+  - table: L_CHARVAL
+    field: LOGICALREF
+    source: community
+indexes:
+- name: I021_SELCHVAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SELCHVAL_I2
+  unique: true
+  primary: false
+  keys:
+  - CHARASGNREF
+  - CHARVALREF

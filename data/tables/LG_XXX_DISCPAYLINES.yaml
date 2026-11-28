@@ -1,0 +1,82 @@
+table: LG_XXX_DISCPAYLINES
+short: DISCPAYLINES
+level: firm
+desc_tr: Ödeme planı satırı indirim oranları
+desc_en: Payment plan line discount rates
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: PAYLINEREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme satırı referansı
+  desc_en: Payment line reference
+  desc_source: curated
+  references:
+  - table: L_PAYLINES
+    field: LOGICALREF
+    source: community
+- name: DAY_
+  type: varchar(8)
+  nullable: true
+  desc_tr: Gün
+  desc_en: Day
+  desc_source: community
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: İndirim oranı
+  desc_en: Discount rate
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_DISCPAYLINES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISCPAYLINES_I2
+  unique: true
+  primary: false
+  keys:
+  - PAYLINEREF
+  - DAY_

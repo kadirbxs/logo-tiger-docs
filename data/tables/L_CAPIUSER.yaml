@@ -1,0 +1,963 @@
+table: L_CAPIUSER
+short: L_CAPIUSER
+level: system
+desc_tr: Kullanıcılar
+desc_en: Users
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: NAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı giriş adı
+  desc_en: User login name
+  desc_source: curated
+- name: KEY_
+  type: varchar(32)
+  nullable: true
+  desc_tr: Kullanıcı şifresi (şifrelenmiş)
+  desc_en: User password (encrypted)
+  desc_source: curated
+- name: GROUPS1
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 1
+  desc_en: Member user group number 1
+  desc_source: curated
+- name: GROUPS2
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 2
+  desc_en: Member user group number 2
+  desc_source: curated
+- name: GROUPS3
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 3
+  desc_en: Member user group number 3
+  desc_source: curated
+- name: GROUPS4
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 4
+  desc_en: Member user group number 4
+  desc_source: curated
+- name: GROUPS5
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 5
+  desc_en: Member user group number 5
+  desc_source: curated
+- name: GROUPS6
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 6
+  desc_en: Member user group number 6
+  desc_source: curated
+- name: GROUPS7
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 7
+  desc_en: Member user group number 7
+  desc_source: curated
+- name: GROUPS8
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 8
+  desc_en: Member user group number 8
+  desc_source: curated
+- name: GROUPS9
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 9
+  desc_en: Member user group number 9
+  desc_source: curated
+- name: GROUPS10
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 10
+  desc_en: Member user group number 10
+  desc_source: curated
+- name: GROUPS11
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 11
+  desc_en: Member user group number 11
+  desc_source: curated
+- name: GROUPS12
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 12
+  desc_en: Member user group number 12
+  desc_source: curated
+- name: GROUPS13
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 13
+  desc_en: Member user group number 13
+  desc_source: curated
+- name: GROUPS14
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 14
+  desc_en: Member user group number 14
+  desc_source: curated
+- name: GROUPS15
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 15
+  desc_en: Member user group number 15
+  desc_source: curated
+- name: GROUPS16
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 16
+  desc_en: Member user group number 16
+  desc_source: curated
+- name: GROUPS17
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 17
+  desc_en: Member user group number 17
+  desc_source: curated
+- name: GROUPS18
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 18
+  desc_en: Member user group number 18
+  desc_source: curated
+- name: GROUPS19
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 19
+  desc_en: Member user group number 19
+  desc_source: curated
+- name: GROUPS20
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 20
+  desc_en: Member user group number 20
+  desc_source: curated
+- name: GROUPS21
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 21
+  desc_en: Member user group number 21
+  desc_source: curated
+- name: GROUPS22
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 22
+  desc_en: Member user group number 22
+  desc_source: curated
+- name: GROUPS23
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 23
+  desc_en: Member user group number 23
+  desc_source: curated
+- name: GROUPS24
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 24
+  desc_en: Member user group number 24
+  desc_source: curated
+- name: GROUPS25
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 25
+  desc_en: Member user group number 25
+  desc_source: curated
+- name: GROUPS26
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 26
+  desc_en: Member user group number 26
+  desc_source: curated
+- name: GROUPS27
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 27
+  desc_en: Member user group number 27
+  desc_source: curated
+- name: GROUPS28
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 28
+  desc_en: Member user group number 28
+  desc_source: curated
+- name: GROUPS29
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 29
+  desc_en: Member user group number 29
+  desc_source: curated
+- name: GROUPS30
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 30
+  desc_en: Member user group number 30
+  desc_source: curated
+- name: GROUPS31
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 31
+  desc_en: Member user group number 31
+  desc_source: curated
+- name: GROUPS32
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 32
+  desc_en: Member user group number 32
+  desc_source: curated
+- name: GROUPS33
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 33
+  desc_en: Member user group number 33
+  desc_source: curated
+- name: GROUPS34
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 34
+  desc_en: Member user group number 34
+  desc_source: curated
+- name: GROUPS35
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 35
+  desc_en: Member user group number 35
+  desc_source: curated
+- name: GROUPS36
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 36
+  desc_en: Member user group number 36
+  desc_source: curated
+- name: GROUPS37
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 37
+  desc_en: Member user group number 37
+  desc_source: curated
+- name: GROUPS38
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 38
+  desc_en: Member user group number 38
+  desc_source: curated
+- name: GROUPS39
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 39
+  desc_en: Member user group number 39
+  desc_source: curated
+- name: GROUPS40
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 40
+  desc_en: Member user group number 40
+  desc_source: curated
+- name: GROUPS41
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 41
+  desc_en: Member user group number 41
+  desc_source: curated
+- name: GROUPS42
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 42
+  desc_en: Member user group number 42
+  desc_source: curated
+- name: GROUPS43
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 43
+  desc_en: Member user group number 43
+  desc_source: curated
+- name: GROUPS44
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 44
+  desc_en: Member user group number 44
+  desc_source: curated
+- name: GROUPS45
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 45
+  desc_en: Member user group number 45
+  desc_source: curated
+- name: GROUPS46
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 46
+  desc_en: Member user group number 46
+  desc_source: curated
+- name: GROUPS47
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 47
+  desc_en: Member user group number 47
+  desc_source: curated
+- name: GROUPS48
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 48
+  desc_en: Member user group number 48
+  desc_source: curated
+- name: GROUPS49
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 49
+  desc_en: Member user group number 49
+  desc_source: curated
+- name: GROUPS50
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 50
+  desc_en: Member user group number 50
+  desc_source: curated
+- name: GROUPS51
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 51
+  desc_en: Member user group number 51
+  desc_source: curated
+- name: GROUPS52
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 52
+  desc_en: Member user group number 52
+  desc_source: curated
+- name: GROUPS53
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 53
+  desc_en: Member user group number 53
+  desc_source: curated
+- name: GROUPS54
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 54
+  desc_en: Member user group number 54
+  desc_source: curated
+- name: GROUPS55
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 55
+  desc_en: Member user group number 55
+  desc_source: curated
+- name: GROUPS56
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 56
+  desc_en: Member user group number 56
+  desc_source: curated
+- name: GROUPS57
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 57
+  desc_en: Member user group number 57
+  desc_source: curated
+- name: GROUPS58
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 58
+  desc_en: Member user group number 58
+  desc_source: curated
+- name: GROUPS59
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 59
+  desc_en: Member user group number 59
+  desc_source: curated
+- name: GROUPS60
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 60
+  desc_en: Member user group number 60
+  desc_source: curated
+- name: GROUPS61
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 61
+  desc_en: Member user group number 61
+  desc_source: curated
+- name: GROUPS62
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 62
+  desc_en: Member user group number 62
+  desc_source: curated
+- name: GROUPS63
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 63
+  desc_en: Member user group number 63
+  desc_source: curated
+- name: GROUPS64
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 64
+  desc_en: Member user group number 64
+  desc_source: curated
+- name: GROUPS65
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 65
+  desc_en: Member user group number 65
+  desc_source: curated
+- name: GROUPS66
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 66
+  desc_en: Member user group number 66
+  desc_source: curated
+- name: GROUPS67
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 67
+  desc_en: Member user group number 67
+  desc_source: curated
+- name: GROUPS68
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 68
+  desc_en: Member user group number 68
+  desc_source: curated
+- name: GROUPS69
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 69
+  desc_en: Member user group number 69
+  desc_source: curated
+- name: GROUPS70
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 70
+  desc_en: Member user group number 70
+  desc_source: curated
+- name: GROUPS71
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 71
+  desc_en: Member user group number 71
+  desc_source: curated
+- name: GROUPS72
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 72
+  desc_en: Member user group number 72
+  desc_source: curated
+- name: GROUPS73
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 73
+  desc_en: Member user group number 73
+  desc_source: curated
+- name: GROUPS74
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 74
+  desc_en: Member user group number 74
+  desc_source: curated
+- name: GROUPS75
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 75
+  desc_en: Member user group number 75
+  desc_source: curated
+- name: GROUPS76
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 76
+  desc_en: Member user group number 76
+  desc_source: curated
+- name: GROUPS77
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 77
+  desc_en: Member user group number 77
+  desc_source: curated
+- name: GROUPS78
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 78
+  desc_en: Member user group number 78
+  desc_source: curated
+- name: GROUPS79
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 79
+  desc_en: Member user group number 79
+  desc_source: curated
+- name: GROUPS80
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 80
+  desc_en: Member user group number 80
+  desc_source: curated
+- name: GROUPS81
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 81
+  desc_en: Member user group number 81
+  desc_source: curated
+- name: GROUPS82
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 82
+  desc_en: Member user group number 82
+  desc_source: curated
+- name: GROUPS83
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 83
+  desc_en: Member user group number 83
+  desc_source: curated
+- name: GROUPS84
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 84
+  desc_en: Member user group number 84
+  desc_source: curated
+- name: GROUPS85
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 85
+  desc_en: Member user group number 85
+  desc_source: curated
+- name: GROUPS86
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 86
+  desc_en: Member user group number 86
+  desc_source: curated
+- name: GROUPS87
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 87
+  desc_en: Member user group number 87
+  desc_source: curated
+- name: GROUPS88
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 88
+  desc_en: Member user group number 88
+  desc_source: curated
+- name: GROUPS89
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 89
+  desc_en: Member user group number 89
+  desc_source: curated
+- name: GROUPS90
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 90
+  desc_en: Member user group number 90
+  desc_source: curated
+- name: GROUPS91
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 91
+  desc_en: Member user group number 91
+  desc_source: curated
+- name: GROUPS92
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 92
+  desc_en: Member user group number 92
+  desc_source: curated
+- name: GROUPS93
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 93
+  desc_en: Member user group number 93
+  desc_source: curated
+- name: GROUPS94
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 94
+  desc_en: Member user group number 94
+  desc_source: curated
+- name: GROUPS95
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 95
+  desc_en: Member user group number 95
+  desc_source: curated
+- name: GROUPS96
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 96
+  desc_en: Member user group number 96
+  desc_source: curated
+- name: GROUPS97
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 97
+  desc_en: Member user group number 97
+  desc_source: curated
+- name: GROUPS98
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 98
+  desc_en: Member user group number 98
+  desc_source: curated
+- name: GROUPS99
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 99
+  desc_en: Member user group number 99
+  desc_source: curated
+- name: GROUPS100
+  type: smallint
+  nullable: true
+  desc_tr: Üye olunan kullanıcı grubu numarası 100
+  desc_en: Member user group number 100
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: LANG
+  type: smallint
+  nullable: true
+  desc_tr: Dil
+  desc_en: Language
+  desc_source: curated
+- name: OPTIONS
+  type: smallint
+  nullable: true
+- name: BLOCKED
+  type: smallint
+  nullable: true
+  desc_tr: Engellenmiş
+  desc_en: Blocked
+  desc_source: curated
+- name: LOGFLAG
+  type: smallint
+  nullable: true
+- name: INTFRES
+  type: varchar(13)
+  nullable: true
+- name: EMAILA
+  type: varchar(51)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: DEFROLE
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan rol
+  desc_en: Default role
+  desc_source: curated
+- name: ROLES1
+  type: smallint
+  nullable: true
+  desc_tr: Rol 1
+  desc_en: Role 1
+  desc_source: curated
+- name: ROLES2
+  type: smallint
+  nullable: true
+  desc_tr: Rol 2
+  desc_en: Role 2
+  desc_source: curated
+- name: ROLES3
+  type: smallint
+  nullable: true
+  desc_tr: Rol 3
+  desc_en: Role 3
+  desc_source: curated
+- name: ROLES4
+  type: smallint
+  nullable: true
+  desc_tr: Rol 4
+  desc_en: Role 4
+  desc_source: curated
+- name: ROLES5
+  type: smallint
+  nullable: true
+  desc_tr: Rol 5
+  desc_en: Role 5
+  desc_source: curated
+- name: USEREXT
+  type: int
+  nullable: true
+- name: UNIFLOG
+  type: smallint
+  nullable: true
+- name: DMCONN
+  type: smallint
+  nullable: true
+- name: WEBCONN
+  type: smallint
+  nullable: true
+- name: EXTROLES1
+  type: smallint
+  nullable: true
+- name: EXTROLES2
+  type: smallint
+  nullable: true
+- name: EXTROLES3
+  type: smallint
+  nullable: true
+- name: EXTROLES4
+  type: smallint
+  nullable: true
+- name: EXTROLES5
+  type: smallint
+  nullable: true
+- name: SELLER
+  type: smallint
+  nullable: true
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: DIVNR
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPTNR
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: WHNR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: KEYCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Şifre değiştirme tarihi
+  desc_en: Password change date
+  desc_source: curated
+- name: DISABLED
+  type: smallint
+  nullable: true
+  desc_tr: Devre dışı
+  desc_en: Disabled
+  desc_source: curated
+- name: PRCLIMITGRP
+  type: smallint
+  nullable: true
+- name: BUDGETADMIN
+  type: smallint
+  nullable: true
+  desc_tr: Bütçe yöneticisi
+  desc_en: Budget administrator
+  desc_source: curated
+- name: PREVKEY1
+  type: varchar(32)
+  nullable: true
+  desc_tr: Önceki şifre 1
+  desc_en: Previous password 1
+  desc_source: curated
+- name: PREVKEY2
+  type: varchar(32)
+  nullable: true
+  desc_tr: Önceki şifre 2
+  desc_en: Previous password 2
+  desc_source: curated
+- name: FOCUSADMIN
+  type: smallint
+  nullable: true
+- name: BLOCKEDTHEME
+  type: smallint
+  nullable: true
+- name: FACTNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: ACTIVEDIRECTORYUSER
+  type: smallint
+  nullable: true
+  desc_tr: Active directory kullanıcısı
+  desc_en: Active directory user
+  desc_source: curated
+- name: ADUSERCANNOTMODIFY
+  type: smallint
+  nullable: true
+- name: SINGLESIGNON
+  type: smallint
+  nullable: true
+  desc_tr: Tek oturum açma (SSO) kullanılır
+  desc_en: Single sign-on enabled
+  desc_source: curated
+- name: WORKSPACE
+  type: smallint
+  nullable: true
+- name: LOCALCALDR
+  type: smallint
+  nullable: true
+- name: FORCERELOGIN
+  type: smallint
+  nullable: true
+  desc_tr: Yeniden oturum açmaya zorla
+  desc_en: Force re-login
+  desc_source: curated
+- name: FAILEDLOGINS
+  type: smallint
+  nullable: true
+  desc_tr: Başarısız giriş sayısı
+  desc_en: Failed login count
+  desc_source: curated
+- name: PHONENO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Telefon numarası
+  desc_en: Phone number
+  desc_source: curated
+- name: LOGINBLCKCNT
+  type: smallint
+  nullable: true
+- name: USERNAME
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: USERSURNAME
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kullanıcı soyadı
+  desc_en: User last name
+  desc_source: curated
+- name: MOBILSECURITYCODE
+  type: varchar(33)
+  nullable: true
+- name: FORCERELOGINMSG
+  type: varchar(255)
+  nullable: true
+  desc_tr: Yeniden oturum açma uyarı mesajı
+  desc_en: Force re-login message
+  desc_source: curated
+- name: DONTSHOWLOGOBIPAGE
+  type: smallint
+  nullable: true
+  desc_tr: Logo BI sayfasını gösterme
+  desc_en: Do not show the logo BI page
+  desc_source: curated
+- name: OBJECTFULLRIGHT
+  type: smallint
+  nullable: true
+- name: ONLYOBJECT
+  type: smallint
+  nullable: true
+- name: FAXUSEREMAIL
+  type: varchar(51)
+  nullable: true
+  desc_tr: Faks servisi kullanıcı e-posta adresi
+  desc_en: Fax service user e-mail address
+  desc_source: curated
+- name: KEY_MD5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı şifresinin MD5 özeti
+  desc_en: MD5 hash of the user password
+  desc_source: curated
+- name: FAXUSERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Faks servisi kullanıcı adı
+  desc_en: Fax service user name
+  desc_source: curated
+- name: FAXUSERKEY
+  type: varchar(32)
+  nullable: true
+  desc_tr: Faks servisi kullanıcı anahtarı
+  desc_en: Fax service user key
+  desc_source: curated
+- name: USERTYPE
+  type: smallint
+  nullable: true
+- name: ACCESSTYPE
+  type: smallint
+  nullable: true
+- name: USRPROJECTCODE
+  type: varchar(101)
+  nullable: true
+- name: KVKKUSER
+  type: smallint
+  nullable: true
+- name: PAYROLLUSERKEY
+  type: varchar(32)
+  nullable: true
+- name: PAYROLLUSERNAME
+  type: varchar(51)
+  nullable: true
+- name: SELLERADMIN
+  type: smallint
+  nullable: true
+- name: USEIDMUSER
+  type: smallint
+  nullable: true
+- name: IDMTRANSFERRED
+  type: smallint
+  nullable: true
+- name: IDMLOGINNAME
+  type: varchar(51)
+  nullable: true
+- name: LIMITADMIN
+  type: smallint
+  nullable: true
+- name: FLOWUSERNAME
+  type: varchar(51)
+  nullable: true
+- name: IDMUSERID
+  type: varchar(255)
+  nullable: true
+- name: B2BUSERNAME
+  type: varchar(51)
+  nullable: true
+indexes:
+- name: CAPIUSER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIUSER_I2
+  unique: true
+  primary: false
+  keys:
+  - NR
+- name: CAPIUSER_I3
+  unique: true
+  primary: false
+  keys:
+  - NAME

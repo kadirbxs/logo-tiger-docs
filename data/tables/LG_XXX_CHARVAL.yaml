@@ -1,0 +1,68 @@
+table: LG_XXX_CHARVAL
+short: CHARVAL
+level: firm
+desc_tr: Özellik değerleri
+desc_en: Characteristic values
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CHARCODEREF
+  type: int
+  nullable: true
+  desc_tr: Özellik kodu referansı
+  desc_en: Characteristic code reference
+  desc_source: community
+- name: VALNO
+  type: int
+  nullable: true
+  desc_tr: Değer numarası
+  desc_en: Value number
+  desc_source: community
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Değer kodu
+  desc_en: Value code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Değer açıklaması
+  desc_en: Value description
+  desc_source: community
+- name: NAME2
+  type: varchar(201)
+  nullable: true
+- name: PAYERID
+  type: varchar(37)
+  nullable: true
+indexes:
+- name: I021_CHARVAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CHARVAL_I2
+  unique: false
+  primary: false
+  keys:
+  - CHARCODEREF
+  - VALNO
+- name: I021_CHARVAL_I3
+  unique: true
+  primary: false
+  keys:
+  - CHARCODEREF
+  - CODE
+- name: I021_CHARVAL_I4
+  unique: false
+  primary: false
+  keys:
+  - CHARCODEREF
+  - NAME

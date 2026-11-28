@@ -1,0 +1,59 @@
+table: L_EBUSINESS
+short: L_EBUSINESS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FIRMNR
+  type: int
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: PROGID
+  type: int
+  nullable: true
+- name: PROGSERIALNR
+  type: int
+  nullable: true
+- name: PROFILESENDED
+  type: smallint
+  nullable: true
+- name: PROFILEACTIVE
+  type: smallint
+  nullable: true
+- name: COMPANYDEPLOYED
+  type: smallint
+  nullable: true
+- name: COMPANYACTIVE
+  type: smallint
+  nullable: true
+- name: TRYCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: Deneme sayısı
+  desc_en: Retry count
+  desc_source: curated
+- name: REMINDDATE
+  type: datetime
+  nullable: true
+- name: BLASTDATE
+  type: int
+  nullable: true
+- name: BWEEKCOUNT
+  type: smallint
+  nullable: true
+indexes:
+- name: EBUSINESS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

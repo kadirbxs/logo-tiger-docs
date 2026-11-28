@@ -1,0 +1,89 @@
+table: LG_XXX_FORECASTLINE
+short: FORECASTLINE
+level: firm
+desc_tr: Talep tahmini satırları
+desc_en: Demand forecast lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: HEADREF
+  type: int
+  nullable: true
+  desc_tr: Tahmin başlığı referansı
+  desc_en: Forecast header reference
+  desc_source: curated
+- name: PERIODNO
+  type: smallint
+  nullable: true
+  desc_tr: Periyot numarası
+  desc_en: Period number
+  desc_source: curated
+- name: PERIODCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: Periyot sayısı
+  desc_en: Number of periods
+  desc_source: curated
+- name: GROUPCODE1
+  type: varchar(25)
+  nullable: true
+- name: GROUPCODE2
+  type: varchar(51)
+  nullable: true
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: UOMSTR
+  type: varchar(12)
+  nullable: true
+- name: PREVAMOUNT
+  type: float
+  nullable: true
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: CASTAMOUNT
+  type: float
+  nullable: true
+- name: ERRVAL
+  type: float
+  nullable: true
+  desc_tr: Hata değeri
+  desc_en: Error value
+  desc_source: curated
+- name: METHODNO
+  type: smallint
+  nullable: true
+  desc_tr: Tahmin yöntemi numarası
+  desc_en: Forecasting method number
+  desc_source: curated
+indexes:
+- name: I021_FORECASTLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

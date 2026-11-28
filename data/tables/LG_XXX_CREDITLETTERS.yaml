@@ -1,0 +1,374 @@
+table: LG_XXX_CREDITLETTERS
+short: CREDITLETTERS
+level: firm
+desc_tr: Akreditifler
+desc_en: Letters of credit
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: LETTERNR
+  type: varchar(33)
+  nullable: true
+  desc_tr: Akreditif numarası
+  desc_en: Letter of credit number
+  desc_source: curated
+- name: ISSUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Düzenleme tarihi
+  desc_en: Issue date
+  desc_source: curated
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: DOCDELIVERYDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge teslim tarihi
+  desc_en: Document delivery date
+  desc_source: curated
+- name: POLICYDUE
+  type: datetime
+  nullable: true
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: EXPLAIN
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: EXIMFICHEREF
+  type: int
+  nullable: true
+- name: CURRENCYTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: CURRENCYRATE
+  type: float
+  nullable: true
+  desc_tr: Kur
+  desc_en: Exchange rate
+  desc_source: curated
+- name: CURRTOTAL
+  type: float
+  nullable: true
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: curated
+- name: SENDLTDFLAG
+  type: smallint
+  nullable: true
+- name: TRANSFERFLAG
+  type: smallint
+  nullable: true
+- name: RETURNFLAG
+  type: smallint
+  nullable: true
+- name: CONFIRMFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Teyitli
+  desc_en: Confirmed
+  desc_source: curated
+- name: INSURANCERANGE
+  type: smallint
+  nullable: true
+- name: USAGETYPE
+  type: smallint
+  nullable: true
+- name: BANKREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: REFERENCENR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Referans numarası
+  desc_en: Reference number
+  desc_source: curated
+- name: INFOBANKNAME
+  type: varchar(51)
+  nullable: true
+- name: INFOBANKADDR1
+  type: varchar(51)
+  nullable: true
+- name: INFOBANKADDR2
+  type: varchar(51)
+  nullable: true
+- name: CONFBANKNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Teyit bankası adı
+  desc_en: Confirming bank name
+  desc_source: curated
+- name: CONFBANKADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Teyit bankası adresi 1
+  desc_en: Confirming bank address 1
+  desc_source: curated
+- name: CONFBANKADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Teyit bankası adresi 2
+  desc_en: Confirming bank address 2
+  desc_source: curated
+- name: PAYMENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme türü
+  desc_en: Payment type
+  desc_source: curated
+- name: RAMSBANKNAME
+  type: varchar(51)
+  nullable: true
+- name: RAMSBANKADDR1
+  type: varchar(51)
+  nullable: true
+- name: RAMSBANKADDR2
+  type: varchar(51)
+  nullable: true
+- name: EXPINFLAG
+  type: smallint
+  nullable: true
+- name: EXPOUTFLAG
+  type: smallint
+  nullable: true
+- name: INFOBANKCOMMFLAG
+  type: smallint
+  nullable: true
+- name: COMMASTBANK
+  type: float
+  nullable: true
+- name: COMINFOBANK
+  type: float
+  nullable: true
+- name: DELIVERYPLACE
+  type: varchar(51)
+  nullable: true
+  desc_tr: Teslim yeri
+  desc_en: Delivery place
+  desc_source: curated
+- name: DELIVERYDATE
+  type: datetime
+  nullable: true
+  desc_tr: Teslim tarihi
+  desc_en: Delivery date
+  desc_source: curated
+- name: DELIVERYADDR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Teslim adresi
+  desc_en: Delivery address
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CREDITREF
+  type: int
+  nullable: true
+- name: CREDITTOTAL
+  type: float
+  nullable: true
+- name: CREDITCRATE
+  type: float
+  nullable: true
+- name: FRGTYPCOD
+  type: varchar(13)
+  nullable: true
+  desc_tr: Taşıma türü kodu
+  desc_en: Transport type code
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: REVOLVING
+  type: smallint
+  nullable: true
+  desc_tr: Rotatif akreditif
+  desc_en: Revolving letter of credit
+  desc_source: curated
+- name: BACKTOBACK
+  type: smallint
+  nullable: true
+  desc_tr: Back-to-back akreditif
+  desc_en: Back-to-back letter of credit
+  desc_source: curated
+- name: STANDBY
+  type: smallint
+  nullable: true
+- name: REDCLAUSE
+  type: smallint
+  nullable: true
+  desc_tr: Kırmızı şartlı akreditif
+  desc_en: Red clause letter of credit
+  desc_source: curated
+- name: GREENCLAUSE
+  type: smallint
+  nullable: true
+  desc_tr: Yeşil şartlı (green clause)
+  desc_en: Green clause
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: INSTALLDATE
+  type: datetime
+  nullable: true
+- name: LASTINSTALLDATE
+  type: datetime
+  nullable: true
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+indexes:
+- name: I021_CREDITLETTERS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CREDITLETTERS_I2
+  unique: true
+  primary: false
+  keys:
+  - TYP
+  - LETTERNR

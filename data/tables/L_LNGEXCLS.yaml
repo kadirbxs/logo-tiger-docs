@@ -1,0 +1,73 @@
+table: L_LNGEXCLS
+short: L_LNGEXCLS
+level: system
+desc_tr: Sistem kayıt alanlarının dil karşılıkları
+desc_en: System field translations per language
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCID
+  type: int
+  nullable: true
+- name: DOCREF
+  type: int
+  nullable: true
+  desc_tr: Belge referansı
+  desc_en: Document reference
+  desc_source: curated
+- name: FIELDID
+  type: int
+  nullable: true
+  desc_tr: Alan numarası
+  desc_en: Field ID
+  desc_source: curated
+- name: LANGID
+  type: smallint
+  nullable: true
+  desc_tr: Dil
+  desc_en: Language
+  desc_source: curated
+- name: FIELDCONT
+  type: varchar(256)
+  nullable: true
+  desc_tr: Alanın çevrilmiş içeriği
+  desc_en: Translated field content
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: LNGEXCLS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: LNGEXCLS_I2
+  unique: true
+  primary: false
+  keys:
+  - DOCID
+  - DOCREF
+  - FIELDID
+  - LANGID

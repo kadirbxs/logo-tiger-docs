@@ -1,0 +1,186 @@
+table: LG_XXX_OPRTREQ
+short: OPRTREQ
+level: firm
+desc_tr: Operasyon gereksinimleri
+desc_en: Operation requirements
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: GROUP_
+  type: smallint
+  nullable: true
+  desc_tr: İş istasyonu grup kodu
+  desc_en: Workstation group code
+  desc_source: community
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+  references:
+  - table: L_WORKSTAT
+    field: LOGICALREF
+    source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: FIXEDSETUPTIME
+  type: int
+  nullable: true
+  desc_tr: Kurulum zamanı
+  desc_en: Fixed setup duration
+  desc_source: community
+- name: BATCHQUANTITY
+  type: float
+  nullable: true
+  desc_tr: İşlem partisi
+  desc_en: Operation batch
+  desc_source: community
+- name: RUNTIME
+  type: int
+  nullable: true
+  desc_tr: İşlem süresi
+  desc_en: Operation duration
+  desc_source: community
+- name: TRANSBATCHQTY
+  type: float
+  nullable: true
+  desc_tr: Taşıma partisi
+  desc_en: Transport batch
+  desc_source: community
+- name: TRANSBATCHTIME
+  type: int
+  nullable: true
+  desc_tr: Taşıma süresi
+  desc_en: Transport duration
+  desc_source: community
+- name: INSPTIME
+  type: int
+  nullable: true
+  desc_tr: Kontrol zamanı
+  desc_en: Control time
+  desc_source: community
+- name: QUETIME
+  type: int
+  nullable: true
+  desc_tr: Kuyruk süresi
+  desc_en: Duration in queue
+  desc_source: community
+- name: HEADTIME
+  type: int
+  nullable: true
+  desc_tr: Operasyon öncesi bekleme süresi
+  desc_en: Waiting duration before operation
+  desc_source: community
+- name: TAILTIME
+  type: int
+  nullable: true
+  desc_tr: Operasyon sonrası bekleme süresi
+  desc_en: Waiting duration after operation
+  desc_source: community
+- name: USAGEPER
+  type: float
+  nullable: true
+  desc_tr: Aktif çalışan
+  desc_en: Personnel in use
+  desc_source: community
+- name: EFFICIENCY
+  type: float
+  nullable: true
+  desc_tr: Verimlilik
+  desc_en: Efficiency
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: MINAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Asgari miktar
+  desc_en: Minimum quantity
+  desc_source: community
+- name: MAXAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Azami miktar
+  desc_en: Maximum quantity
+  desc_source: community
+- name: CONDITION
+  type: varchar(251)
+  nullable: true
+  desc_tr: Koşul
+  desc_en: Condition
+  desc_source: curated
+- name: LINEUPDELAY
+  type: float
+  nullable: true
+- name: DELAYUNIT
+  type: smallint
+  nullable: true
+- name: OCCSLICEUSAGE
+  type: smallint
+  nullable: true
+- name: OCCSLICETIME
+  type: int
+  nullable: true
+- name: WAITBATCHQTY
+  type: float
+  nullable: true
+- name: WAITBATCHTIME
+  type: int
+  nullable: true
+indexes:
+- name: I021_OPRTREQ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OPRTREQ_I2
+  unique: false
+  primary: false
+  keys:
+  - OPERATIONREF
+  - PRIORITY
+  - LINENO_
+- name: I021_OPRTREQ_I3
+  unique: true
+  primary: false
+  keys:
+  - OPERATIONREF
+  - GROUP_
+  - WSREF
+  - LOGICALREF
+- name: I021_OPRTREQ_I4
+  unique: false
+  primary: false
+  keys:
+  - FIXEDSETUPTIME

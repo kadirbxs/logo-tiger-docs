@@ -1,0 +1,2288 @@
+table: LG_XXX_CLCARD
+short: CLCARD
+level: firm
+desc_tr: Cari hesap kartları
+desc_en: Customer/vendor account cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap kart türü
+  desc_en: Account receivable / payable card type
+  desc_source: community
+- name: CODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Cari hesap kodu
+  desc_en: Account receivable / payable code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(201)
+  nullable: true
+  desc_tr: Cari hesap unvanı
+  desc_en: Account title
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: ADDR1
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 1
+  desc_en: Address line 1
+  desc_source: curated
+- name: ADDR2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adres satırı 2
+  desc_en: Address line 2
+  desc_source: curated
+- name: CITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Şehir açıklaması
+  desc_en: City description
+  desc_source: community
+- name: COUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Ülke açıklaması
+  desc_en: Country description
+  desc_source: community
+- name: POSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Posta kodu
+  desc_en: Zip code
+  desc_source: community
+- name: TELNRS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 1
+  desc_en: Phone number 1
+  desc_source: community
+- name: TELNRS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Telefon numarası 2
+  desc_en: Phone number 2
+  desc_source: community
+- name: FAXNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Faks numarası
+  desc_en: Fax number
+  desc_source: community
+- name: TAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: community
+- name: TAXOFFICE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Vergi dairesi
+  desc_en: Tax office
+  desc_source: community
+- name: INCHARGE
+  type: varchar(41)
+  nullable: true
+  desc_tr: İlgili kişi
+  desc_en: Contact person
+  desc_source: curated
+- name: DISCRATE
+  type: float
+  nullable: true
+  desc_tr: İndirim oranı
+  desc_en: Discount rate
+  desc_source: curated
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: PAYMENTREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: EMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Posta adresi
+  desc_en: E-Mail address
+  desc_source: community
+- name: WEBADDR
+  type: varchar(101)
+  nullable: true
+  desc_tr: WEB adresi
+  desc_en: WEB address
+  desc_source: community
+- name: WARNMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: İhtar metodu
+  desc_en: Reminder method
+  desc_source: community
+- name: WARNEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi (ihtar)
+  desc_en: E-mail address for reminders
+  desc_source: curated
+- name: WARNFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Faks numarası (ihtar)
+  desc_en: Fax number for reminders
+  desc_source: curated
+- name: CLANGUAGE
+  type: smallint
+  nullable: true
+  desc_tr: Dil
+  desc_en: Language
+  desc_source: community
+- name: VATNR
+  type: varchar(33)
+  nullable: true
+  desc_tr: KDV numarası
+  desc_en: VAT number
+  desc_source: community
+- name: BLOCKED
+  type: smallint
+  nullable: true
+  desc_tr: Engellenmiş
+  desc_en: Blocked
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Evet
+    en: 'Yes'
+    source: community
+  - code: 1
+    tr: Hayır
+    en: 'No'
+    source: community
+- name: BANKBRANCHS1
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 1
+  desc_en: Bank branch number 1
+  desc_source: community
+- name: BANKBRANCHS2
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 2
+  desc_en: Bank branch number 2
+  desc_source: community
+- name: BANKBRANCHS3
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 3
+  desc_en: Bank branch number 3
+  desc_source: community
+- name: BANKBRANCHS4
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 4
+  desc_en: Bank branch number 4
+  desc_source: community
+- name: BANKBRANCHS5
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 5
+  desc_en: Bank branch number 5
+  desc_source: community
+- name: BANKBRANCHS6
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 6
+  desc_en: Bank branch number 6
+  desc_source: community
+- name: BANKBRANCHS7
+  type: varchar(17)
+  nullable: true
+  desc_tr: Banka şubesi numarası 7
+  desc_en: Bank branch number 7
+  desc_source: community
+- name: BANKACCOUNTS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 1
+  desc_en: Bank account number 1
+  desc_source: community
+- name: BANKACCOUNTS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 2
+  desc_en: Bank account number 2
+  desc_source: community
+- name: BANKACCOUNTS3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 3
+  desc_en: Bank account number 3
+  desc_source: community
+- name: BANKACCOUNTS4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 4
+  desc_en: Bank account number 4
+  desc_source: community
+- name: BANKACCOUNTS5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 5
+  desc_en: Bank account number 5
+  desc_source: community
+- name: BANKACCOUNTS6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 6
+  desc_en: Bank account number 6
+  desc_source: community
+- name: BANKACCOUNTS7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası 7
+  desc_en: Bank account number 7
+  desc_source: community
+- name: DELIVERYMETHOD
+  type: varchar(13)
+  nullable: true
+  desc_tr: Teslimat şekli
+  desc_en: Delivery type
+  desc_source: community
+- name: DELIVERYFIRM
+  type: varchar(13)
+  nullable: true
+  desc_tr: Taşıyıcı
+  desc_en: Shipment agent
+  desc_source: community
+- name: CCURRENCY
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: EDINO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Veri aktarım no
+  desc_en: Data interchange ID
+  desc_source: community
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: PAYMENTPROC
+  type: smallint
+  nullable: true
+  desc_tr: Borç izleme yöntemi
+  desc_en: Debit tracking method
+  desc_source: curated
+- name: CRATEDIFFPROC
+  type: smallint
+  nullable: true
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: PPGROUPCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ödeme planı grup kodu
+  desc_en: Payment plan group code
+  desc_source: curated
+- name: PPGROUPREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı grup referansı
+  desc_en: Payment plan group reference
+  desc_source: curated
+  references:
+  - table: L_PAYPLANS
+    field: PPGROUPREF
+    source: community
+- name: TAXOFFCODE
+  type: varchar(31)
+  nullable: true
+  desc_tr: Vergi dairesi kodu
+  desc_en: Tax office code
+  desc_source: community
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: community
+- name: TOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: İlçe açıklaması
+  desc_en: Town description
+  desc_source: community
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: community
+- name: DISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Semt açıklaması
+  desc_en: District description
+  desc_source: community
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: community
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: community
+- name: ORDSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş formu gönderim metodu
+  desc_en: Order form sending method
+  desc_source: community
+- name: ORDSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Sipariş formu gönderimi (e-mail adresi)
+  desc_en: Order form sending E-Mail address
+  desc_source: community
+- name: ORDSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Sipariş formu gönderimi (faks numarası)
+  desc_en: Order form sending fax number
+  desc_source: community
+- name: DSPSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye form gönderimi metodu
+  desc_en: Receipt/Dispatch form sending method
+  desc_source: community
+- name: DSPSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: İrsaliye form gönderimi (e-mail adresi)
+  desc_en: Receipt/Dispatch form sending E-Mail address
+  desc_source: community
+- name: DSPSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: İrsaliye formu gönderim faks numarası
+  desc_en: Fax number for sending dispatch note forms
+  desc_source: curated
+- name: INVSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: Fatura gönderim metodu
+  desc_en: Invoice form sending method
+  desc_source: community
+- name: INVSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Fatura formu gönderimi (e-posta adresi)
+  desc_en: Invoice form sending e-mail address
+  desc_source: curated
+- name: INVSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Fatura formu gönderimi (faks numarası)
+  desc_en: Invoice form sending fax number
+  desc_source: curated
+- name: SUBSCRIBERSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Abone durumu
+  desc_en: Subscriber status
+  desc_source: community
+- name: SUBSCRIBEREXT
+  type: varchar(17)
+  nullable: true
+  desc_tr: Abone ek bilgi
+  desc_en: Subscriber additional info
+  desc_source: community
+- name: AUTOPAIDBANK
+  type: varchar(25)
+  nullable: true
+  desc_tr: Otomatik ödeme banka kodu
+  desc_en: Autopayment bank code
+  desc_source: community
+- name: PAYMENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ödeme türü
+  desc_en: Payment type
+  desc_source: community
+- name: LASTSENDREMLEV
+  type: int
+  nullable: true
+  desc_tr: Son gönderilen ihtar seviyesi
+  desc_en: Last sent reminder level
+  desc_source: curated
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: ORDSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş formu gönderim formatı
+  desc_en: Order form sending format
+  desc_source: community
+- name: DSPSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye formu gönderim formatı
+  desc_en: Dispatch form sending format
+  desc_source: community
+- name: INVSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: Fatura gönderim formatı
+  desc_en: Invoice form sending format
+  desc_source: community
+- name: REMSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: İhtar formu gönderim formatı
+  desc_en: Reminder form sending format
+  desc_source: community
+- name: STORECREDITCARDNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Mağaza kredi kartı numarası
+  desc_en: Store credit card number
+  desc_source: curated
+- name: CLORDFREQ
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş sıklığı (gün)
+  desc_en: Order frequency (day)
+  desc_source: community
+- name: ORDDAY
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş günleri
+  desc_en: Days of orders
+  desc_source: community
+- name: LOGOID
+  type: varchar(25)
+  nullable: true
+  desc_tr: Logo ID
+  desc_en: Logo ID
+  desc_source: community
+- name: LIDCONFIRMED
+  type: smallint
+  nullable: true
+  desc_tr: Logo ID onaylı
+  desc_en: Logo ID confirmed
+  desc_source: curated
+- name: EXPREGNO
+  type: varchar(25)
+  nullable: true
+  desc_tr: İhracatçı birliği kayıt numarası
+  desc_en: Exporters' association registration number
+  desc_source: curated
+- name: EXPDOCNO
+  type: varchar(33)
+  nullable: true
+  desc_tr: İhracat belge numarası
+  desc_en: Export document number
+  desc_source: community
+- name: EXPBUSTYPREF
+  type: int
+  nullable: true
+  desc_tr: İhracat liman izni
+  desc_en: Permition port reference
+  desc_source: community
+  references:
+  - table: L_PERMFILE
+    field: LOGICALREF
+    source: community
+- name: INVPRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Fatura basım sayısı
+  desc_en: Invoice printing count
+  desc_source: community
+- name: PIECEORDINFLICT
+  type: smallint
+  nullable: true
+  desc_tr: Parçalı sipariş teslimatı
+  desc_en: Partial order delivery
+  desc_source: curated
+- name: COLLECTINVOICING
+  type: smallint
+  nullable: true
+  desc_tr: Toplu faturalama
+  desc_en: Batch billing
+  desc_source: community
+- name: EBUSDATASENDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: E-iş veri gönderim türü
+  desc_en: E-business data sending type
+  desc_source: curated
+- name: INISTATUSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Banka fişi ve satış faturaları için öndeğer
+  desc_en: Default for bank slip and sales invoices
+  desc_source: community
+- name: SLSORDERSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: LDX ile gelen satış siparişlerinin aktarılacağı statü
+  desc_en: Status assigned to sales orders imported via LDX
+  desc_source: curated
+- name: SLSORDERPRICE
+  type: smallint
+  nullable: true
+- name: LTRSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: Mektup gönderim metodu
+  desc_en: Letter sending method
+  desc_source: curated
+- name: LTRSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Mektup gönderimi (e-posta adresi)
+  desc_en: Letter sending e-mail address
+  desc_source: curated
+- name: LTRSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Mektup gönderimi (faks numarası)
+  desc_en: Letter sending fax number
+  desc_source: curated
+- name: LTRSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: Mektup gönderim formatı
+  desc_en: Letter sending format
+  desc_source: curated
+- name: IMAGEINC
+  type: smallint
+  nullable: true
+  desc_tr: Resim eklenmiş
+  desc_en: Has picture
+  desc_source: curated
+- name: CELLPHONE
+  type: varchar(18)
+  nullable: true
+  desc_tr: Cep telefonu
+  desc_en: Mobile phone
+  desc_source: curated
+- name: SAMEITEMCODEUSE
+  type: smallint
+  nullable: true
+  desc_tr: Aynı malzeme kodları kullanılacak
+  desc_en: Use same material codes
+  desc_source: community
+- name: STATECODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Eyalet kodu
+  desc_en: State code
+  desc_source: community
+- name: STATENAME
+  type: varchar(41)
+  nullable: true
+  desc_tr: Eyalet adı
+  desc_en: State name
+  desc_source: curated
+- name: WFLOWCRDREF
+  type: int
+  nullable: true
+  desc_tr: İş akış kartı referansı
+  desc_en: Workflow card reference
+  desc_source: curated
+  references:
+  - table: L_WFTASK
+    field: LOGICALREF
+    source: community
+- name: PARENTCLREF
+  type: int
+  nullable: true
+  desc_tr: Ana cari hesap referansı
+  desc_en: Parent account reference
+  desc_source: curated
+- name: LOWLEVELCODES1
+  type: int
+  nullable: true
+- name: LOWLEVELCODES2
+  type: int
+  nullable: true
+- name: LOWLEVELCODES3
+  type: int
+  nullable: true
+- name: LOWLEVELCODES4
+  type: int
+  nullable: true
+- name: LOWLEVELCODES5
+  type: int
+  nullable: true
+- name: LOWLEVELCODES6
+  type: int
+  nullable: true
+- name: LOWLEVELCODES7
+  type: int
+  nullable: true
+- name: LOWLEVELCODES8
+  type: int
+  nullable: true
+- name: LOWLEVELCODES9
+  type: int
+  nullable: true
+- name: LOWLEVELCODES10
+  type: int
+  nullable: true
+- name: TELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 1
+  desc_en: Phone area code 1
+  desc_source: curated
+- name: TELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 2
+  desc_en: Phone area code 2
+  desc_source: curated
+- name: FAXCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Faks alan kodu
+  desc_en: Fax area code
+  desc_source: curated
+- name: PURCHBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Satınalmada kullanılır
+  desc_en: Used in purchasing
+  desc_source: curated
+- name: SALESBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Satış ve dağıtımda kullanılır
+  desc_en: Used in sales and distribution
+  desc_source: curated
+- name: IMPBRWS
+  type: smallint
+  nullable: true
+  desc_tr: İthalatta kullanılır
+  desc_en: Used in import
+  desc_source: curated
+- name: EXPBRWS
+  type: smallint
+  nullable: true
+  desc_tr: İhracatta kullanılır
+  desc_en: Used in export
+  desc_source: curated
+- name: FINBRWS
+  type: smallint
+  nullable: true
+  desc_tr: Finansta kullanılır
+  desc_en: Used in finance
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: ADDTOREFLIST
+  type: smallint
+  nullable: true
+- name: TEXTREFTR
+  type: smallint
+  nullable: true
+- name: TEXTREFEN
+  type: smallint
+  nullable: true
+- name: ARPQUOTEINC
+  type: smallint
+  nullable: true
+- name: CLCRM
+  type: smallint
+  nullable: true
+- name: GRPFIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Grup şirketi firma numarası
+  desc_en: Group company firm number
+  desc_source: curated
+- name: CONSCODEREF
+  type: int
+  nullable: true
+- name: SPECODE2
+  type: varchar(100)
+  nullable: true
+  desc_tr: Özel kod 2
+  desc_en: Special code 2
+  desc_source: curated
+- name: SPECODE3
+  type: varchar(100)
+  nullable: true
+  desc_tr: Özel kod 3
+  desc_en: Special code 3
+  desc_source: curated
+- name: SPECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 4
+  desc_en: Special code 4
+  desc_source: curated
+- name: SPECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod 5
+  desc_en: Special code 5
+  desc_source: curated
+- name: OFFSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: Teklif formu gönderim yöntemi
+  desc_en: Offer form sending method
+  desc_source: curated
+- name: OFFSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Teklif formu gönderimi e-posta adresi
+  desc_en: Offer form sending e-mail address
+  desc_source: curated
+- name: OFFSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Teklif formu gönderimi faks numarası
+  desc_en: Offer form sending fax number
+  desc_source: curated
+- name: OFFSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: Teklif formu gönderim formatı
+  desc_en: Offer form sending format
+  desc_source: curated
+- name: EBANKNO
+  type: smallint
+  nullable: true
+- name: LOANGRPCTRL
+  type: smallint
+  nullable: true
+- name: BANKNAMES1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 1
+  desc_en: Bank name 1
+  desc_source: curated
+- name: BANKNAMES2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 2
+  desc_en: Bank name 2
+  desc_source: curated
+- name: BANKNAMES3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 3
+  desc_en: Bank name 3
+  desc_source: curated
+- name: BANKNAMES4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 4
+  desc_en: Bank name 4
+  desc_source: curated
+- name: BANKNAMES5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 5
+  desc_en: Bank name 5
+  desc_source: curated
+- name: BANKNAMES6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 6
+  desc_en: Bank name 6
+  desc_source: curated
+- name: BANKNAMES7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka adı 7
+  desc_en: Bank name 7
+  desc_source: curated
+- name: LDXFIRMNR
+  type: smallint
+  nullable: true
+- name: MAPID
+  type: varchar(33)
+  nullable: true
+- name: LONGITUDE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Boylam
+  desc_en: Longitude
+  desc_source: curated
+- name: LATITUTE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Enlem
+  desc_en: Latitude
+  desc_source: curated
+- name: CITYID
+  type: varchar(9)
+  nullable: true
+- name: TOWNID
+  type: varchar(18)
+  nullable: true
+- name: BANKIBANS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 1
+  desc_en: Bank account IBAN 1
+  desc_source: curated
+- name: BANKIBANS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 2
+  desc_en: Bank account IBAN 2
+  desc_source: curated
+- name: BANKIBANS3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 3
+  desc_en: Bank account IBAN 3
+  desc_source: curated
+- name: BANKIBANS4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 4
+  desc_en: Bank account IBAN 4
+  desc_source: curated
+- name: BANKIBANS5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 5
+  desc_en: Bank account IBAN 5
+  desc_source: curated
+- name: BANKIBANS6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 6
+  desc_en: Bank account IBAN 6
+  desc_source: curated
+- name: BANKIBANS7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı IBAN numarası 7
+  desc_en: Bank account IBAN 7
+  desc_source: curated
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+- name: ISPERSCOMP
+  type: smallint
+  nullable: true
+  desc_tr: Şahıs şirketi
+  desc_en: Sole proprietorship
+  desc_source: curated
+- name: EXTSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: Ekstre form gönderimi metodu
+  desc_en: Account statement form sending method
+  desc_source: curated
+- name: EXTSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Ekstre form gönderimi (e-posta adresi)
+  desc_en: Account statement form sending e-mail address
+  desc_source: curated
+- name: EXTSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Ekstre form gönderimi (faks numarası)
+  desc_en: Account statement form sending fax number
+  desc_source: curated
+- name: EXTSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: Ekstre formu gönderim formatı
+  desc_en: Account statement form sending format
+  desc_source: curated
+- name: BANKBICS1
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 1
+  desc_en: Bank BIC code 1
+  desc_source: curated
+- name: BANKBICS2
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 2
+  desc_en: Bank BIC code 2
+  desc_source: curated
+- name: BANKBICS3
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 3
+  desc_en: Bank BIC code 3
+  desc_source: curated
+- name: BANKBICS4
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 4
+  desc_en: Bank BIC code 4
+  desc_source: curated
+- name: BANKBICS5
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 5
+  desc_en: Bank BIC code 5
+  desc_source: curated
+- name: BANKBICS6
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 6
+  desc_en: Bank BIC code 6
+  desc_source: curated
+- name: BANKBICS7
+  type: varchar(25)
+  nullable: true
+  desc_tr: Banka BIC kodu 7
+  desc_en: Bank BIC code 7
+  desc_source: curated
+- name: CASHREF
+  type: int
+  nullable: true
+- name: USEDINPERIODS
+  type: smallint
+  nullable: true
+- name: INCHARGE2
+  type: varchar(41)
+  nullable: true
+  desc_tr: İlgili kişi 2
+  desc_en: Contact person 2
+  desc_source: curated
+- name: INCHARGE3
+  type: varchar(41)
+  nullable: true
+  desc_tr: İlgili kişi 3
+  desc_en: Contact person 3
+  desc_source: curated
+- name: EMAILADDR2
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi 2
+  desc_en: E-mail address 2
+  desc_source: curated
+- name: EMAILADDR3
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-posta adresi 3
+  desc_en: E-mail address 3
+  desc_source: curated
+- name: RSKLIMCR
+  type: smallint
+  nullable: true
+- name: RSKDUEDATECR
+  type: smallint
+  nullable: true
+- name: RSKAGINGCR
+  type: smallint
+  nullable: true
+- name: RSKAGINGDAY
+  type: smallint
+  nullable: true
+- name: ACCEPTEINV
+  type: smallint
+  nullable: true
+  desc_tr: E-Fatura kullanıcısı
+  desc_en: E-Invoice user
+  desc_source: curated
+- name: EINVOICEID
+  type: varchar(41)
+  nullable: true
+- name: PROFILEID
+  type: smallint
+  nullable: true
+  desc_tr: E-Fatura profili
+  desc_en: E-Invoice profile
+  desc_source: curated
+- name: BANKBCURRENCY1
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 1
+  desc_en: Bank account currency 1
+  desc_source: curated
+- name: BANKBCURRENCY2
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 2
+  desc_en: Bank account currency 2
+  desc_source: curated
+- name: BANKBCURRENCY3
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 3
+  desc_en: Bank account currency 3
+  desc_source: curated
+- name: BANKBCURRENCY4
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 4
+  desc_en: Bank account currency 4
+  desc_source: curated
+- name: BANKBCURRENCY5
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 5
+  desc_en: Bank account currency 5
+  desc_source: curated
+- name: BANKBCURRENCY6
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 6
+  desc_en: Bank account currency 6
+  desc_source: curated
+- name: BANKBCURRENCY7
+  type: varchar(4)
+  nullable: true
+  desc_tr: Banka hesabı döviz türü 7
+  desc_en: Bank account currency 7
+  desc_source: curated
+- name: PURCORDERSTATUS
+  type: smallint
+  nullable: true
+- name: PURCORDERPRICE
+  type: smallint
+  nullable: true
+- name: ISFOREIGN
+  type: smallint
+  nullable: true
+- name: SHIPBEGTIME1
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 1
+  desc_en: Shipment start time 1
+  desc_source: curated
+- name: SHIPBEGTIME2
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 2
+  desc_en: Shipment start time 2
+  desc_source: curated
+- name: SHIPBEGTIME3
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati 3
+  desc_en: Shipment start time 3
+  desc_source: curated
+- name: SHIPENDTIME1
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 1
+  desc_en: Shipment end time 1
+  desc_source: curated
+- name: SHIPENDTIME2
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 2
+  desc_en: Shipment end time 2
+  desc_source: curated
+- name: SHIPENDTIME3
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati 3
+  desc_en: Shipment end time 3
+  desc_source: curated
+- name: DBSLIMIT1
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 1
+  desc_en: DBS (direct debit) limit 1
+  desc_source: curated
+- name: DBSLIMIT2
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 2
+  desc_en: DBS (direct debit) limit 2
+  desc_source: curated
+- name: DBSLIMIT3
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 3
+  desc_en: DBS (direct debit) limit 3
+  desc_source: curated
+- name: DBSLIMIT4
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 4
+  desc_en: DBS (direct debit) limit 4
+  desc_source: curated
+- name: DBSLIMIT5
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 5
+  desc_en: DBS (direct debit) limit 5
+  desc_source: curated
+- name: DBSLIMIT6
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 6
+  desc_en: DBS (direct debit) limit 6
+  desc_source: curated
+- name: DBSLIMIT7
+  type: float
+  nullable: true
+  desc_tr: DBS limiti 7
+  desc_en: DBS (direct debit) limit 7
+  desc_source: curated
+- name: DBSTOTAL1
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 1
+  desc_en: DBS (direct debit) total 1
+  desc_source: curated
+- name: DBSTOTAL2
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 2
+  desc_en: DBS (direct debit) total 2
+  desc_source: curated
+- name: DBSTOTAL3
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 3
+  desc_en: DBS (direct debit) total 3
+  desc_source: curated
+- name: DBSTOTAL4
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 4
+  desc_en: DBS (direct debit) total 4
+  desc_source: curated
+- name: DBSTOTAL5
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 5
+  desc_en: DBS (direct debit) total 5
+  desc_source: curated
+- name: DBSTOTAL6
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 6
+  desc_en: DBS (direct debit) total 6
+  desc_source: curated
+- name: DBSTOTAL7
+  type: float
+  nullable: true
+  desc_tr: DBS toplamı 7
+  desc_en: DBS (direct debit) total 7
+  desc_source: curated
+- name: DBSBANKNO1
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 1
+  desc_en: DBS (direct debit) bank number 1
+  desc_source: curated
+- name: DBSBANKNO2
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 2
+  desc_en: DBS (direct debit) bank number 2
+  desc_source: curated
+- name: DBSBANKNO3
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 3
+  desc_en: DBS (direct debit) bank number 3
+  desc_source: curated
+- name: DBSBANKNO4
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 4
+  desc_en: DBS (direct debit) bank number 4
+  desc_source: curated
+- name: DBSBANKNO5
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 5
+  desc_en: DBS (direct debit) bank number 5
+  desc_source: curated
+- name: DBSBANKNO6
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 6
+  desc_en: DBS (direct debit) bank number 6
+  desc_source: curated
+- name: DBSBANKNO7
+  type: smallint
+  nullable: true
+  desc_tr: DBS banka numarası 7
+  desc_en: DBS (direct debit) bank number 7
+  desc_source: curated
+- name: DBSRISKCNTRL1
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 1
+  desc_en: DBS (direct debit) risk control 1
+  desc_source: curated
+- name: DBSRISKCNTRL2
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 2
+  desc_en: DBS (direct debit) risk control 2
+  desc_source: curated
+- name: DBSRISKCNTRL3
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 3
+  desc_en: DBS (direct debit) risk control 3
+  desc_source: curated
+- name: DBSRISKCNTRL4
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 4
+  desc_en: DBS (direct debit) risk control 4
+  desc_source: curated
+- name: DBSRISKCNTRL5
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 5
+  desc_en: DBS (direct debit) risk control 5
+  desc_source: curated
+- name: DBSRISKCNTRL6
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 6
+  desc_en: DBS (direct debit) risk control 6
+  desc_source: curated
+- name: DBSRISKCNTRL7
+  type: smallint
+  nullable: true
+  desc_tr: DBS risk kontrolü 7
+  desc_en: DBS (direct debit) risk control 7
+  desc_source: curated
+- name: DBSBANKCURRENCY1
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 1
+  desc_en: DBS (direct debit) currency type 1
+  desc_source: curated
+- name: DBSBANKCURRENCY2
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 2
+  desc_en: DBS (direct debit) currency type 2
+  desc_source: curated
+- name: DBSBANKCURRENCY3
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 3
+  desc_en: DBS (direct debit) currency type 3
+  desc_source: curated
+- name: DBSBANKCURRENCY4
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 4
+  desc_en: DBS (direct debit) currency type 4
+  desc_source: curated
+- name: DBSBANKCURRENCY5
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 5
+  desc_en: DBS (direct debit) currency type 5
+  desc_source: curated
+- name: DBSBANKCURRENCY6
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 6
+  desc_en: DBS (direct debit) currency type 6
+  desc_source: curated
+- name: DBSBANKCURRENCY7
+  type: smallint
+  nullable: true
+  desc_tr: DBS döviz türü 7
+  desc_en: DBS (direct debit) currency type 7
+  desc_source: curated
+- name: BANKCORRPACC1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 1
+  desc_en: Bank correspondent account 1
+  desc_source: curated
+- name: BANKCORRPACC2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 2
+  desc_en: Bank correspondent account 2
+  desc_source: curated
+- name: BANKCORRPACC3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 3
+  desc_en: Bank correspondent account 3
+  desc_source: curated
+- name: BANKCORRPACC4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 4
+  desc_en: Bank correspondent account 4
+  desc_source: curated
+- name: BANKCORRPACC5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 5
+  desc_en: Bank correspondent account 5
+  desc_source: curated
+- name: BANKCORRPACC6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 6
+  desc_en: Bank correspondent account 6
+  desc_source: curated
+- name: BANKCORRPACC7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka muhabir hesabı 7
+  desc_en: Bank correspondent account 7
+  desc_source: curated
+- name: BANKVOEN1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 1
+  desc_en: Bank VOEN (tax ID) 1
+  desc_source: curated
+- name: BANKVOEN2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 2
+  desc_en: Bank VOEN (tax ID) 2
+  desc_source: curated
+- name: BANKVOEN3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 3
+  desc_en: Bank VOEN (tax ID) 3
+  desc_source: curated
+- name: BANKVOEN4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 4
+  desc_en: Bank VOEN (tax ID) 4
+  desc_source: curated
+- name: BANKVOEN5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 5
+  desc_en: Bank VOEN (tax ID) 5
+  desc_source: curated
+- name: BANKVOEN6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 6
+  desc_en: Bank VOEN (tax ID) 6
+  desc_source: curated
+- name: BANKVOEN7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka VÖEN numarası 7
+  desc_en: Bank VOEN (tax ID) 7
+  desc_source: curated
+- name: EINVOICETYPE
+  type: smallint
+  nullable: true
+- name: DEFINITION2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Cari hesap unvanı 2
+  desc_en: Account title 2
+  desc_source: curated
+- name: TELEXTNUMS1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon dahili numarası 1
+  desc_en: Phone extension 1
+  desc_source: curated
+- name: TELEXTNUMS2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon dahili numarası 2
+  desc_en: Phone extension 2
+  desc_source: curated
+- name: FAXEXTNUM
+  type: varchar(9)
+  nullable: true
+  desc_tr: Faks dahili numarası
+  desc_en: Fax extension number
+  desc_source: curated
+- name: FACEBOOKURL
+  type: varchar(121)
+  nullable: true
+  desc_tr: Facebook adresi
+  desc_en: Facebook URL
+  desc_source: curated
+- name: TWITTERURL
+  type: varchar(121)
+  nullable: true
+  desc_tr: Twitter adresi
+  desc_en: Twitter URL
+  desc_source: curated
+- name: APPLEID
+  type: varchar(121)
+  nullable: true
+  desc_tr: Apple kimliği
+  desc_en: Apple ID
+  desc_source: curated
+- name: SKYPEID
+  type: varchar(121)
+  nullable: true
+  desc_tr: Skype kimliği
+  desc_en: Skype ID
+  desc_source: curated
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: DUEDATECOUNT
+  type: smallint
+  nullable: true
+- name: DUEDATELIMIT
+  type: float
+  nullable: true
+- name: DUEDATETRACK
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL1
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL2
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL3
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL4
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL5
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL6
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL7
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL8
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL9
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL10
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL11
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL12
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL13
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL14
+  type: smallint
+  nullable: true
+- name: DUEDATECONTROL15
+  type: smallint
+  nullable: true
+- name: ADRESSNO
+  type: varchar(11)
+  nullable: true
+- name: POSTLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-Fatura posta kutusu etiketi
+  desc_en: E-Invoice mailbox (post box) label
+  desc_source: curated
+- name: SENDERLABELCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-Fatura gönderici birim etiketi
+  desc_en: E-Invoice sender unit label
+  desc_source: curated
+- name: CLOSEDATECOUNT
+  type: smallint
+  nullable: true
+- name: CLOSEDATETRACK
+  type: smallint
+  nullable: true
+- name: DEGACTIVE
+  type: smallint
+  nullable: true
+- name: DEGCURR
+  type: smallint
+  nullable: true
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: LABELINFO
+  type: smallint
+  nullable: true
+- name: DEFBNACCREF
+  type: int
+  nullable: true
+  desc_tr: Varsayılan banka hesabı referansı
+  desc_en: Default bank account reference
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: DISCTYPE
+  type: smallint
+  nullable: true
+- name: SENDMOD
+  type: smallint
+  nullable: true
+  desc_tr: Gönderim şekli
+  desc_en: Sending method
+  desc_source: curated
+- name: ISPERCURR
+  type: smallint
+  nullable: true
+- name: CURRATETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kur türü
+  desc_en: Exchange rate type
+  desc_source: curated
+- name: INSTEADOFDESP
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye yerine geçer
+  desc_en: Replaces dispatch note
+  desc_source: curated
+- name: EINVOICETYP
+  type: smallint
+  nullable: true
+- name: FBSSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: BS formu gönderimi metodu
+  desc_en: BS form sending method
+  desc_source: curated
+- name: FBSSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: BS formu gönderimi (e-posta adresi)
+  desc_en: BS form sending e-mail address
+  desc_source: curated
+- name: FBSSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: BS formu gönderim formatı
+  desc_en: BS form sending format
+  desc_source: curated
+- name: FBSSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: BS formu gönderimi (faks numarası)
+  desc_en: BS form sending fax number
+  desc_source: curated
+- name: FBASENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: BA formu gönderimi metodu
+  desc_en: BA form sending method
+  desc_source: curated
+- name: FBASENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: BA formu gönderimi (e-posta adresi)
+  desc_en: BA form sending e-mail address
+  desc_source: curated
+- name: FBASENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: BA formu gönderim formatı
+  desc_en: BA form sending format
+  desc_source: curated
+- name: FBASENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: BA formu gönderimi (faks numarası)
+  desc_en: BA form sending fax number
+  desc_source: curated
+- name: SECTORMAINREF
+  type: int
+  nullable: true
+  desc_tr: Ana sektör referansı
+  desc_en: Main sector reference
+  desc_source: curated
+- name: SECTORSUBREF
+  type: int
+  nullable: true
+  desc_tr: Alt sektör referansı
+  desc_en: Sub-sector reference
+  desc_source: curated
+- name: PERSONELCOSTS
+  type: smallint
+  nullable: true
+- name: EARCEMAILADDR1
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Arşiv e-posta adresi 1
+  desc_en: E-Archive e-mail address 1
+  desc_source: curated
+- name: EARCEMAILADDR2
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Arşiv e-posta adresi 2
+  desc_en: E-Archive e-mail address 2
+  desc_source: curated
+- name: EARCEMAILADDR3
+  type: varchar(251)
+  nullable: true
+  desc_tr: E-Arşiv e-posta adresi 3
+  desc_en: E-Archive e-mail address 3
+  desc_source: curated
+- name: FACTORYDIVNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika işyeri numarası
+  desc_en: Factory division number
+  desc_source: curated
+- name: FACTORYNR
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: ININVENNR
+  type: smallint
+  nullable: true
+- name: OUTINVENNR
+  type: smallint
+  nullable: true
+- name: QTYDEPDURATION
+  type: float
+  nullable: true
+- name: QTYINDEPDURATION
+  type: float
+  nullable: true
+- name: OVERLAPTYPE
+  type: smallint
+  nullable: true
+- name: OVERLAPAMNT
+  type: float
+  nullable: true
+- name: OVERLAPPERC
+  type: float
+  nullable: true
+- name: BROKERCOMP
+  type: smallint
+  nullable: true
+- name: CREATEWHFICHE
+  type: smallint
+  nullable: true
+- name: EINVCUSTOM
+  type: smallint
+  nullable: true
+- name: SUBCONT
+  type: smallint
+  nullable: true
+- name: ORDPRIORITY
+  type: smallint
+  nullable: true
+- name: ACCEPTEDESP
+  type: smallint
+  nullable: true
+  desc_tr: E-İrsaliye kullanıcısı
+  desc_en: E-Dispatch user
+  desc_source: curated
+- name: PROFILEIDDESP
+  type: smallint
+  nullable: true
+  desc_tr: E-İrsaliye profili
+  desc_en: E-Dispatch profile
+  desc_source: curated
+- name: LABELINFODESP
+  type: smallint
+  nullable: true
+- name: POSTLABELCODEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye posta kutusu etiketi
+  desc_en: E-Dispatch mailbox (post box) label
+  desc_source: curated
+- name: SENDERLABELCODEDESP
+  type: varchar(101)
+  nullable: true
+  desc_tr: E-İrsaliye gönderici birim etiketi
+  desc_en: E-Dispatch sender unit label
+  desc_source: curated
+- name: ACCEPTEINVPUBLIC
+  type: smallint
+  nullable: true
+- name: PUBLICBNACCREF
+  type: int
+  nullable: true
+- name: PAYMENTPROCBRANCH
+  type: smallint
+  nullable: true
+- name: EXIMSENDEMAILADDR
+  type: varchar(251)
+  nullable: true
+  desc_tr: İthalat/ihracat form gönderimi (e-posta adresi)
+  desc_en: Import/export form sending e-mail address
+  desc_source: curated
+- name: EXIMSENDMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: İthalat/ihracat form gönderimi metodu
+  desc_en: Import/export form sending method
+  desc_source: curated
+- name: EXIMSENDFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: İthalat/ihracat form gönderimi (faks numarası)
+  desc_en: Import/export form sending fax number
+  desc_source: curated
+- name: EXIMSENDFORMAT
+  type: smallint
+  nullable: true
+  desc_tr: İthalat/ihracat formu gönderim formatı
+  desc_en: Import/export form sending format
+  desc_source: curated
+- name: KVKKANONYDATE
+  type: datetime
+  nullable: true
+  desc_tr: KVKK anonimleştirme tarihi
+  desc_en: Personal data protection (KVKK) anonymization date
+  desc_source: curated
+- name: KVKKBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: KVKK izin başlangıç tarihi
+  desc_en: Personal data protection (KVKK) consent start date
+  desc_source: curated
+- name: KVKKPERMSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: KVKK izin durumu
+  desc_en: Personal data protection (KVKK) consent status
+  desc_source: curated
+- name: KVKKENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: KVKK izin bitiş tarihi
+  desc_en: Personal data protection (KVKK) consent end date
+  desc_source: curated
+- name: KVKKANONYSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: KVKK anonimleştirme durumu
+  desc_en: Personal data protection (KVKK) anonymization status
+  desc_source: curated
+- name: KVKKCANCELDATE
+  type: datetime
+  nullable: true
+  desc_tr: KVKK izin iptal tarihi
+  desc_en: Personal data protection (KVKK) consent cancellation date
+  desc_source: curated
+- name: EXIMPAYTYPREF
+  type: int
+  nullable: true
+  desc_tr: Dış ticaret ödeme şekli referansı
+  desc_en: Foreign trade payment type reference
+  desc_source: curated
+- name: EXIMBRBANKREF
+  type: int
+  nullable: true
+- name: EXIMCUSTOMREF
+  type: int
+  nullable: true
+  desc_tr: Gümrük referansı
+  desc_en: Customs office reference
+  desc_source: curated
+- name: EXCNTRYREF
+  type: int
+  nullable: true
+- name: IMCNTRYTYP
+  type: smallint
+  nullable: true
+- name: IMCNTRYREF
+  type: int
+  nullable: true
+- name: EXIMFRGHTCLREF
+  type: int
+  nullable: true
+  desc_tr: Nakliyeci cari hesap referansı
+  desc_en: Freight forwarder account reference
+  desc_source: curated
+- name: DISPPRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: İrsaliye basım sayısı
+  desc_en: Dispatch note print count
+  desc_source: curated
+- name: ORDPRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş basım sayısı
+  desc_en: Order print count
+  desc_source: curated
+- name: EXIMREGTYPREF
+  type: int
+  nullable: true
+  desc_tr: Rejim türü referansı
+  desc_en: Customs regime type reference
+  desc_source: curated
+- name: EXIMNTFYCLREF
+  type: int
+  nullable: true
+  desc_tr: İhbar edilecek (notify) cari hesap referansı
+  desc_en: Notify party account reference
+  desc_source: curated
+- name: EXIMCNSLTCLREF
+  type: int
+  nullable: true
+  desc_tr: Gümrük müşaviri cari hesap referansı
+  desc_en: Customs consultant account reference
+  desc_source: curated
+- name: INCHTELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: 2. ilgili kişi telefon alan kodu
+  desc_en: Contact person 2 phone area code
+  desc_source: curated
+- name: INCHTELCODES3
+  type: varchar(9)
+  nullable: true
+  desc_tr: 3. ilgili kişi telefon alan kodu
+  desc_en: Contact person 3 phone area code
+  desc_source: curated
+- name: INCHTELNRS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: 1. ilgili kişi telefon numarası
+  desc_en: Contact person 1 phone number
+  desc_source: curated
+- name: CLCCANDEDUCT
+  type: smallint
+  nullable: true
+- name: DRIVERREF
+  type: int
+  nullable: true
+- name: INCHTELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: 1. ilgili kişi telefon alan kodu
+  desc_en: Contact person 1 phone area code
+  desc_source: curated
+- name: INCHTELNRS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: 2. ilgili kişi telefon numarası
+  desc_en: Contact person 2 phone number
+  desc_source: curated
+- name: INCHTELEXTNUMS3
+  type: varchar(9)
+  nullable: true
+  desc_tr: 3. ilgili kişi dahili telefon numarası
+  desc_en: Contact person 3 phone extension
+  desc_source: curated
+- name: NOTIFYCRDREF
+  type: int
+  nullable: true
+- name: EXCNTRYTYP
+  type: smallint
+  nullable: true
+- name: INCHTELNRS3
+  type: varchar(51)
+  nullable: true
+  desc_tr: 3. ilgili kişi telefon numarası
+  desc_en: Contact person 3 phone number
+  desc_source: curated
+- name: INCHTELEXTNUMS1
+  type: varchar(9)
+  nullable: true
+  desc_tr: 1. ilgili kişi dahili telefon numarası
+  desc_en: Contact person 1 phone extension
+  desc_source: curated
+- name: INCHTELEXTNUMS2
+  type: varchar(9)
+  nullable: true
+  desc_tr: 2. ilgili kişi dahili telefon numarası
+  desc_en: Contact person 2 phone extension
+  desc_source: curated
+- name: INSTAGRAMURL
+  type: varchar(121)
+  nullable: true
+  desc_tr: Instagram adresi
+  desc_en: Instagram URL
+  desc_source: curated
+- name: LINKEDINURL
+  type: varchar(121)
+  nullable: true
+  desc_tr: LinkedIn adresi
+  desc_en: LinkedIn URL
+  desc_source: curated
+- name: WHATSAPPID
+  type: varchar(121)
+  nullable: true
+  desc_tr: WhatsApp kimliği
+  desc_en: WhatsApp ID
+  desc_source: curated
+- name: COMMRECORDNO
+  type: varchar(33)
+  nullable: true
+  desc_tr: Ticaret sicil numarası
+  desc_en: Trade registry number
+  desc_source: curated
+- name: CLPTYPEFORPPAYDT
+  type: smallint
+  nullable: true
+- name: CLSTYPEFORPPAYDT
+  type: smallint
+  nullable: true
+- name: MERSISNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: MERSİS numarası
+  desc_en: MERSIS (central registry) number
+  desc_source: curated
+- name: ESCHEMA
+  type: smallint
+  nullable: true
+indexes:
+- name: DLG_021_CLCARD_IDX1
+  unique: false
+  primary: false
+  keys:
+  - LOGICALREF
+  - CODE
+  - DEFINITION_
+  - ISPERSCOMP
+  - TAXNR
+  - TCKNO
+  - POSTLABELCODE
+  - SENDERLABELCODE
+  - ACCEPTEINV
+  - PROFILEID
+- name: I021_CLCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CLCARD_I10
+  unique: true
+  primary: false
+  keys:
+  - PURCHBRWS
+  - ACTIVE
+  - CODE
+- name: I021_CLCARD_I11
+  unique: true
+  primary: false
+  keys:
+  - SALESBRWS
+  - ACTIVE
+  - CODE
+- name: I021_CLCARD_I12
+  unique: true
+  primary: false
+  keys:
+  - IMPBRWS
+  - ACTIVE
+  - CODE
+- name: I021_CLCARD_I13
+  unique: true
+  primary: false
+  keys:
+  - EXPBRWS
+  - ACTIVE
+  - CODE
+- name: I021_CLCARD_I14
+  unique: true
+  primary: false
+  keys:
+  - FINBRWS
+  - ACTIVE
+  - CODE
+- name: I021_CLCARD_I15
+  unique: false
+  primary: false
+  keys:
+  - PURCHBRWS
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I16
+  unique: false
+  primary: false
+  keys:
+  - SALESBRWS
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I17
+  unique: false
+  primary: false
+  keys:
+  - IMPBRWS
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I18
+  unique: false
+  primary: false
+  keys:
+  - EXPBRWS
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I19
+  unique: false
+  primary: false
+  keys:
+  - FINBRWS
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_CLCARD_I20
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CARDTYPE
+  - RECSTATUS
+  - STORECREDITCARDNO
+- name: I021_CLCARD_I21
+  unique: false
+  primary: false
+  keys:
+  - TAXNR
+- name: I021_CLCARD_I22
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID
+- name: I021_CLCARD_I23
+  unique: false
+  primary: false
+  keys:
+  - GUID
+- name: I021_CLCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - DEFINITION_
+- name: I021_CLCARD_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+  include:
+  - COUNTRY
+  - SPECODE5
+  - CCURRENCY
+  - DEFINITION_
+- name: I021_CLCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - DEFINITION_
+- name: I021_CLCARD_I6
+  unique: false
+  primary: false
+  keys:
+  - LOGOID
+- name: I021_CLCARD_I7
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - PARENTCLREF
+- name: I021_CLCARD_I8
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - CARDTYPE
+- name: I021_CLCARD_I9
+  unique: true
+  primary: false
+  keys:
+  - LOWLEVELCODES1
+  - LOWLEVELCODES2
+  - LOWLEVELCODES3
+  - LOWLEVELCODES4
+  - LOWLEVELCODES5
+  - LOWLEVELCODES6
+  - LOWLEVELCODES7
+  - LOGICALREF
+- name: IX_CITYCODE
+  unique: false
+  primary: false
+  keys:
+  - CITYCODE
+- name: IX_LG_021_CLCARD_CODE
+  unique: false
+  primary: false
+  keys:
+  - CODE

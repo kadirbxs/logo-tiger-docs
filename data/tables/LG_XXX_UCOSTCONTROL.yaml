@@ -1,0 +1,53 @@
+table: LG_XXX_UCOSTCONTROL
+short: UCOSTCONTROL
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CONTROLTYPE
+  type: smallint
+  nullable: true
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: curated
+- name: METHODNAME
+  type: varchar(256)
+  nullable: true
+- name: CATEGORYNAME
+  type: varchar(41)
+  nullable: true
+- name: SUCCESSTYPE
+  type: smallint
+  nullable: true
+- name: ACTIONTYPE
+  type: smallint
+  nullable: true
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: I021_UCOSTCONTROL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

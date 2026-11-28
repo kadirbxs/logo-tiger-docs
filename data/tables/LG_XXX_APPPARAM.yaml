@@ -1,0 +1,79 @@
+table: LG_XXX_APPPARAM
+short: APPPARAM
+level: firm
+desc_tr: Kullanıcı bazında uygulama görünüm parametreleri
+desc_en: Per-user application display parameters
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: TOPTENTYPE
+  type: smallint
+  nullable: true
+- name: TOPTENINTERVAL
+  type: float
+  nullable: true
+- name: ITEMTREEVIEW
+  type: smallint
+  nullable: true
+- name: CLTREEVIEW
+  type: smallint
+  nullable: true
+- name: BDGTTREEVIEW
+  type: smallint
+  nullable: true
+- name: PAYDATETYPE
+  type: smallint
+  nullable: true
+- name: ITMCHARVIEW
+  type: smallint
+  nullable: true
+- name: VARCHARVIEW
+  type: smallint
+  nullable: true
+- name: ITMLIVEAPPLY
+  type: smallint
+  nullable: true
+- name: VARLIVEAPPLY
+  type: smallint
+  nullable: true
+- name: SRVTREEVIEW
+  type: smallint
+  nullable: true
+- name: BTTMCUSTGRPH
+  type: smallint
+  nullable: true
+- name: GNRLSALESGRPH
+  type: smallint
+  nullable: true
+- name: BTTMCLGRPH
+  type: smallint
+  nullable: true
+- name: BTTMSPRDTGRPH
+  type: smallint
+  nullable: true
+- name: BTTMPPRDTGRPH
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_APPPARAM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_APPPARAM_I2
+  unique: true
+  primary: false
+  keys:
+  - USERNR

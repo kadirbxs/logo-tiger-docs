@@ -1,0 +1,56 @@
+table: LG_XXX_GENMODP
+short: GENMODP
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst kayıt referansı
+  desc_en: Parent record reference
+  desc_source: curated
+- name: OWNERREF
+  type: int
+  nullable: true
+- name: INDEX_
+  type: int
+  nullable: true
+- name: IVALUE
+  type: int
+  nullable: true
+indexes:
+- name: I021_GENMODP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_GENMODP_I2
+  unique: true
+  primary: false
+  keys:
+  - MODULENR
+  - LEVEL_
+  - PARENTREF
+  - OWNERREF
+  - INDEX_

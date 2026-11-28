@@ -1,0 +1,89 @@
+table: L_CAPIPROG
+short: L_CAPIPROG
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: PROGID
+  type: smallint
+  nullable: true
+- name: SERIAL
+  type: int
+  nullable: true
+- name: VERSION
+  type: smallint
+  nullable: true
+  desc_tr: Sürüm
+  desc_en: Version
+  desc_source: curated
+- name: KEYCHG
+  type: smallint
+  nullable: true
+- name: KEYPERD
+  type: smallint
+  nullable: true
+- name: KEYWARN
+  type: smallint
+  nullable: true
+- name: MINKEYLEN
+  type: smallint
+  nullable: true
+  desc_tr: Asgari şifre uzunluğu
+  desc_en: Minimum password length
+  desc_source: curated
+- name: MINALPHALEN
+  type: smallint
+  nullable: true
+  desc_tr: Şifrede bulunması gereken asgari harf sayısı
+  desc_en: Minimum number of letters in password
+  desc_source: curated
+- name: MINNUMLEN
+  type: smallint
+  nullable: true
+  desc_tr: Şifrede bulunması gereken asgari rakam sayısı
+  desc_en: Minimum number of digits in password
+  desc_source: curated
+- name: LASTKEYUSE
+  type: smallint
+  nullable: true
+- name: TYP
+  type: smallint
+  nullable: true
+- name: MAXFAILEDLOGINS
+  type: smallint
+  nullable: true
+  desc_tr: İzin verilen azami hatalı giriş denemesi sayısı
+  desc_en: Maximum number of failed login attempts
+  desc_source: curated
+- name: FORCEUPLOWERCASE
+  type: smallint
+  nullable: true
+- name: SUPERVISORCHK
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIPROG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIPROG_I2
+  unique: true
+  primary: false
+  keys:
+  - PROGID
+  - TYP

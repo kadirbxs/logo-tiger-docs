@@ -1,0 +1,89 @@
+table: LG_XXX_YY_EXCDIFFTRANS
+short: EXCDIFFTRANS
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: MODNR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+- name: CLOSEDMODNR
+  type: smallint
+  nullable: true
+  desc_tr: Kapatılan işlemin modül numarası
+  desc_en: Module number of the closed transaction
+  desc_source: curated
+- name: CLOSEDTRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Kapatılan işlemin işlem türü
+  desc_en: Transaction type of the closed transaction
+  desc_source: curated
+- name: CLOSEDSOURCEFREF
+  type: int
+  nullable: true
+  desc_tr: Kapatılan işlemin kaynak fiş referansı
+  desc_en: Source voucher reference of the closed transaction
+  desc_source: curated
+- name: CLOSINGMODNR
+  type: smallint
+  nullable: true
+  desc_tr: Kapatan işlemin modül numarası
+  desc_en: Module number of the closing transaction
+  desc_source: curated
+- name: CLOSINGTRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Kapatan işlemin işlem türü
+  desc_en: Transaction type of the closing transaction
+  desc_source: curated
+- name: CLOSINGSOURCEFREF
+  type: int
+  nullable: true
+  desc_tr: Kapatan işlemin kaynak fiş referansı
+  desc_en: Source voucher reference of the closing transaction
+  desc_source: curated
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: curated
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: curated
+- name: CCURRENCY
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+indexes:
+- name: I021_06_EXCDIFFTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,89 @@
+table: LG_XXX_PREVDISPLINE
+short: PREVDISPLINE
+level: firm
+desc_tr: İş emri öncül ilişkileri
+desc_en: Work order predecessor relations
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: PREVLINEREF
+  type: int
+  nullable: true
+  desc_tr: Önceki iş emri referansı
+  desc_en: Previous work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: OVERLAPPER
+  type: float
+  nullable: true
+  desc_tr: Örtüşme oranı (%)
+  desc_en: Overlapping rate(%)
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: OVERLAPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Örtüşme tipi
+  desc_en: Overlapping type
+  desc_source: curated
+- name: OVERLAPAMNT
+  type: float
+  nullable: true
+  desc_tr: Örtüşme miktarı
+  desc_en: Overlapping quantity
+  desc_source: curated
+- name: OVERLAPMETHOD
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_PREVDISPLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PREVDISPLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - PREVLINEREF
+- name: I021_PREVDISPLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - LINENR

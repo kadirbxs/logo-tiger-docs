@@ -1,0 +1,176 @@
+table: L_SMS
+short: L_SMS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: BEGTIME
+  type: int
+  nullable: true
+  desc_tr: Başlangıç saati
+  desc_en: Start time
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(251)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: REPEATTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tekrarlama türü
+  desc_en: Repeat type
+  desc_source: curated
+- name: REPDATE
+  type: datetime
+  nullable: true
+- name: REPTIME
+  type: int
+  nullable: true
+- name: REPMONTH
+  type: smallint
+  nullable: true
+- name: REPDAY36
+  type: smallint
+  nullable: true
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+- name: MISSEDSMSCOUNT
+  type: smallint
+  nullable: true
+- name: SMSSERVICE
+  type: smallint
+  nullable: true
+- name: SENDEDSMSCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: Gönderilen SMS sayısı
+  desc_en: Number of SMS sent
+  desc_source: curated
+- name: SMSFIRMS
+  type: varchar(101)
+  nullable: true
+- name: SUPPLIERCODE
+  type: varchar(25)
+  nullable: true
+- name: SMSUSERS
+  type: varchar(251)
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SMSLOCK
+  type: smallint
+  nullable: true
+- name: ISSMS
+  type: smallint
+  nullable: true
+- name: LASTSMSDAY
+  type: datetime
+  nullable: true
+- name: GRPCODE
+  type: varchar(11)
+  nullable: true
+indexes:
+- name: SMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: SMS_I2
+  unique: true
+  primary: false
+  keys:
+  - BEGDATE
+  - BEGTIME

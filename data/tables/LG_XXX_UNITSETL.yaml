@@ -1,0 +1,193 @@
+table: LG_XXX_UNITSETL
+short: UNITSETL
+level: firm
+desc_tr: Birimler
+desc_en: Units
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Birim kodu
+  desc_en: Unit code
+  desc_source: community
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Birim açıklaması
+  desc_en: Unit description
+  desc_source: community
+- name: UNITSETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: community
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: MAINUNIT
+  type: smallint
+  nullable: true
+  desc_tr: Ana birim
+  desc_en: Main unit
+  desc_source: community
+- name: CONVFACT1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 1
+  desc_en: Conversion factor 1
+  desc_source: curated
+- name: CONVFACT2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı 2
+  desc_en: Conversion factor 2
+  desc_source: curated
+- name: WIDTH
+  type: float
+  nullable: true
+  desc_tr: Genişlik
+  desc_en: Width
+  desc_source: community
+- name: LENGTH
+  type: float
+  nullable: true
+  desc_tr: Uzunluk
+  desc_en: Length
+  desc_source: community
+- name: HEIGHT
+  type: float
+  nullable: true
+  desc_tr: Yükseklik
+  desc_en: Height
+  desc_source: community
+- name: AREA
+  type: float
+  nullable: true
+  desc_tr: Alan
+  desc_en: Area
+  desc_source: community
+- name: VOLUME_
+  type: float
+  nullable: true
+  desc_tr: Hacim
+  desc_en: Volume
+  desc_source: community
+- name: WEIGHT
+  type: float
+  nullable: true
+  desc_tr: Ağırlık
+  desc_en: Weight
+  desc_source: community
+- name: WIDTHREF
+  type: int
+  nullable: true
+  desc_tr: Genişlik birimi referansı
+  desc_en: Width unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: LENGTHREF
+  type: int
+  nullable: true
+  desc_tr: Uzunluk birimi referansı
+  desc_en: Length unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: HEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Yükseklik birimi referansı
+  desc_en: Height unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AREAREF
+  type: int
+  nullable: true
+  desc_tr: Alan birim referansı
+  desc_en: Area unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: VOLUMEREF
+  type: int
+  nullable: true
+  desc_tr: Hacim birimi referansı
+  desc_en: Volume unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: WEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Ağırlık birimi referansı
+  desc_en: Weight unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: DIVUNIT
+  type: smallint
+  nullable: true
+  desc_tr: Bölünebilir
+  desc_en: Divisible
+  desc_source: community
+- name: MEASURECODE
+  type: varchar(51)
+  nullable: true
+- name: GLOBALCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Global kod
+  desc_en: Global code
+  desc_source: curated
+indexes:
+- name: I021_UNITSETL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_UNITSETL_I2
+  unique: false
+  primary: false
+  keys:
+  - CODE
+- name: I021_UNITSETL_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: I021_UNITSETL_I4
+  unique: false
+  primary: false
+  keys:
+  - UNITSETREF
+  - LINENR

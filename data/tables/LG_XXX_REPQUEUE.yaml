@@ -1,0 +1,68 @@
+table: LG_XXX_REPQUEUE
+short: REPQUEUE
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TASKID
+  type: int
+  nullable: true
+- name: QUEUEID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kuyruk kimliği
+  desc_en: Queue ID
+  desc_source: curated
+- name: DEVTYPE
+  type: smallint
+  nullable: true
+- name: GRIDTYPE
+  type: smallint
+  nullable: true
+- name: CUSTDSGREF
+  type: int
+  nullable: true
+- name: FILTERREF
+  type: int
+  nullable: true
+  desc_tr: Filtre referansı
+  desc_en: Filter reference
+  desc_source: curated
+- name: QUEUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Kuyruğa alınma tarihi
+  desc_en: Queued date
+  desc_source: curated
+- name: QUEUETIME
+  type: int
+  nullable: true
+  desc_tr: Kuyruğa alınma saati
+  desc_en: Queued time
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: RESULT
+  type: smallint
+  nullable: true
+  desc_tr: Sonuç
+  desc_en: Result
+  desc_source: curated
+indexes:
+- name: I021_REPQUEUE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

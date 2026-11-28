@@ -1,0 +1,35 @@
+table: L_CAPIROLETASK
+short: L_CAPIROLETASK
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ROLENR
+  type: smallint
+  nullable: true
+  desc_tr: Rol numarası
+  desc_en: Role number
+  desc_source: curated
+- name: TASKID
+  type: int
+  nullable: true
+indexes:
+- name: CAPIROLETASK_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIROLETASK_I2
+  unique: false
+  primary: false
+  keys:
+  - ROLENR
+  - TASKID

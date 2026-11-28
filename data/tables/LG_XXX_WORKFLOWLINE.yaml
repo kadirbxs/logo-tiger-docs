@@ -1,0 +1,173 @@
+table: LG_XXX_WORKFLOWLINE
+short: WORKFLOWLINE
+level: firm
+desc_tr: İş akış kartı satırları
+desc_en: Workflow card lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WFCARDREF
+  type: int
+  nullable: true
+  desc_tr: İş akışı kartı referansı
+  desc_en: Workflow card reference
+  desc_source: curated
+  references:
+  - table: L_WORKFLOWCARD
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: community
+- name: ROLEREF
+  type: int
+  nullable: true
+  desc_tr: İş akışı rolü referansı
+  desc_en: Workflow role reference
+  desc_source: curated
+  references:
+  - table: L_WFLOWROLE
+    field: LOGICALREF
+    source: community
+- name: INFORM
+  type: smallint
+  nullable: true
+  desc_tr: Bilgilendirilecek
+  desc_en: Notify
+  desc_source: community
+- name: TASKTIMEAMNT
+  type: float
+  nullable: true
+  desc_tr: Görev süresi
+  desc_en: Task duration
+  desc_source: community
+- name: TASKTIMEUNIT
+  type: smallint
+  nullable: true
+  desc_tr: Zaman birimi
+  desc_en: Time unit
+  desc_source: community
+- name: DELAYSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Gecikme durumu
+  desc_en: Delay status
+  desc_source: community
+- name: SENDWARN
+  type: smallint
+  nullable: true
+  desc_tr: Uyar
+  desc_en: Warn
+  desc_source: community
+- name: WARNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Uyarı tipi
+  desc_en: Warning type
+  desc_source: community
+- name: WARNUSERNR
+  type: smallint
+  nullable: true
+  desc_tr: Uyarılacak kullanıcı numarası
+  desc_en: Number of the user to be warned
+  desc_source: curated
+- name: WARNROLEREF
+  type: int
+  nullable: true
+  desc_tr: Uyarılacak rol referansı
+  desc_en: Reference of the role to be warned
+  desc_source: curated
+  references:
+  - table: L_WFLOWROLE
+    field: LOGICALREF
+    source: community
+- name: CONDITION
+  type: varchar(251)
+  nullable: true
+  desc_tr: Koşul
+  desc_en: Condition
+  desc_source: community
+- name: TASKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Görev tipi
+  desc_en: Task type
+  desc_source: community
+- name: TASKDEF
+  type: varchar(251)
+  nullable: true
+  desc_tr: Görev tanımı
+  desc_en: Task definition
+  desc_source: community
+- name: PROCESSTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: REMINDER
+  type: smallint
+  nullable: true
+  desc_tr: Hatırlatıcı var
+  desc_en: Reminder enabled
+  desc_source: curated
+- name: BMAILTO
+  type: varchar(251)
+  nullable: true
+- name: BMAILCC
+  type: varchar(251)
+  nullable: true
+- name: BMAILBCC
+  type: varchar(251)
+  nullable: true
+- name: SMS
+  type: smallint
+  nullable: true
+- name: MSGTEMPREF
+  type: int
+  nullable: true
+  desc_tr: Mesaj şablonu referansı
+  desc_en: Message template reference
+  desc_source: curated
+- name: EMAIL
+  type: smallint
+  nullable: true
+- name: IMPORTANCE
+  type: smallint
+  nullable: true
+  desc_tr: Önem derecesi
+  desc_en: Importance
+  desc_source: curated
+- name: NOTIFICATION
+  type: smallint
+  nullable: true
+- name: MOBILE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_WORKFLOWLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

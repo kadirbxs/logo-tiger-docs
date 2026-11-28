@@ -1,0 +1,34 @@
+table: LG_XXX_PRCLSTDIV
+short: PRCLSTDIV
+level: firm
+desc_tr: Fiyat kartı işyeri atamaları
+desc_en: Price card branch assignments
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARENTPRCREF
+  type: int
+  nullable: true
+  desc_tr: Ana fiyat kartı referansı
+  desc_en: Parent price card reference
+  desc_source: curated
+- name: DIVCODES
+  type: varchar(256)
+  nullable: true
+indexes:
+- name: I021_PRCLSTDIV_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PRCLSTDIV_I2
+  unique: false
+  primary: false
+  keys:
+  - PARENTPRCREF

@@ -1,0 +1,45 @@
+table: L_CAPIGROUP
+short: L_CAPIGROUP
+level: system
+desc_tr: Kullanıcı grupları
+desc_en: User groups
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: NAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SUPERFLG
+  type: smallint
+  nullable: true
+indexes:
+- name: CAPIGROUP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIGROUP_I2
+  unique: true
+  primary: false
+  keys:
+  - NR
+- name: CAPIGROUP_I3
+  unique: true
+  primary: false
+  keys:
+  - NAME

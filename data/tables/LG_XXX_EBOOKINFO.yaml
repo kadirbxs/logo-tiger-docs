@@ -1,0 +1,341 @@
+table: LG_XXX_EBOOKINFO
+short: EBOOKINFO
+level: firm
+desc_tr: e-Defter bilgileri
+desc_en: e-Ledger records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: CONTROLNO
+  type: varchar(16)
+  nullable: true
+- name: DATEOFCREATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: PERMONTH
+  type: smallint
+  nullable: true
+- name: PERYEAR
+  type: smallint
+  nullable: true
+- name: FTELNRTYPE
+  type: smallint
+  nullable: true
+- name: FTELCODE
+  type: varchar(4)
+  nullable: true
+- name: FTELNR
+  type: varchar(8)
+  nullable: true
+- name: REPORTSTARTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Rapor başlangıç tarihi
+  desc_en: Report start date
+  desc_source: curated
+- name: REPORTENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Rapor bitiş tarihi
+  desc_en: Report end date
+  desc_source: curated
+- name: SMMTELNRTYPE
+  type: smallint
+  nullable: true
+- name: SMMTELCODE
+  type: varchar(4)
+  nullable: true
+- name: SMMTELNR
+  type: varchar(8)
+  nullable: true
+- name: BOOKSTATUS
+  type: smallint
+  nullable: true
+- name: GENEXP1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 1
+  desc_en: General explanation 1
+  desc_source: curated
+- name: GENEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 2
+  desc_en: General explanation 2
+  desc_source: curated
+- name: GENEXP3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 3
+  desc_en: General explanation 3
+  desc_source: curated
+- name: GENEXP4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 4
+  desc_en: General explanation 4
+  desc_source: curated
+- name: GENEXP5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 5
+  desc_en: General explanation 5
+  desc_source: curated
+- name: GENEXP6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 6
+  desc_en: General explanation 6
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: FILESIZE
+  type: int
+  nullable: true
+  desc_tr: Dosya boyutu
+  desc_en: File size
+  desc_source: curated
+- name: CONTROLNOBEG
+  type: varchar(16)
+  nullable: true
+- name: FILECOUNT
+  type: smallint
+  nullable: true
+  desc_tr: Dosya sayısı
+  desc_en: File count
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: WITHTIMESTAMP
+  type: smallint
+  nullable: true
+  desc_tr: Zaman damgalı
+  desc_en: Time-stamped
+  desc_source: curated
+- name: TIMESTAMPDATE
+  type: datetime
+  nullable: true
+  desc_tr: Zaman damgası tarihi
+  desc_en: Timestamp date
+  desc_source: curated
+- name: TIMESTAMPTIME
+  type: int
+  nullable: true
+  desc_tr: Zaman damgası saati
+  desc_en: Timestamp time
+  desc_source: curated
+- name: WITHGROUP
+  type: smallint
+  nullable: true
+- name: TAXNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: GROUPNO
+  type: smallint
+  nullable: true
+- name: PARTLYSENT
+  type: smallint
+  nullable: true
+  desc_tr: Kısmen gönderildi
+  desc_en: Partly sent
+  desc_source: curated
+- name: SENDSTATUSSTR
+  type: varchar(251)
+  nullable: true
+  desc_tr: Gönderim durumu açıklaması
+  desc_en: Sending status description
+  desc_source: curated
+- name: BJOURNALNO
+  type: int
+  nullable: true
+- name: EJOURNALNO
+  type: int
+  nullable: true
+  desc_tr: E-Defter yevmiye numarası
+  desc_en: E-Ledger journal number
+  desc_source: curated
+- name: BGLOBLINENO
+  type: int
+  nullable: true
+- name: EGLOBLINENO
+  type: int
+  nullable: true
+- name: TOTALDEBIT
+  type: float
+  nullable: true
+  desc_tr: Toplam borç
+  desc_en: Total debit
+  desc_source: curated
+- name: TOTALCREDIT
+  type: float
+  nullable: true
+  desc_tr: Toplam alacak
+  desc_en: Total credit
+  desc_source: curated
+- name: CURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: ORJREPSTARTDATE
+  type: datetime
+  nullable: true
+- name: SENDINGCNT
+  type: smallint
+  nullable: true
+  desc_tr: Gönderim sayısı
+  desc_en: Send count
+  desc_source: curated
+- name: BACKUPSTATUS
+  type: smallint
+  nullable: true
+- name: ACCVALUES1
+  type: float
+  nullable: true
+- name: ACCVALUES2
+  type: float
+  nullable: true
+- name: ACCVALUES3
+  type: float
+  nullable: true
+- name: ACCVALUES4
+  type: float
+  nullable: true
+- name: ACCVALUES5
+  type: float
+  nullable: true
+- name: ACCVALUES6
+  type: float
+  nullable: true
+- name: ACCVALUES7
+  type: float
+  nullable: true
+- name: ACCVALUES8
+  type: float
+  nullable: true
+- name: ACCVALUES9
+  type: float
+  nullable: true
+- name: ACCVALUES10
+  type: float
+  nullable: true
+- name: JOURNALCOUNT
+  type: int
+  nullable: true
+- name: CIDSTATUSCODE
+  type: smallint
+  nullable: true
+- name: CIDSTATUSSTR
+  type: varchar(251)
+  nullable: true
+- name: SIGNMETHOD
+  type: smallint
+  nullable: true
+  desc_tr: İmza yöntemi
+  desc_en: Signing method
+  desc_source: curated
+- name: CID
+  type: varchar(81)
+  nullable: true
+indexes:
+- name: I021_EBOOKINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

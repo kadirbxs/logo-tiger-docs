@@ -1,0 +1,212 @@
+table: LG_XXX_YY_UETDSCARGOINFO
+short: UETDSCARGOINFO
+level: period
+desc_tr: U-ETDS yük bilgileri
+desc_en: U-ETDS cargo information
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: VOYAGEREF
+  type: int
+  nullable: true
+  desc_tr: Sefer referansı
+  desc_en: Voyage reference
+  desc_source: curated
+- name: TRANSPORTTYPE
+  type: smallint
+  nullable: true
+- name: LOADCNTRYCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Yükleme ülkesi kodu
+  desc_en: Loading country code
+  desc_source: curated
+- name: LOADCNTRYDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yükleme ülkesi adı
+  desc_en: Loading country name
+  desc_source: curated
+- name: LOADCITYCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Yükleme ili kodu
+  desc_en: Loading province code
+  desc_source: curated
+- name: LOADCITYDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yükleme ili adı
+  desc_en: Loading province name
+  desc_source: curated
+- name: LOADDSTRCTCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Yükleme ilçesi kodu
+  desc_en: Loading district code
+  desc_source: curated
+- name: LOADDSTRCTDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Yükleme ilçesi adı
+  desc_en: Loading district name
+  desc_source: curated
+- name: UNLOADCNTRYCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Boşaltma ülkesi kodu
+  desc_en: Unloading country code
+  desc_source: curated
+- name: UNLOADCNTRYDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Boşaltma ülkesi adı
+  desc_en: Unloading country name
+  desc_source: curated
+- name: UNLOADCITYCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Boşaltma ili kodu
+  desc_en: Unloading city code
+  desc_source: curated
+- name: UNLOADCITYDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Boşaltma ili adı
+  desc_en: Unloading city name
+  desc_source: curated
+- name: UNLOADDSTRCTCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Boşaltma ilçesi kodu
+  desc_en: Unloading district code
+  desc_source: curated
+- name: UNLOADDSTRCTDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Boşaltma ilçesi adı
+  desc_en: Unloading district name
+  desc_source: curated
+- name: LOADDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yükleme tarihi
+  desc_en: Loading date
+  desc_source: curated
+- name: LOADTIME
+  type: int
+  nullable: true
+  desc_tr: Yükleme saati
+  desc_en: Loading time
+  desc_source: curated
+- name: UNLOADDATE
+  type: datetime
+  nullable: true
+  desc_tr: Boşaltma tarihi
+  desc_en: Unloading date
+  desc_source: curated
+- name: UNLOADTIME
+  type: int
+  nullable: true
+  desc_tr: Boşaltma saati
+  desc_en: Unloading time
+  desc_source: curated
+- name: LOADTYPE
+  type: varchar(5)
+  nullable: true
+  desc_tr: Yük cinsi kodu
+  desc_en: Cargo type code
+  desc_source: curated
+- name: LOADTYPEDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: Yük cinsi açıklaması
+  desc_en: Cargo type description
+  desc_source: curated
+- name: LOADAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Yük miktarı
+  desc_en: Cargo quantity
+  desc_source: curated
+- name: LOADUNIT
+  type: varchar(5)
+  nullable: true
+  desc_tr: Yük birimi
+  desc_en: Cargo unit
+  desc_source: curated
+- name: TRANSPORTMODE
+  type: smallint
+  nullable: true
+- name: UNCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: UN numarası (tehlikeli madde)
+  desc_en: UN number (dangerous goods)
+  desc_source: curated
+- name: UNDEF
+  type: varchar(256)
+  nullable: true
+  desc_tr: UN numarası açıklaması (tehlikeli madde)
+  desc_en: UN number description (dangerous goods)
+  desc_source: curated
+- name: SENDERTITLE
+  type: varchar(256)
+  nullable: true
+  desc_tr: Gönderici unvanı
+  desc_en: Sender title
+  desc_source: curated
+- name: SENDERTAXNO
+  type: varchar(12)
+  nullable: true
+  desc_tr: Gönderici vergi numarası
+  desc_en: Sender tax number
+  desc_source: curated
+- name: BUYERTITLE
+  type: varchar(256)
+  nullable: true
+  desc_tr: Alıcı unvanı
+  desc_en: Buyer title
+  desc_source: curated
+- name: BUYERTAXNO
+  type: varchar(12)
+  nullable: true
+  desc_tr: Alıcı vergi numarası
+  desc_en: Buyer tax number
+  desc_source: curated
+- name: FIRMCARGONO
+  type: varchar(31)
+  nullable: true
+- name: LINEEXP
+  type: varchar(256)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: CARGOID
+  type: varchar(31)
+  nullable: true
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+indexes:
+- name: I021_06_UETDSCARGOINFO_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,50 @@
+table: LG_XXX_ITEMCATEGORYLINE
+short: ITEMCATEGORYLINE
+level: firm
+desc_tr: Malzeme kategorisi satırları
+desc_en: Item category lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMCATEGORYREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kategorisi referansı
+  desc_en: Item category reference
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+indexes:
+- name: I021_ITEMCATEGORYLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITEMCATEGORYLINE_I2
+  unique: true
+  primary: false
+  keys:
+  - ITEMCATEGORYREF
+  - LINENO_
+- name: I021_ITEMCATEGORYLINE_I3
+  unique: true
+  primary: false
+  keys:
+  - ITEMREF
+  - ITEMCATEGORYREF

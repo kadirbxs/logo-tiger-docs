@@ -1,0 +1,66 @@
+table: L_LOG
+short: L_LOG
+level: system
+desc_tr: Sistem log kayıtları
+desc_en: System log records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LOGTYPE
+  type: smallint
+  nullable: true
+- name: LINENR
+  type: int
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(121)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: MSGNUM1
+  type: int
+  nullable: true
+  desc_tr: Mesaj numarası 1
+  desc_en: Message number 1
+  desc_source: curated
+- name: MSGNUM2
+  type: int
+  nullable: true
+  desc_tr: Mesaj numarası 2
+  desc_en: Message number 2
+  desc_source: curated
+- name: SESSIONCODE
+  type: varchar(61)
+  nullable: true
+  desc_tr: Oturum kodu
+  desc_en: Session code
+  desc_source: curated
+indexes:
+- name: LOG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: LOG_I2
+  unique: false
+  primary: false
+  keys:
+  - LOGTYPE
+  - SESSIONCODE
+  - LINENR

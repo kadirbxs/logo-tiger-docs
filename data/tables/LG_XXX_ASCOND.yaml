@@ -1,0 +1,172 @@
+table: LG_XXX_ASCOND
+short: ASCOND
+level: firm
+desc_tr: Alış/satış koşulları
+desc_en: Purchase/sales conditions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+  references:
+  - table: L_PRCARDS
+    field: LOGICALREF
+    source: community
+    condition: LINETYPE = 3
+- name: USETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma / satış
+  desc_en: Purchase / sales
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Satınalma için (fiş satırı)
+    en: For Purchase (Voucher Line)
+    source: community
+  - code: 2
+    tr: Satınalma için (fiş geneli)
+    en: For Purchase (Voucher General)
+    source: community
+  - code: 3
+    tr: Satış için (fiş satırı)
+    en: For Sales (Voucher Line)
+    source: community
+  - code: 4
+    tr: Satış için  (fiş geneli)
+    en: For Sales  (Voucher Line)
+    source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Kart referansı
+  desc_en: Card reference
+  desc_source: community
+  references:
+  - table: L_DECARDS
+    field: LOGICALREF
+    source: community
+    condition: LINETYPE = 1
+  - table: L_DECARDS
+    field: LOGICALREF
+    source: community
+    condition: LINETYPE = 2
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: İndirim
+    en: Discount
+    source: community
+  - code: 2
+    tr: Masraf
+    en: Surcharge
+    source: community
+  - code: 3
+    tr: Promosyon
+    en: Promotion
+    source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: STCODES
+  type: varchar(101)
+  nullable: true
+  desc_tr: Malzeme kodu
+  desc_en: Item code
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: CODE
+    source: community
+- name: CICODES
+  type: varchar(101)
+  nullable: true
+  desc_tr: Cari hesap kodu
+  desc_en: Account receivable / payable code
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: CODE
+    source: community
+- name: PAYCODES
+  type: varchar(101)
+  nullable: true
+  desc_tr: Ödeme kodu
+  desc_en: Payment code
+  desc_source: community
+  references:
+  - table: L_PAYPLANS
+    field: CODE
+    source: community
+- name: ITEMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme kartı türü
+  desc_en: Item card type
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_ASCOND_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ASCOND_I2
+  unique: false
+  primary: false
+  keys:
+  - USETYPE
+  - LINENO_

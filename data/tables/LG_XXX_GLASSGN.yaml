@@ -1,0 +1,124 @@
+table: LG_XXX_GLASSGN
+short: GLASSGN
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: community
+  enum:
+  - code: 5
+    tr: Cari Hesap
+    en: null
+    source: community
+  - code: 6
+    tr: Çek/Senet
+    en: null
+    source: community
+  - code: 7
+    tr: Banka
+    en: null
+    source: community
+  - code: 9
+    tr: Hesap
+    en: null
+    source: community
+  - code: 10
+    tr: Kasa
+    en: null
+    source: community
+- name: TRANTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: TRANREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme fişleri referansı
+  desc_en: Item vouchers reference
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+    condition: ModuleNr=25
+- name: ACCREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: ACCDISTTEMPREF
+  type: int
+  nullable: true
+  desc_tr: Hesap dağıtım şablonu referansı
+  desc_en: Account distribution template reference
+  desc_source: curated
+  references:
+  - table: L_ACCDISTTEMP
+    field: LOGICALREF
+    source: community
+- name: EXPLAIN
+  type: varchar(51)
+  nullable: true
+  desc_tr: Mahsup fişi satır açıklaması
+  desc_en: Journal slip line explanation
+  desc_source: community
+indexes:
+- name: I021_GLASSGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_GLASSGN_I2
+  unique: false
+  primary: false
+  keys:
+  - MODULENR
+  - TRANTYPE
+  - TRANREF
+- name: I021_GLASSGN_I3
+  unique: false
+  primary: false
+  keys:
+  - MODULENR
+  - TRANREF
+  - TRANTYPE

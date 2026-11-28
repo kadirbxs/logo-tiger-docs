@@ -1,0 +1,89 @@
+table: LG_XXX_SUPPEVALCRLN
+short: SUPPEVALCRLN
+level: firm
+desc_tr: Tedarikçi değerlendirme kriter satırları
+desc_en: Supplier evaluation criterion lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SPEVALCRREF
+  type: int
+  nullable: true
+  desc_tr: Tedarikçi değerlendirme kriteri referansı
+  desc_en: Supplier evaluation criterion reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: CRTYPE
+  type: smallint
+  nullable: true
+- name: FORMULA
+  type: varchar(251)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: curated
+indexes:
+- name: I021_SUPPEVALCRLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SUPPEVALCRLN_I2
+  unique: true
+  primary: false
+  keys:
+  - SPEVALCRREF
+  - CODE
+- name: I021_SUPPEVALCRLN_I3
+  unique: false
+  primary: false
+  keys:
+  - SPEVALCRREF
+  - LINENO_

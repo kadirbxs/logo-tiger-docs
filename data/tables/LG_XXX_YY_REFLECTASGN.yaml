@@ -1,0 +1,85 @@
+table: LG_XXX_YY_REFLECTASGN
+short: REFLECTASGN
+level: period
+desc_tr: Yansıtma atamaları
+desc_en: Reflection assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REFLECTREF
+  type: int
+  nullable: true
+  desc_tr: Yansıtma referansı
+  desc_en: Reflection reference
+  desc_source: community
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: FICHETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Yansıtma
+    en: Yansıtma
+    source: community
+  - code: 2
+    tr: Yansıtma
+    en: Yansıtma
+    source: community
+  - code: 3
+    tr: Gider Kapatma Fişi
+    en: Gider Kapatma Fişi
+    source: community
+  - code: 4
+    tr: Gelir Kapatma Fişi
+    en: Gelir Kapatma Fişi
+    source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Begin date
+  desc_source: community
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: community
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+indexes:
+- name: I021_06_REFLECTASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_REFLECTASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - ACCFICHEREF
+  - FICHETYPE

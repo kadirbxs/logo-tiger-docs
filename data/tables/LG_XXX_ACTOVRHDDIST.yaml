@@ -1,0 +1,135 @@
+table: LG_XXX_ACTOVRHDDIST
+short: ACTOVRHDDIST
+level: firm
+desc_tr: Gerçekleşen genel gider dağıtımları
+desc_en: Actual overhead distributions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: EXPCENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: OVHDCLNREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider - malzeme satırı referansı
+  desc_en: Overhead item line reference
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTERLN
+    field: LOGICALREF
+    source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: curated
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst satır referansı
+  desc_en: Parent line reference
+  desc_source: community
+  references:
+  - table: L_ACTOVRHDDIST
+    field: LOGICALREF
+    source: community
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: community
+- name: RDTOTAL
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi - toplam
+  desc_en: Reporting currency - total
+  desc_source: community
+- name: REALCAPACITY
+  type: float
+  nullable: true
+  desc_tr: Gerçek kapasite
+  desc_en: Actual capacity
+  desc_source: community
+- name: ACTUNITCOST
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen birim maliyeti
+  desc_en: Actual unit cost
+  desc_source: community
+- name: POSTEDPRDREF
+  type: int
+  nullable: true
+  desc_tr: Yükleme periyodu referansı
+  desc_en: Loading period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: LOADRATE
+  type: float
+  nullable: true
+  desc_tr: Yükleme oranı
+  desc_en: Loading rate
+  desc_source: community
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: EXPCENTERSPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Masraf merkezi özel kodu
+  desc_en: Cost center special code
+  desc_source: curated
+- name: EXPBRANCH
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_ACTOVRHDDIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ACTOVRHDDIST_I2
+  unique: false
+  primary: false
+  keys:
+  - OVHDCLNREF
+  - ACCOUNTREF
+- name: I021_ACTOVRHDDIST_I3
+  unique: false
+  primary: false
+  keys:
+  - PARENTREF

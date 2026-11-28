@@ -1,0 +1,96 @@
+table: LG_XXX_COPRDBOM
+short: COPRDBOM
+level: firm
+desc_tr: Reçete yan ürün atamaları
+desc_en: BOM co-product assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: COPRODREF
+  type: int
+  nullable: true
+  desc_tr: Ek ürün referansı
+  desc_en: Co-Product reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: COPRODVRNTREF
+  type: int
+  nullable: true
+  desc_tr: Ek ürün varyant referansı
+  desc_en: Co-product variant reference
+  desc_source: curated
+indexes:
+- name: I021_COPRDBOM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_COPRDBOM_I2
+  unique: true
+  primary: false
+  keys:
+  - BOMMASTERREF
+  - BOMREVREF
+  - COPRODREF
+  - COPRODVRNTREF
+- name: I021_COPRDBOM_I3
+  unique: true
+  primary: false
+  keys:
+  - COPRODREF
+  - COPRODVRNTREF
+  - BOMMASTERREF
+  - BOMREVREF

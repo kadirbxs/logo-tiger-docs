@@ -1,0 +1,513 @@
+table: LG_XXX_YY_APPROVAL
+short: APPROVAL
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCNR
+  type: varchar(25)
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: GENEXP
+  type: varchar(251)
+  nullable: true
+  desc_tr: Genel açıklama
+  desc_en: General explanation
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: RECTYPE
+  type: smallint
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: APPROVED
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: TRANSREF
+  type: int
+  nullable: true
+- name: LINECOUNT
+  type: smallint
+  nullable: true
+- name: SENDER
+  type: varchar(25)
+  nullable: true
+  desc_tr: Gönderen
+  desc_en: Sender
+  desc_source: curated
+- name: EXPLAIN
+  type: varchar(101)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: FILENAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Dosya adı
+  desc_en: File name
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+- name: DOCREF
+  type: int
+  nullable: true
+  desc_tr: Belge referansı
+  desc_en: Document reference
+  desc_source: curated
+- name: ATTRIBUTE
+  type: smallint
+  nullable: true
+- name: ERRORCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hata kodu
+  desc_en: Error code
+  desc_source: curated
+- name: TIME
+  type: int
+  nullable: true
+  desc_tr: Zaman
+  desc_en: Time
+  desc_source: curated
+- name: SCROSS
+  type: smallint
+  nullable: true
+- name: SUBTYPE
+  type: smallint
+  nullable: true
+- name: DECRYPTED
+  type: smallint
+  nullable: true
+- name: APPROVERGROUPREF
+  type: int
+  nullable: true
+  desc_tr: Onaylayıcı grup referansı
+  desc_en: Approver group reference
+  desc_source: curated
+- name: CUSTOMDATA1
+  type: varchar(51)
+  nullable: true
+- name: CUSTOMDATA2
+  type: varchar(51)
+  nullable: true
+- name: CUSTOMDATA3
+  type: varchar(51)
+  nullable: true
+- name: CUSTOMDATA4
+  type: varchar(51)
+  nullable: true
+- name: PLUGID
+  type: smallint
+  nullable: true
+- name: AUTOPACKREF
+  type: int
+  nullable: true
+- name: OPTYPE
+  type: smallint
+  nullable: true
+- name: DISPCOLOR
+  type: smallint
+  nullable: true
+- name: ARPREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: ENVELOPETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Zarf türü
+  desc_en: Envelope type
+  desc_source: curated
+- name: CONFIRMRES
+  type: smallint
+  nullable: true
+- name: PROFILEID
+  type: smallint
+  nullable: true
+- name: ENVELOPEREF
+  type: int
+  nullable: true
+  desc_tr: Zarf referansı
+  desc_en: Envelope reference
+  desc_source: curated
+- name: RESPCODE
+  type: smallint
+  nullable: true
+- name: READFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Okundu
+  desc_en: Read
+  desc_source: curated
+- name: GBLABEL
+  type: varchar(101)
+  nullable: true
+  desc_tr: Gönderici birim etiketi
+  desc_en: Sender unit label
+  desc_source: curated
+- name: PKLABEL
+  type: varchar(101)
+  nullable: true
+- name: APPRFLOWSTAT
+  type: smallint
+  nullable: true
+- name: APPRFLOWGRP
+  type: smallint
+  nullable: true
+- name: DOCDATE
+  type: datetime
+  nullable: true
+  desc_tr: Belge tarihi
+  desc_en: Document date
+  desc_source: curated
+- name: DOCTOTAL
+  type: float
+  nullable: true
+  desc_tr: Belge toplamı
+  desc_en: Document total
+  desc_source: curated
+- name: DOCEXPLAIN
+  type: varchar(201)
+  nullable: true
+- name: APPRFLOWACTION
+  type: smallint
+  nullable: true
+- name: RESPONSECODE
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt kodu
+  desc_en: Response code
+  desc_source: curated
+- name: RESPONSEDESC
+  type: varchar(256)
+  nullable: true
+  desc_tr: Yanıt açıklaması
+  desc_en: Response description
+  desc_source: curated
+- name: ENVELOPEID
+  type: varchar(41)
+  nullable: true
+  desc_tr: Zarf kimliği
+  desc_en: Envelope ID
+  desc_source: curated
+- name: REFERENCEID
+  type: varchar(41)
+  nullable: true
+- name: SENDERTITLE
+  type: varchar(201)
+  nullable: true
+- name: RESPONSESTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Yanıt durumu
+  desc_en: Response status
+  desc_source: curated
+- name: DESPMATCHINGSTAT
+  type: smallint
+  nullable: true
+- name: EMAILCOUNT
+  type: smallint
+  nullable: true
+  desc_tr: E-posta gönderim sayısı
+  desc_en: E-mail send count
+  desc_source: curated
+- name: SERVERREF
+  type: int
+  nullable: true
+- name: PRINTCOUNT
+  type: int
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DATATYPE
+  type: smallint
+  nullable: true
+- name: DATASIZE
+  type: int
+  nullable: true
+- name: EARCREPREF
+  type: int
+  nullable: true
+  desc_tr: E-Arşiv raporu referansı
+  desc_en: E-Archive report reference
+  desc_source: curated
+- name: OTHERWORKSP
+  type: smallint
+  nullable: true
+- name: GIBRESPONSE
+  type: smallint
+  nullable: true
+  desc_tr: GİB yanıtı
+  desc_en: GIB response
+  desc_source: curated
+- name: RCVRESPONSE
+  type: smallint
+  nullable: true
+- name: LIFECYCLE
+  type: smallint
+  nullable: true
+- name: CURRENTDATE
+  type: datetime
+  nullable: true
+- name: CURRENTTIME
+  type: int
+  nullable: true
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: EARCSENDMOD
+  type: smallint
+  nullable: true
+  desc_tr: E-Arşiv gönderim şekli
+  desc_en: E-Archive sending mode
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: DOCTAXTOTAL
+  type: float
+  nullable: true
+  desc_tr: Belgenin vergi toplamı
+  desc_en: Document tax total
+  desc_source: curated
+- name: DOCTAXEXCLUSIVETOTAL
+  type: float
+  nullable: true
+  desc_tr: Belgenin vergiler hariç toplamı
+  desc_en: Document total excluding taxes
+  desc_source: curated
+- name: DOCCURRENCY
+  type: varchar(7)
+  nullable: true
+- name: SECONDKEY
+  type: varchar(51)
+  nullable: true
+- name: SENDDATE
+  type: datetime
+  nullable: true
+- name: REPORTNO
+  type: varchar(41)
+  nullable: true
+- name: REPORTSTAT
+  type: smallint
+  nullable: true
+- name: REPORTSTATDESC
+  type: varchar(256)
+  nullable: true
+- name: GENEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 2
+  desc_en: General explanation 2
+  desc_source: curated
+- name: EDESPUSERTYP
+  type: smallint
+  nullable: true
+- name: CLRETAILDEF
+  type: varchar(201)
+  nullable: true
+  desc_tr: Perakende müşteri unvanı
+  desc_en: Retail customer name
+  desc_source: curated
+- name: CLRETAILVKN
+  type: varchar(17)
+  nullable: true
+  desc_tr: Perakende müşteri vergi/T.C. kimlik numarası
+  desc_en: Retail customer tax/national ID number
+  desc_source: curated
+- name: CLRETAILEMAIL
+  type: varchar(251)
+  nullable: true
+  desc_tr: Perakende müşteri e-posta adresi
+  desc_en: Retail customer e-mail address
+  desc_source: curated
+- name: DESPSHIPDATE
+  type: int
+  nullable: true
+  desc_tr: İrsaliye sevk tarihi
+  desc_en: Dispatch shipment date
+  desc_source: curated
+- name: DESPSHIPTIME
+  type: int
+  nullable: true
+  desc_tr: İrsaliye sevk saati
+  desc_en: Dispatch shipment time
+  desc_source: curated
+- name: APPROVERUSER
+  type: varchar(21)
+  nullable: true
+  desc_tr: Onaylayan kullanıcı
+  desc_en: Approver user
+  desc_source: curated
+- name: USERNAME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı adı
+  desc_en: User name
+  desc_source: curated
+- name: EDOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: E-Belge türü
+  desc_en: E-Document type
+  desc_source: curated
+- name: DOCTOTALLOCAL
+  type: float
+  nullable: true
+  desc_tr: Belge toplamı (yerel para birimi)
+  desc_en: Document total (local currency)
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: FACTORY
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: WAREHOUSE
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: TEMPCODE
+  type: varchar(101)
+  nullable: true
+- name: EINVOICETYP
+  type: smallint
+  nullable: true
+  desc_tr: E-Fatura tipi
+  desc_en: E-Invoice type
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+- name: MAPPINGBRFRM
+  type: smallint
+  nullable: true
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: curated
+indexes:
+- name: I021_06_APPROVAL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_APPROVAL_I10
+  unique: false
+  primary: false
+  keys:
+  - FILENAME
+- name: I021_06_APPROVAL_I11
+  unique: false
+  primary: false
+  keys:
+  - OPTYPE
+  - FILENAME
+  - ENVELOPEID
+- name: I021_06_APPROVAL_I12
+  unique: false
+  primary: false
+  keys:
+  - ENVELOPEREF
+- name: I021_06_APPROVAL_I13
+  unique: false
+  primary: false
+  keys:
+  - DOCNR
+- name: I021_06_APPROVAL_I14
+  unique: false
+  primary: false
+  keys:
+  - TRANSREF
+- name: I021_06_APPROVAL_I15
+  unique: false
+  primary: false
+  keys:
+  - CURRENTDATE
+- name: I021_06_APPROVAL_I2
+  unique: false
+  primary: false
+  keys:
+  - RECTYPE
+  - FILENAME
+- name: I021_06_APPROVAL_I3
+  unique: false
+  primary: false
+  keys:
+  - RECTYPE
+  - TRCODE
+- name: I021_06_APPROVAL_I4
+  unique: false
+  primary: false
+  keys:
+  - CUSTOMDATA1
+- name: I021_06_APPROVAL_I5
+  unique: false
+  primary: false
+  keys:
+  - CUSTOMDATA2
+- name: I021_06_APPROVAL_I8
+  unique: false
+  primary: false
+  keys:
+  - OPTYPE
+  - STATUS
+- name: I021_06_APPROVAL_I9
+  unique: false
+  primary: false
+  keys:
+  - RECTYPE
+  - STATUS
+  - OPTYPE

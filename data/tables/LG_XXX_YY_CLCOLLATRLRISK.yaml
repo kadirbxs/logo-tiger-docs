@@ -1,0 +1,148 @@
+table: LG_XXX_YY_CLCOLLATRLRISK
+short: CLCOLLATRLRISK
+level: period
+desc_tr: Cari hesap teminat risk bilgileri
+desc_en: Account collateral risk information
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: RISKTYPE
+  type: smallint
+  nullable: true
+- name: RISKOVER
+  type: smallint
+  nullable: true
+- name: ORDRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Sipariş risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when order risk limit is exceeded
+  desc_source: curated
+- name: DESPRISKOVER
+  type: smallint
+  nullable: true
+- name: USEREPRISK
+  type: smallint
+  nullable: true
+- name: PCOLLATRLTOTAL
+  type: float
+  nullable: true
+- name: REPPCOLLATRLTOTAL
+  type: float
+  nullable: true
+- name: SCOLLATRLTOTAL
+  type: float
+  nullable: true
+- name: REPSCOLLATRLTOTAL
+  type: float
+  nullable: true
+- name: RISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Risk toplamı
+  desc_en: Credit total
+  desc_source: curated
+- name: REPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Risk toplamı (raporlama dövizi)
+  desc_en: Credit total (reporting currency)
+  desc_source: curated
+- name: DESPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk toplamı
+  desc_en: Dispatch risk total
+  desc_source: curated
+- name: REPDESPRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: İrsaliye risk toplamı (raporlama dövizi)
+  desc_en: Dispatch credit total (reporting currency)
+  desc_source: curated
+- name: RISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Risk limiti
+  desc_en: Credit limit
+  desc_source: curated
+- name: REPRISKLIMIT
+  type: float
+  nullable: true
+  desc_tr: Risk limiti (raporlama dövizi)
+  desc_en: Credit limit (reporting currency)
+  desc_source: curated
+- name: RISKBALANCED
+  type: float
+  nullable: true
+- name: REPRISKBALANCED
+  type: float
+  nullable: true
+- name: ORDRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı
+  desc_en: Order risk total
+  desc_source: curated
+- name: REPORDRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı (raporlama dövizi)
+  desc_en: Order credit total (reporting currency)
+  desc_source: curated
+- name: ORDRISKTOTALSUGG
+  type: float
+  nullable: true
+  desc_tr: Öneri siparişler risk toplamı
+  desc_en: Suggested orders risk total
+  desc_source: curated
+- name: REPORDRISKTOTALSUGG
+  type: float
+  nullable: true
+  desc_tr: Sipariş risk toplamı (öneri, raporlama dövizi)
+  desc_en: Order credit total (suggestion, reporting currency)
+  desc_source: curated
+- name: RISKFACTOR
+  type: float
+  nullable: true
+  desc_tr: Risk faktörü
+  desc_en: Risk factor
+  desc_source: curated
+- name: SEPARATECSRISKTOTAL
+  type: smallint
+  nullable: true
+- name: CSRISKOVER
+  type: smallint
+  nullable: true
+- name: CSRISKTOTAL
+  type: float
+  nullable: true
+- name: REPCSRISKTOTAL
+  type: float
+  nullable: true
+  desc_tr: Çek/senet risk toplamı (raporlama dövizi)
+  desc_en: Check/note credit total (reporting currency)
+  desc_source: curated
+indexes:
+- name: I021_06_CLCOLLATRLRISK_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLCOLLATRLRISK_I2
+  unique: true
+  primary: false
+  keys:
+  - CLCARDREF

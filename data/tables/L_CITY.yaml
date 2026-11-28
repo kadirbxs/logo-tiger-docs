@@ -1,0 +1,79 @@
+table: L_CITY
+short: L_CITY
+level: system
+desc_tr: İller
+desc_en: Cities
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: COUNTRY
+  type: int
+  nullable: true
+  desc_tr: Ülke referansı
+  desc_en: Country reference
+  desc_source: curated
+- name: NAME
+  type: varchar(41)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: CODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: NAME2
+  type: varchar(41)
+  nullable: true
+- name: NETFLAG
+  type: varchar(37)
+  nullable: true
+indexes:
+- name: CITY_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CITY_I2
+  unique: true
+  primary: false
+  keys:
+  - COUNTRY
+  - NAME
+- name: CITY_I3
+  unique: false
+  primary: false
+  keys:
+  - NAME
+- name: CITY_I4
+  unique: false
+  primary: false
+  keys:
+  - COUNTRY
+  - CODE

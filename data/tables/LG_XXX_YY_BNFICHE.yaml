@@ -1,0 +1,450 @@
+table: LG_XXX_YY_BNFICHE
+short: BNFICHE
+level: period
+desc_tr: Banka fişleri
+desc_en: Bank slips
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: FICHENO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Fiş numarası
+  desc_en: Voucher number
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: community
+  enum:
+  - code: 6
+    tr: Çek/Senet
+    en: Checks/P.notes
+    source: community
+  - code: 7
+    tr: Banka
+    en: Bank
+    source: community
+  - code: 10
+    tr: Kasa
+    en: Safe Deposit
+    source: community
+- name: SOURCEFREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak fiş referansı
+  desc_en: Source voucher reference
+  desc_source: curated
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: SIGN
+  type: smallint
+  nullable: true
+  desc_tr: Borç/Alacak işareti
+  desc_en: Debit / credit sign
+  desc_source: community
+- name: DEBITTOT
+  type: float
+  nullable: true
+  desc_tr: Borç toplamı
+  desc_en: Debit total
+  desc_source: community
+- name: CREDITTOT
+  type: float
+  nullable: true
+  desc_tr: Alacak toplamı
+  desc_en: Credit total
+  desc_source: community
+- name: GENEXP1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 1
+  desc_en: General explanation 1
+  desc_source: curated
+- name: GENEXP2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 2
+  desc_en: General explanation 2
+  desc_source: curated
+- name: GENEXP3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 3
+  desc_en: General explanation 3
+  desc_source: curated
+- name: GENEXP4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 4
+  desc_en: General explanation 4
+  desc_source: curated
+- name: GENEXP5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 5
+  desc_en: General explanation 5
+  desc_source: curated
+- name: GENEXP6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Genel açıklama 6
+  desc_en: General explanation 6
+  desc_source: curated
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: CANCELLEDACC
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirme iptal edildi
+  desc_en: Accounting posting cancelled
+  desc_source: curated
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+  references:
+  - table: L_EMFICHE
+    field: LOGICALREF
+    source: community
+- name: GENEXCTYP
+  type: smallint
+  nullable: true
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: REPDEBIT
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden borç toplamı
+  desc_en: Debit total in reporting currency
+  desc_source: curated
+- name: REPCREDIT
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden alacak toplamı
+  desc_en: Credit total in reporting currency
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: CRCARDWZD
+  type: smallint
+  nullable: true
+- name: BNACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: TRANGRPNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: İşlem grubu numarası
+  desc_en: Transaction group number
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: COLLATROLLREF
+  type: int
+  nullable: true
+  desc_tr: Teminat bordrosu referansı
+  desc_en: Collateral slip reference
+  desc_source: curated
+- name: COLLATTRNREF
+  type: int
+  nullable: true
+  desc_tr: Teminat hareketi referansı
+  desc_en: Collateral transaction reference
+  desc_source: curated
+- name: BNCRREF
+  type: int
+  nullable: true
+  desc_tr: Banka kredisi referansı
+  desc_en: Bank loan reference
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: REFLECTED
+  type: smallint
+  nullable: true
+  desc_tr: Yansıtıldı
+  desc_en: Reflected
+  desc_source: curated
+- name: REFLACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Yansıtma muhasebe fişi referansı
+  desc_en: Reflection accounting voucher reference
+  desc_source: curated
+- name: CANCELLEDREFLACC
+  type: smallint
+  nullable: true
+  desc_tr: Yansıtma muhasebeleştirmesi iptal edildi
+  desc_en: Reflection accounting posting cancelled
+  desc_source: curated
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: COLLATCARDREF
+  type: int
+  nullable: true
+  desc_tr: Teminat kartı referansı
+  desc_en: Collateral card reference
+  desc_source: curated
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: CRCARDWZDPER
+  type: smallint
+  nullable: true
+- name: LEASINGREF
+  type: int
+  nullable: true
+  desc_tr: Leasing kaydı referansı
+  desc_en: Leasing record reference
+  desc_source: curated
+- name: OFFERREF
+  type: int
+  nullable: true
+  desc_tr: Teklif referansı
+  desc_en: Offer reference
+  desc_source: curated
+- name: CRCARDFCREF
+  type: int
+  nullable: true
+- name: FROMCREDITCLOSE
+  type: smallint
+  nullable: true
+- name: FROMCURDIFFPROC
+  type: smallint
+  nullable: true
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Fiş saati
+  desc_en: Voucher time
+  desc_source: curated
+- name: FROMCRSTRUCT
+  type: smallint
+  nullable: true
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: GIBACCFICHEREF
+  type: int
+  nullable: true
+- name: EXIMVAT
+  type: smallint
+  nullable: true
+- name: PARTIALCSPAYREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_BNFICHE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_BNFICHE_I2
+  unique: true
+  primary: false
+  keys:
+  - TRCODE
+  - FICHENO
+- name: I021_06_BNFICHE_I3
+  unique: true
+  primary: false
+  keys:
+  - DATE_
+  - TRCODE
+  - FICHENO
+- name: I021_06_BNFICHE_I4
+  unique: false
+  primary: false
+  keys:
+  - ACCFICHEREF
+- name: I021_06_BNFICHE_I5
+  unique: false
+  primary: false
+  keys:
+  - GUID

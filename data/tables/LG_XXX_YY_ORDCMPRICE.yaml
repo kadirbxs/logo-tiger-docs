@@ -1,0 +1,44 @@
+table: LG_XXX_YY_ORDCMPRICE
+short: ORDCMPRICE
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ORDFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fişi referansı
+  desc_en: Order reference
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: PRICETYPECODE
+  type: varchar(21)
+  nullable: true
+- name: PRICE
+  type: float
+  nullable: true
+- name: DEFAULTFLG
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+indexes:
+- name: I021_06_ORDCMPRICE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

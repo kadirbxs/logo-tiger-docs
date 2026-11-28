@@ -1,0 +1,161 @@
+table: L_CAPISIGN
+short: L_CAPISIGN
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SIGN
+  type: varchar(51)
+  nullable: true
+- name: VERS
+  type: int
+  nullable: true
+- name: KEY1
+  type: smallint
+  nullable: true
+- name: KEY2
+  type: smallint
+  nullable: true
+- name: KEY3
+  type: smallint
+  nullable: true
+- name: KEY4
+  type: smallint
+  nullable: true
+- name: WEBACC
+  type: varchar(31)
+  nullable: true
+- name: WEBSERVER
+  type: varchar(255)
+  nullable: true
+- name: MTYPE
+  type: smallint
+  nullable: true
+- name: OTHERPRGPATH
+  type: varchar(81)
+  nullable: true
+- name: ESLIBRARY
+  type: smallint
+  nullable: true
+- name: NOTUSEHINT
+  type: smallint
+  nullable: true
+- name: USESITEBTERM
+  type: smallint
+  nullable: true
+- name: LCONNUSER
+  type: varchar(31)
+  nullable: true
+- name: LCONNUSERPASS
+  type: varchar(32)
+  nullable: true
+- name: WEBLINK
+  type: varchar(255)
+  nullable: true
+- name: EMAILSERVERADDR
+  type: varchar(255)
+  nullable: true
+  desc_tr: E-posta sunucu adresi
+  desc_en: E-mail server address
+  desc_source: curated
+- name: EMAILADDR
+  type: varchar(255)
+  nullable: true
+  desc_tr: E-posta adresi
+  desc_en: E-mail address
+  desc_source: curated
+- name: EMAILUSERNAME
+  type: varchar(255)
+  nullable: true
+  desc_tr: E-posta kullanıcı adı
+  desc_en: E-mail user name
+  desc_source: curated
+- name: EMAILPASS
+  type: varchar(255)
+  nullable: true
+  desc_tr: E-posta şifresi
+  desc_en: E-mail password
+  desc_source: curated
+- name: EMAILSERVERPORT
+  type: int
+  nullable: true
+  desc_tr: E-posta sunucu portu
+  desc_en: E-mail server port
+  desc_source: curated
+- name: USETLS
+  type: smallint
+  nullable: true
+  desc_tr: TLS kullanılır
+  desc_en: Uses TLS
+  desc_source: curated
+- name: SSLTYPE
+  type: smallint
+  nullable: true
+- name: LDBBACKUPWEBSRVURL
+  type: varchar(201)
+  nullable: true
+- name: LDBBACKUPEXECAVREG
+  type: smallint
+  nullable: true
+- name: LDBBACKUPREPORTLINK
+  type: varchar(201)
+  nullable: true
+- name: MAXDOPNR
+  type: smallint
+  nullable: true
+- name: TIGERHR
+  type: smallint
+  nullable: true
+- name: LDBBACKUPDATASETNAME
+  type: varchar(201)
+  nullable: true
+- name: LDBBACKUPUSERPASS
+  type: varchar(32)
+  nullable: true
+- name: LDBBACKUPUSER
+  type: varchar(201)
+  nullable: true
+- name: LDBBACKUPDOMAIN
+  type: varchar(201)
+  nullable: true
+- name: LDBBACKUPDATASETID
+  type: varchar(201)
+  nullable: true
+- name: LDBBACKUPDOMAINIP
+  type: varchar(51)
+  nullable: true
+- name: TIGERHRABSENCE
+  type: smallint
+  nullable: true
+- name: LICCHECKDATE
+  type: datetime
+  nullable: true
+  desc_tr: Lisans kontrol tarihi
+  desc_en: License check date
+  desc_source: curated
+- name: EBEYANNAMEVERS
+  type: int
+  nullable: true
+  desc_tr: E-Beyanname sürümü
+  desc_en: E-Declaration version
+  desc_source: curated
+- name: EBOOKVERS
+  type: int
+  nullable: true
+  desc_tr: E-Defter sürümü
+  desc_en: E-Ledger version
+  desc_source: curated
+indexes:
+- name: CAPISIGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

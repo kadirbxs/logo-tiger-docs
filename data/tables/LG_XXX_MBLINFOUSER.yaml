@@ -1,0 +1,65 @@
+table: LG_XXX_MBLINFOUSER
+short: MBLINFOUSER
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USERTYPE
+  type: smallint
+  nullable: true
+- name: CARDREF
+  type: int
+  nullable: true
+- name: NAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: PHONENUMBER
+  type: varchar(31)
+  nullable: true
+  desc_tr: Telefon numarası
+  desc_en: Phone number
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: MBLTYPE
+  type: int
+  nullable: true
+- name: TCKNO
+  type: varchar(16)
+  nullable: true
+  desc_tr: T.C. kimlik numarası
+  desc_en: Turkish ID number
+  desc_source: curated
+indexes:
+- name: I021_MBLINFOUSER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

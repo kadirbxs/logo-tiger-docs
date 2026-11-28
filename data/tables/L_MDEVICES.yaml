@@ -1,0 +1,58 @@
+table: L_MDEVICES
+short: L_MDEVICES
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: IDMUSERID
+  type: varchar(251)
+  nullable: true
+- name: DEVICEID
+  type: varchar(251)
+  nullable: true
+  desc_tr: Cihaz kimliği
+  desc_en: Device ID
+  desc_source: curated
+- name: MODEL
+  type: varchar(251)
+  nullable: true
+  desc_tr: Cihaz modeli
+  desc_en: Device model
+  desc_source: curated
+- name: VERSION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sürüm
+  desc_en: Version
+  desc_source: curated
+- name: OSTYPE
+  type: varchar(51)
+  nullable: true
+  desc_tr: İşletim sistemi türü
+  desc_en: Operating system type
+  desc_source: curated
+- name: TOKEN
+  type: varchar(251)
+  nullable: true
+  desc_tr: Cihaz belirteci (token)
+  desc_en: Device token
+  desc_source: curated
+indexes:
+- name: MDEVICES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: MDEVICES_I2
+  unique: false
+  primary: false
+  keys:
+  - IDMUSERID

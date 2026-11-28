@@ -1,0 +1,62 @@
+table: LG_XXX_VEHICLECLSHIP
+short: VEHICLECLSHIP
+level: firm
+desc_tr: Araç - cari hesap sevkiyat günleri
+desc_en: Vehicle to account delivery days
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: VEHICLEREF
+  type: int
+  nullable: true
+  desc_tr: Araç referansı
+  desc_en: Vehicle reference
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: SHIPINFOREF
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat adresi referansı
+  desc_en: Shipping address reference
+  desc_source: curated
+- name: DAYNR
+  type: smallint
+  nullable: true
+- name: SHIPBEGTIME
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat başlangıç saati
+  desc_en: Shipment start time
+  desc_source: curated
+- name: SHIPENDTIME
+  type: int
+  nullable: true
+  desc_tr: Sevkiyat bitiş saati
+  desc_en: Shipment end time
+  desc_source: curated
+- name: CANGO
+  type: smallint
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+indexes:
+- name: I021_VEHICLECLSHIP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

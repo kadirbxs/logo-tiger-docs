@@ -1,0 +1,84 @@
+table: L_GOUSERS
+short: L_GOUSERS
+level: system
+desc_tr: Kullanıcı oturum kayıtları
+desc_en: User login records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: USRNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: TERMNR
+  type: smallint
+  nullable: true
+- name: LLOGINDATE
+  type: int
+  nullable: true
+  desc_tr: Son giriş tarihi
+  desc_en: Last login date
+  desc_source: curated
+- name: LLOGINTIME
+  type: int
+  nullable: true
+  desc_tr: Son giriş saati
+  desc_en: Last login time
+  desc_source: curated
+- name: LLOGOUTDATE
+  type: int
+  nullable: true
+  desc_tr: Son çıkış tarihi
+  desc_en: Last logout date
+  desc_source: curated
+- name: LLOGOUTTIME
+  type: int
+  nullable: true
+  desc_tr: Son çıkış saati
+  desc_en: Last logout time
+  desc_source: curated
+- name: ABNTERMS
+  type: int
+  nullable: true
+- name: TDEFERRORS
+  type: int
+  nullable: true
+- name: APPNAME
+  type: varchar(129)
+  nullable: true
+  desc_tr: Uygulama adı
+  desc_en: Application name
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+indexes:
+- name: GOUSERS_I1
+  unique: false
+  primary: false
+  keys:
+  - USRNR
+  - TERMNR
+  - FIRMNR
+- name: GOUSERS_I2
+  unique: false
+  primary: false
+  keys:
+  - TERMNR
+  - USRNR
+- name: GOUSERS_I3
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

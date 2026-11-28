@@ -1,0 +1,63 @@
+table: LG_XXX_YY_IMPSRVREL
+short: IMPSRVREL
+level: period
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SRVCRDREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet kartları referansı
+  desc_en: Service cards reference
+  desc_source: community
+- name: INVOICEREF
+  type: int
+  nullable: true
+  desc_tr: Fatura referansı
+  desc_en: Invoices reference
+  desc_source: community
+- name: DISTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Dağıtım türü
+  desc_en: Distribution type
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: Material Value
+    en: Material Value
+    source: community
+  - code: 2
+    tr: Material Quantity
+    en: Material Quantity
+    source: community
+  - code: 3
+    tr: Weight
+    en: Weight
+    source: community
+  - code: 4
+    tr: Volume
+    en: Volume
+    source: community
+  - code: 5
+    tr: Rate
+    en: Rate
+    source: community
+  - code: 6
+    tr: Amount
+    en: Amount
+    source: community
+indexes:
+- name: I021_06_IMPSRVREL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

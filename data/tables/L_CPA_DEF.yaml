@@ -1,0 +1,52 @@
+table: L_CPA_DEF
+short: L_CPA_DEF
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CPAREF
+  type: int
+  nullable: true
+- name: INDEX_
+  type: int
+  nullable: true
+- name: DESCRIPTION
+  type: varchar(255)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: SCOPE
+  type: varchar(255)
+  nullable: true
+- name: OUTOFSCOPE
+  type: varchar(255)
+  nullable: true
+- name: ALSOSCOPE
+  type: varchar(255)
+  nullable: true
+indexes:
+- name: CPA_DEF_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CPA_DEF_I2
+  unique: false
+  primary: false
+  keys:
+  - CPAREF
+- name: CPA_DEF_I3
+  unique: true
+  primary: false
+  keys:
+  - CPAREF
+  - INDEX_

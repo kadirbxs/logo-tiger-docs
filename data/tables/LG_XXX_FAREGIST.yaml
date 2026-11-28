@@ -1,0 +1,870 @@
+table: LG_XXX_FAREGIST
+short: FAREGIST
+level: firm
+desc_tr: Sabit kıymet kayıtları
+desc_en: Fixed asset records
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: REGCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Kayıt kodu
+  desc_en: Record code
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: TRANSFER
+  type: smallint
+  nullable: true
+  desc_tr: Devir / yeni kayıt
+  desc_en: Carrying over / new record
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Aktarım İçin
+    en: For Transfer
+    source: community
+  - code: 0
+    tr: Satınalma için
+    en: For Purchase
+    source: community
+- name: CRDREF
+  type: int
+  nullable: true
+  desc_tr: Kart referansı
+  desc_en: Card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Hareket referansı (malzeme fişi / irsaliye)
+  desc_en: Transaction reference (material voucher / Receipt-Dispatch)
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+- name: DATEIN
+  type: datetime
+  nullable: true
+  desc_tr: Alım tarihi
+  desc_en: Purchase date
+  desc_source: community
+- name: DATEOFDEPR
+  type: datetime
+  nullable: true
+  desc_tr: Amortisman başlangıcı
+  desc_en: Depreciation start
+  desc_source: community
+- name: QUANTITY
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: TOTOUT
+  type: float
+  nullable: true
+  desc_tr: İndirilen miktar
+  desc_en: Decreased quantity
+  desc_source: community
+- name: INVALUE
+  type: float
+  nullable: true
+  desc_tr: Giriş maliyeti
+  desc_en: Input cost
+  desc_source: community
+- name: VATAMOUNT
+  type: float
+  nullable: true
+  desc_tr: İndirilecek KDV
+  desc_en: Deferred VAT
+  desc_source: community
+- name: VATDUR
+  type: smallint
+  nullable: true
+  desc_tr: KDV süresi
+  desc_en: VAT duration
+  desc_source: community
+- name: DEPRRATE
+  type: float
+  nullable: true
+  desc_tr: Amortisman oranı
+  desc_en: Depreciation rate
+  desc_source: community
+- name: DEPRDUR
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman periyodu
+  desc_en: Depreciation period
+  desc_source: community
+- name: DEPRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman türü
+  desc_en: Depreciation type
+  desc_source: community
+- name: REVFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Değerleme işareti
+  desc_en: Revaluation flag
+  desc_source: community
+- name: REVDEPFLAG
+  type: smallint
+  nullable: true
+  desc_tr: Değerleme amortisman işareti
+  desc_en: Revaluation depreciation flag
+  desc_source: community
+- name: PARTDEP
+  type: smallint
+  nullable: true
+  desc_tr: Parçalı amortisman
+  desc_en: Partial depreciation
+  desc_source: community
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: INVALUEX
+  type: float
+  nullable: true
+  desc_tr: Giriş maliyeti (RD)
+  desc_en: Input cost (reporting currency)
+  desc_source: community
+- name: EXPTOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam masraf
+  desc_en: Total expense
+  desc_source: community
+- name: ACCUMDEPR
+  type: float
+  nullable: true
+  desc_tr: Toplam amortisman
+  desc_en: Total depreciation
+  desc_source: community
+- name: ACCUMREVAL
+  type: float
+  nullable: true
+  desc_tr: Toplam yeniden değerleme
+  desc_en: Total revaluation
+  desc_source: community
+- name: EXPTOTALX
+  type: float
+  nullable: true
+  desc_tr: Toplam masraf (RD)
+  desc_en: Total expense (reporting currency)
+  desc_source: community
+- name: ACCUMDEPRX
+  type: float
+  nullable: true
+  desc_tr: Birikmiş amortisman (raporlama dövizi)
+  desc_en: Accumulated depreciation (reporting currency)
+  desc_source: community
+- name: ACCUMREVALX
+  type: float
+  nullable: true
+  desc_tr: Birikmiş yeniden değerleme (raporlama dövizi)
+  desc_en: Accumulated revaluation (reporting currency)
+  desc_source: curated
+- name: DEPRTYPE2
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif amortisman türü
+  desc_en: Alternative depreciation type
+  desc_source: community
+- name: DEPRRATE2
+  type: float
+  nullable: true
+  desc_tr: Alternatif amortisman oranı
+  desc_en: Alternative depreciation rate
+  desc_source: community
+- name: DEPRDUR2
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif amortisman periyodu
+  desc_en: Alternative depreciation period
+  desc_source: community
+- name: REVALFLAG2
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif yeniden değerleme işareti
+  desc_en: Alternative revaluation flag
+  desc_source: community
+- name: REVDEPRFLAG2
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif amortisman değerleme işareti
+  desc_en: Alternative revaluation depreciation flag
+  desc_source: community
+- name: BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme
+  desc_en: Registered fixed asset revaluation
+  desc_source: community
+- name: BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet amortismanı
+  desc_en: Registered fixed asset depreciation
+  desc_source: community
+- name: BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme amortismanı
+  desc_en: Registered fixed asset revaluation depreciation
+  desc_source: community
+- name: BEGREVALX
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme (RD)
+  desc_en: Registered fixed asset revalution (reporting currency)
+  desc_source: community
+- name: BEGDEPRX
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet amortismanı (RD)
+  desc_en: Registered fixed asset depreciation (reporting currency)
+  desc_source: community
+- name: BEGREVDEPRX
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme amortismanı (RD)
+  desc_en: Registered fixed asset revalution depreciation (reporting currency)
+  desc_source: community
+- name: OPVALS_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme (açılışta)
+  desc_en: Registered fixed asset revaluation (at opening)
+  desc_source: community
+- name: OPVALS_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet amortismanı (açılışta)
+  desc_en: Registered fixed asset depreciation (at opening)
+  desc_source: community
+- name: OPVALS_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme amortismanı (açılışta)
+  desc_en: Registered fixed asset revaluation depreciation (at opening)
+  desc_source: community
+- name: OPVALSX_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme (açılışta, RD)
+  desc_en: Registered fixed asset revaluation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSX_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet amortismanı (açılışta, RD)
+  desc_en: Registered fixed asset depreciation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSX_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Kayıtlı sabit kıymet değerleme amortismanı (açılışta, RD)
+  desc_en: Registered fixed asset revaluation depreciation (at opening, reporting currency)
+  desc_source: community
+- name: DATEOFDEPR2
+  type: int
+  nullable: true
+  desc_tr: Amortisman başlangıcı 2
+  desc_en: Depreciation start 2
+  desc_source: community
+- name: PARTDEP2
+  type: smallint
+  nullable: true
+  desc_tr: Parçalı amortisman 2
+  desc_en: Partial depreciation 2
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: DEPRTYPE3
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman türü
+  desc_en: Inflation accounting depreciation type
+  desc_source: community
+- name: DEPRRATE3
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman oranı
+  desc_en: Inflation accounting depreciation rate
+  desc_source: community
+- name: DEPRDUR3
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman periyodu
+  desc_en: Inflation accounting depreciation period
+  desc_source: community
+- name: PARTDEP3
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi parçalı amortisman
+  desc_en: Inflation accounting partial depreciation
+  desc_source: community
+- name: DATEOFDEPR3
+  type: datetime
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman tarihi
+  desc_en: Inflation accounting depreciation date
+  desc_source: community
+- name: OPVALSINF_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme (devir)
+  desc_en: Inflation accounting fixed asset revaluation (at opening)
+  desc_source: curated
+- name: OPVALSINF_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon düzeltmeli devreden birikmiş amortisman
+  desc_en: Inflation-adjusted carried-over accumulated depreciation
+  desc_source: curated
+- name: OPVALSINF_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme amortismanı (devir)
+  desc_en: Inflation accounting registered fixed asset revaluation depreciation (at opening)
+  desc_source: community
+- name: OPVALSINFX_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme (devir, RD)
+  desc_en: Inflation accounting registered fixed asset revaluation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSINFX_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet amortismanı (devir, RD)
+  desc_en: Inflation accounting registered fixed asset depreciation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSINFX_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme amortismanı (devir, RD)
+  desc_en: Inflation accounting registered fixed asset revaluation depreciation (at opening, reporting currency)
+  desc_source: community
+- name: DIFFPRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı
+  desc_en: Price difference
+  desc_source: community
+- name: DIFFREPPRICE
+  type: float
+  nullable: true
+  desc_tr: Fiyat farkı (RD)
+  desc_en: Price difference (rep. curr)
+  desc_source: community
+- name: INFIDX
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi
+  desc_en: Inflation index
+  desc_source: community
+- name: INVDISCINCL
+  type: smallint
+  nullable: true
+  desc_tr: Yatırım indirimine tabi
+  desc_en: Subject to investment allowance
+  desc_source: curated
+- name: INVDISCRATE
+  type: float
+  nullable: true
+  desc_tr: Yatırım indirim oranı
+  desc_en: Investment discount rate
+  desc_source: community
+- name: ANNUALDISTVAL
+  type: smallint
+  nullable: true
+  desc_tr: Yıllara yaygın maliyet kullanılacak
+  desc_en: Yearly costing will be used
+  desc_source: community
+- name: INFLBASEDVALUE
+  type: float
+  nullable: true
+  desc_tr: Enflasyon düzeltmesine esas tutar
+  desc_en: Inflation adjustment base amount
+  desc_source: curated
+- name: REGDEFINITION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Sabit kıymet kaydı açıklaması
+  desc_en: Fixed asset record definition
+  desc_source: community
+- name: DEPRTYPE4
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman türü
+  desc_en: Inflation accounting depreciation type
+  desc_source: community
+- name: DEPRRATE4
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman oranı
+  desc_en: Inflation accounting depreciation rate
+  desc_source: community
+- name: DEPRDUR4
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman periyodu
+  desc_en: Inflation accounting depreciation period
+  desc_source: community
+- name: PARTDEP4
+  type: smallint
+  nullable: true
+  desc_tr: Enflasyon muhasebesi parçalı amortisman
+  desc_en: Inflation accounting partial depreciation
+  desc_source: community
+- name: DATEOFDEPR4
+  type: datetime
+  nullable: true
+  desc_tr: Enflasyon muhasebesi amortisman tarihi
+  desc_en: Inflation accounting depreciation date
+  desc_source: community
+- name: OPVALSINF2_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme (devir)
+  desc_en: Inflation accounting fixed asset revaluation (at opening)
+  desc_source: curated
+- name: OPVALSINF2_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet amortismanı (devir)
+  desc_en: Inflation accounting registered fixed asset depreciation (at opening)
+  desc_source: community
+- name: OPVALSINF2_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme amortismanı (devir)
+  desc_en: Inflation accounting registered fixed asset revaluation depreciation (at opening)
+  desc_source: community
+- name: OPVALSINFX2_BEGREVAL
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme (devir, RD)
+  desc_en: Inflation accounting registered fixed asset revaluation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSINFX2_BEGDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet amortismanı (devir, RD)
+  desc_en: Inflation accounting registered fixed asset depreciation (at opening, reporting currency)
+  desc_source: community
+- name: OPVALSINFX2_BEGREVDEPR
+  type: float
+  nullable: true
+  desc_tr: Enflasyon muhasebesi sabit kıymet değerleme amortismanı (devir, RD)
+  desc_en: Inflation accounting registered fixed asset revaluation depreciation (at opening, reporting currency)
+  desc_source: community
+- name: INFIDX2
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi 2
+  desc_en: Inflation index 2
+  desc_source: community
+- name: ANNUALDISTVAL2
+  type: smallint
+  nullable: true
+  desc_tr: Yıllara yaygın maliyet kullanılacak
+  desc_en: Yearly costing will be used
+  desc_source: community
+- name: INFLBASEDVALUE2
+  type: float
+  nullable: true
+  desc_tr: Enflasyon düzeltmesine esas tutar 2
+  desc_en: Inflation adjustment base amount 2
+  desc_source: curated
+- name: DATEACTIVE
+  type: datetime
+  nullable: true
+  desc_tr: Aktif tarihi
+  desc_en: Active date
+  desc_source: community
+- name: TAXEXPRATE2
+  type: float
+  nullable: true
+- name: TAXACCFLAG
+  type: smallint
+  nullable: true
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: REGTYPCOD
+  type: varchar(25)
+  nullable: true
+- name: REGTYPDEF
+  type: varchar(51)
+  nullable: true
+- name: REGEXPENSCOD
+  type: varchar(25)
+  nullable: true
+- name: REGEXPENSDEF
+  type: varchar(51)
+  nullable: true
+- name: DEPRSTPREASN
+  type: smallint
+  nullable: true
+  desc_tr: Amortisman durdurma nedeni
+  desc_en: Depreciation stop reason
+  desc_source: curated
+- name: DEPRSTPDATE
+  type: datetime
+  nullable: true
+  desc_tr: Amortisman durdurma tarihi
+  desc_en: Depreciation stop date
+  desc_source: curated
+- name: PRODCAPACITY
+  type: float
+  nullable: true
+- name: CAPACITYUNIT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kapasite birimi
+  desc_en: Capacity unit
+  desc_source: curated
+- name: TAXEXPTYP2
+  type: smallint
+  nullable: true
+- name: CURRTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Döviz türü
+  desc_en: Currency type
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: APPROVE
+  type: smallint
+  nullable: true
+  desc_tr: Onay durumu
+  desc_en: Approval status
+  desc_source: curated
+- name: APPROVEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Onay tarihi
+  desc_en: Approval date
+  desc_source: curated
+- name: DATEOFDEPR5
+  type: int
+  nullable: true
+- name: DEPRRATE5
+  type: float
+  nullable: true
+- name: DEPRDUR5
+  type: smallint
+  nullable: true
+- name: DEPRTYPE5
+  type: smallint
+  nullable: true
+- name: REVALFLAG5
+  type: smallint
+  nullable: true
+- name: REVDEPRFLAG5
+  type: smallint
+  nullable: true
+- name: PARTDEP5
+  type: smallint
+  nullable: true
+- name: OPVALSINF3_BEGREVAL
+  type: float
+  nullable: true
+- name: OPVALSINF3_BEGDEPR
+  type: float
+  nullable: true
+- name: OPVALSINF3_BEGREVDEPR
+  type: float
+  nullable: true
+- name: OPVALSINFX3_BEGREVAL
+  type: float
+  nullable: true
+- name: OPVALSINFX3_BEGDEPR
+  type: float
+  nullable: true
+- name: OPVALSINFX3_BEGREVDEPR
+  type: float
+  nullable: true
+- name: DEPRDURTYPE2
+  type: smallint
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: DEPRDURTYPE5
+  type: smallint
+  nullable: true
+- name: TFRSVALUE
+  type: float
+  nullable: true
+  desc_tr: TFRS değeri
+  desc_en: TFRS (IFRS) value
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+- name: FAUSEFULLIFECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu
+  desc_en: Useful life code
+  desc_source: curated
+- name: FAUSEFULLIFECODE2
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu 2
+  desc_en: Useful life code 2
+  desc_source: curated
+- name: FAUSEFULLIFECODE3
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu 3
+  desc_en: Useful life code 3
+  desc_source: curated
+- name: FAUSEFULLIFECODE4
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu 4
+  desc_en: Useful life code 4
+  desc_source: curated
+- name: FAUSEFULLIFECODE5
+  type: varchar(11)
+  nullable: true
+  desc_tr: Faydalı ömür kodu 5
+  desc_en: Useful life code 5
+  desc_source: curated
+- name: TOTREVAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Toplam yeniden değerleme tutarı
+  desc_en: Total revaluation amount
+  desc_source: curated
+- name: TOTREVAMOUNTX
+  type: float
+  nullable: true
+- name: FIGSCOSTOP
+  type: float
+  nullable: true
+- name: FIGSCOSTOPX
+  type: float
+  nullable: true
+- name: MAINTBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bakım başlangıç tarihi
+  desc_en: Maintenance start date
+  desc_source: curated
+- name: MAINTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Bakım türü
+  desc_en: Maintenance type
+  desc_source: curated
+- name: MAINTLIFEASRATIO
+  type: smallint
+  nullable: true
+- name: OTVAMOUNT
+  type: float
+  nullable: true
+  desc_tr: ÖTV tutarı
+  desc_en: Special consumption tax (ÖTV) amount
+  desc_source: curated
+- name: MAINTPERUNIT
+  type: smallint
+  nullable: true
+- name: MAINTPERIOD
+  type: float
+  nullable: true
+- name: MAINTLIFE
+  type: float
+  nullable: true
+- name: MAINTUSAGELIFE
+  type: float
+  nullable: true
+- name: MAINTLIFETRACKTYPE
+  type: smallint
+  nullable: true
+- name: WSREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu referansı
+  desc_en: Workstation reference
+  desc_source: curated
+- name: MAINTLIFETYPE
+  type: smallint
+  nullable: true
+- name: MAINTNUMBER
+  type: int
+  nullable: true
+- name: MAINTFACTOR
+  type: smallint
+  nullable: true
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: FIGSTOTCOSTX
+  type: float
+  nullable: true
+- name: FIGSTOTCOST
+  type: float
+  nullable: true
+- name: BEGSKIPCNT
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_FAREGIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_FAREGIST_I2
+  unique: false
+  primary: false
+  keys:
+  - CRDREF
+  - DATEIN
+- name: I021_FAREGIST_I3
+  unique: true
+  primary: false
+  keys:
+  - REGCODE

@@ -1,0 +1,74 @@
+table: LG_XXX_FAREGNEWVALUE
+short: FAREGNEWVALUE
+level: firm
+desc_tr: Sabit kıymet yeni değer kayıtları
+desc_en: Fixed asset new value records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: NEWVALUE
+  type: float
+  nullable: true
+  desc_tr: Yeni değer
+  desc_en: New value
+  desc_source: curated
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: ACCFLG
+  type: smallint
+  nullable: true
+- name: ACCFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe fişi referansı
+  desc_en: Accounting voucher reference
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: NEWREPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden yeni değer
+  desc_en: New value in reporting currency
+  desc_source: curated
+- name: DEPTABTYP
+  type: smallint
+  nullable: true
+- name: LINEEXP
+  type: varchar(251)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+indexes:
+- name: I021_FAREGNEWVALUE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

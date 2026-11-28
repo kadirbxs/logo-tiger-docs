@@ -1,0 +1,58 @@
+table: LG_XXX_YY_SPECTEMPLATES
+short: SPECTEMPLATES
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: HEADERREF
+  type: int
+  nullable: true
+- name: DOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: EDOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: E-Belge türü
+  desc_en: E-Document type
+  desc_source: curated
+- name: SPECCODE
+  type: varchar(11)
+  nullable: true
+- name: TEMPLATENAME
+  type: varchar(201)
+  nullable: true
+  desc_tr: Şablon adı
+  desc_en: Template name
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: I021_06_SPECTEMPLATES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_SPECTEMPLATES_I2
+  unique: true
+  primary: false
+  keys:
+  - HEADERREF
+  - DOCTYPE
+  - EDOCTYPE
+  - SPECCODE

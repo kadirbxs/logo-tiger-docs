@@ -1,0 +1,157 @@
+table: LG_XXX_MRPPEGGING
+short: MRPPEGGING
+level: firm
+desc_tr: MRP bağlantıları
+desc_en: MRP pegging
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARENTTYPE
+  type: smallint
+  nullable: true
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Ana referansı
+  desc_en: Parent reference
+  desc_source: community
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+    condition: PARENTTYPE = 1
+  - table: L_MRPLINE
+    field: LOGICALREF
+    source: community
+    condition: PARENTTYPE = 3
+  - table: L_MRPPROPOSAL
+    field: LOGICALREF
+    source: community
+    condition: PARENTTYPE = 4
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+    condition: PARENTTYPE = 5
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+    condition: PARENTTYPE = 6
+- name: CHILDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Alt kayıt türü
+  desc_en: Child record type
+  desc_source: curated
+  enum:
+  - code: 3
+    tr: MRP Satır
+    en: MRP Line
+    source: community
+  - code: 4
+    tr: MRP Öneri
+    en: MRP Proposal
+    source: community
+  - code: 5
+    tr: Alış Sip.
+    en: Purchase Order
+    source: community
+  - code: 6
+    tr: Üretim Emri
+    en: Production Order
+    source: community
+  - code: 7
+    tr: Fason Sip.
+    en: Subcontracting Order
+    source: community
+- name: CHILDREF
+  type: int
+  nullable: true
+  desc_tr: Alt kayıt referansı
+  desc_en: Child record reference
+  desc_source: curated
+  references:
+  - table: L_MRPLINE
+    field: LOGICALREF
+    source: community
+    condition: CHILDTYPE = 3
+  - table: L_MRPPROPOSAL
+    field: LOGICALREF
+    source: community
+    condition: CHILDTYPE = 4
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+    condition: CHILDTYPE = 5
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+    condition: CHILDTYPE = 6
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Ana birim referansı (malz. kartı)
+  desc_en: Main unit reference on item card
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: ORDPERIOD
+  type: int
+  nullable: true
+  desc_tr: Periyot numarası
+  desc_en: Period number
+  desc_source: community
+- name: HEADERREF
+  type: int
+  nullable: true
+  desc_tr: MRP başlığı referansı
+  desc_en: MRP header reference
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_MRPPEGGING_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MRPPEGGING_I2
+  unique: false
+  primary: false
+  keys:
+  - PARENTTYPE
+  - HEADERREF
+  - PARENTREF
+- name: I021_MRPPEGGING_I3
+  unique: false
+  primary: false
+  keys:
+  - CHILDTYPE
+  - CHILDREF

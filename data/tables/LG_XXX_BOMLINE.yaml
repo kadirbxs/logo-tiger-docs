@@ -1,0 +1,437 @@
+table: LG_XXX_BOMLINE
+short: BOMLINE
+level: firm
+desc_tr: Reçete satırları
+desc_en: Bill of materials lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: BOMREVREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi revizyonu referansı
+  desc_en: Bill of materials revision reference
+  desc_source: curated
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: OUTITEMREF
+  type: int
+  nullable: true
+  desc_tr: Koşul malzeme (sınıf) referansı
+  desc_en: Conditioning material (class) reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Çevrim katsayısı
+  desc_en: Conversion factor
+  desc_source: community
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: SCRAPFACT
+  type: float
+  nullable: true
+  desc_tr: Fire faktörü
+  desc_en: Scrap rate
+  desc_source: community
+- name: SCRAPCALC
+  type: smallint
+  nullable: true
+  desc_tr: Fire hesaplama yöntemi
+  desc_en: Scrap calculate method
+  desc_source: community
+- name: SCALABLE
+  type: smallint
+  nullable: true
+  desc_tr: Ölçeklenebilir
+  desc_en: Scalable
+  desc_source: community
+- name: ALTITEMUSE
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif malzeme kullanımı
+  desc_en: Using alternative material
+  desc_source: community
+- name: TEMPINUSE
+  type: smallint
+  nullable: true
+  desc_tr: Konsinye kullanımı
+  desc_en: Using consignment
+  desc_source: community
+- name: NEXTLEVELBOMREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: BOMLINEEXP
+  type: varchar(51)
+  nullable: true
+  desc_tr: Ürün reçetesi satır açıklaması
+  desc_en: Bill of material line description
+  desc_source: community
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: ENGINEERING
+  type: smallint
+  nullable: true
+  desc_tr: Mühendislik
+  desc_en: Engineering
+  desc_source: community
+- name: PRODUCTION
+  type: smallint
+  nullable: true
+  desc_tr: Üretim
+  desc_en: Production
+  desc_source: community
+- name: COST
+  type: smallint
+  nullable: true
+  desc_tr: Maliyet
+  desc_en: Cost
+  desc_source: community
+- name: COSTRATE
+  type: float
+  nullable: true
+  desc_tr: Maliyet oranı
+  desc_en: Cost rate
+  desc_source: community
+- name: FORMULA
+  type: varchar(251)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: BOMMASTERREF
+  type: int
+  nullable: true
+  desc_tr: Ürün reçetesi referansı
+  desc_en: Bill of material reference
+  desc_source: community
+  references:
+  - table: L_BOMASTER
+    field: LOGICALREF
+    source: community
+- name: LINECLSTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: curated
+- name: DETLINE
+  type: smallint
+  nullable: true
+  desc_tr: Detay satırı
+  desc_en: Detail line
+  desc_source: community
+- name: PREVLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme satır referansı
+  desc_en: Parent item line reference
+  desc_source: community
+  references:
+  - table: L_BOMLINE
+    field: LOGICALREF
+    source: community
+- name: ROUTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim rota satırı referansı
+  desc_en: Production route line reference
+  desc_source: community
+  references:
+  - table: L_RTNGLINE
+    field: LOGICALREF
+    source: community
+- name: OPERATIONREF
+  type: int
+  nullable: true
+  desc_tr: İşlem referansı
+  desc_en: Operation reference
+  desc_source: curated
+  references:
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+- name: FORMULAITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme formül referansı
+  desc_en: Item in formula reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: NEXTLEVREVREF
+  type: int
+  nullable: true
+  desc_tr: Sonraki seviye ürün reçetesi revizyonu referansı
+  desc_en: Next-level bill of materials revision reference
+  desc_source: curated
+  references:
+  - table: L_BOMREVSN
+    field: LOGICALREF
+    source: community
+- name: EFFECTOPTIME
+  type: smallint
+  nullable: true
+  desc_tr: Operasyon süresini etkiler
+  desc_en: Effects operation time
+  desc_source: community
+- name: DREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım şablonu referansı
+  desc_en: Distribution template reference
+  desc_source: curated
+  references:
+  - table: L_DISTTEMP
+    field: LOGICALREF
+    source: community
+- name: BYDEFAULTEXISTS
+  type: smallint
+  nullable: true
+- name: GROSSUINFO1
+  type: float
+  nullable: true
+  desc_tr: Bürüt çevrim katsayısı 1
+  desc_en: Gross conversion factor 1
+  desc_source: community
+- name: GROSSUINFO2
+  type: float
+  nullable: true
+  desc_tr: Bürüt çevrim katsayısı 2
+  desc_en: Gross conversion factor 2
+  desc_source: community
+- name: USESTDCOST
+  type: smallint
+  nullable: true
+  desc_tr: Standart maliyet kullanımı
+  desc_en: Standard cost usage
+  desc_source: community
+- name: OVERLAPWITH
+  type: smallint
+  nullable: true
+- name: OVERLAPMETHOD
+  type: smallint
+  nullable: true
+- name: OVERLAPTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Örtüşme tipi
+  desc_en: Overlapping type
+  desc_source: curated
+- name: OVERLAPVALUE
+  type: float
+  nullable: true
+  desc_tr: Örtüşme değeri
+  desc_en: Overlapping value
+  desc_source: curated
+- name: OVERLAPUNIT
+  type: smallint
+  nullable: true
+  desc_tr: Örtüşme birimi
+  desc_en: Overlapping unit
+  desc_source: curated
+- name: BOMTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Ürün reçetesi türü
+  desc_en: Bill of materials type
+  desc_source: curated
+- name: NEXTLEVBOMTYPE
+  type: smallint
+  nullable: true
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: OPTIONAL
+  type: smallint
+  nullable: true
+  desc_tr: Opsiyonel
+  desc_en: Optional
+  desc_source: curated
+- name: DEFCOSTTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_BOMLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BOMLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF
+  - LINENO_
+- name: I021_BOMLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - BOMREVREF
+  - PREVLINEREF
+- name: I021_BOMLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+- name: I021_BOMLINE_I5
+  unique: false
+  primary: false
+  keys:
+  - PRODUCTION
+- name: I021_BOMLINE_I6
+  unique: false
+  primary: false
+  keys:
+  - NEXTLEVREVREF
+- name: I021_BOMLINE_I7
+  unique: false
+  primary: false
+  keys:
+  - OUTITEMREF

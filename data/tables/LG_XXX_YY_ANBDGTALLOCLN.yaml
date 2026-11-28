@@ -1,0 +1,245 @@
+table: LG_XXX_YY_ANBDGTALLOCLN
+short: ANBDGTALLOCLN
+level: period
+desc_tr: Analitik bütçe aktarım fişi satırları
+desc_en: Analytic budget allocation slip lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: FTIME
+  type: int
+  nullable: true
+  desc_tr: Fiş saati
+  desc_en: Voucher time
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: SRCBDGTREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak bütçe referansı
+  desc_en: Source budget reference
+  desc_source: curated
+- name: DSTBDGTREF
+  type: int
+  nullable: true
+- name: BDALLOCFCREF
+  type: int
+  nullable: true
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: SRCACCREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak hesap referansı
+  desc_en: Source account reference
+  desc_source: curated
+- name: SRCCRSACCREF
+  type: int
+  nullable: true
+- name: SRCCRSRACCREF
+  type: int
+  nullable: true
+- name: SACCCORPCODE1
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap kurumsal sınıflandırma kodu 1
+  desc_en: Source account institutional classification code 1
+  desc_source: curated
+- name: SACCCORPCODE2
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap kurumsal sınıflandırma kodu 2
+  desc_en: Source account institutional classification code 2
+  desc_source: curated
+- name: SACCCORPCODE3
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap kurumsal sınıflandırma kodu 3
+  desc_en: Source account institutional classification code 3
+  desc_source: curated
+- name: SACCCORPCODE4
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap kurumsal sınıflandırma kodu 4
+  desc_en: Source account institutional classification code 4
+  desc_source: curated
+- name: SACCFUNCCODE1
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap fonksiyonel sınıflandırma kodu 1
+  desc_en: Source account functional classification code 1
+  desc_source: curated
+- name: SACCFUNCCODE2
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap fonksiyonel sınıflandırma kodu 2
+  desc_en: Source account functional classification code 2
+  desc_source: curated
+- name: SACCFUNCCODE3
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap fonksiyonel sınıflandırma kodu 3
+  desc_en: Source account functional classification code 3
+  desc_source: curated
+- name: SACCFUNCCODE4
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap fonksiyonel sınıflandırma kodu 4
+  desc_en: Source account functional classification code 4
+  desc_source: curated
+- name: SACCFINCODE
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap finansman tipi kodu
+  desc_en: Source account financing type code
+  desc_source: curated
+- name: SACCECOCODE1
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap ekonomik sınıflandırma kodu 1
+  desc_en: Source account economic classification code 1
+  desc_source: curated
+- name: SACCECOCODE2
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap ekonomik sınıflandırma kodu 2
+  desc_en: Source account economic classification code 2
+  desc_source: curated
+- name: SACCECOCODE3
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap ekonomik sınıflandırma kodu 3
+  desc_en: Source account economic classification code 3
+  desc_source: curated
+- name: SACCECOCODE4
+  type: varchar(3)
+  nullable: true
+  desc_tr: Kaynak hesap ekonomik sınıflandırma kodu 4
+  desc_en: Source account economic classification code 4
+  desc_source: curated
+- name: DSTACCREF
+  type: int
+  nullable: true
+- name: DSTCRSACCREF
+  type: int
+  nullable: true
+- name: DSTCRSRACCREF
+  type: int
+  nullable: true
+- name: DACCCORPCODE1
+  type: varchar(3)
+  nullable: true
+- name: DACCCORPCODE2
+  type: varchar(3)
+  nullable: true
+- name: DACCCORPCODE3
+  type: varchar(3)
+  nullable: true
+- name: DACCCORPCODE4
+  type: varchar(3)
+  nullable: true
+- name: DACCFUNCCODE1
+  type: varchar(3)
+  nullable: true
+- name: DACCFUNCCODE2
+  type: varchar(3)
+  nullable: true
+- name: DACCFUNCCODE3
+  type: varchar(3)
+  nullable: true
+- name: DACCFUNCCODE4
+  type: varchar(3)
+  nullable: true
+- name: DACCFINCODE
+  type: varchar(3)
+  nullable: true
+- name: DACCECOCODE1
+  type: varchar(3)
+  nullable: true
+- name: DACCECOCODE2
+  type: varchar(3)
+  nullable: true
+- name: DACCECOCODE3
+  type: varchar(3)
+  nullable: true
+- name: DACCECOCODE4
+  type: varchar(3)
+  nullable: true
+- name: DEBIT
+  type: float
+  nullable: true
+  desc_tr: Borç
+  desc_en: Debit
+  desc_source: curated
+- name: CREDIT
+  type: float
+  nullable: true
+  desc_tr: Alacak
+  desc_en: Credit
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(31)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: SITEID
+  type: int
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_06_ANBDGTALLOCLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_ANBDGTALLOCLN_I2
+  unique: true
+  primary: false
+  keys:
+  - BDALLOCFCREF
+  - LINENO_

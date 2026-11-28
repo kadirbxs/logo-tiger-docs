@@ -1,0 +1,45 @@
+table: L_CAPIROLE
+short: L_CAPIROLE
+level: system
+desc_tr: Kullanıcı rolleri
+desc_en: User roles
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: CUSTTABLE
+  type: varchar(31)
+  nullable: true
+indexes:
+- name: CAPIROLE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIROLE_I2
+  unique: true
+  primary: false
+  keys:
+  - NR
+- name: CAPIROLE_I3
+  unique: true
+  primary: false
+  keys:
+  - NAME

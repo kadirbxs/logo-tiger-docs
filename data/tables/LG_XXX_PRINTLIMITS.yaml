@@ -1,0 +1,35 @@
+table: LG_XXX_PRINTLIMITS
+short: PRINTLIMITS
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FORMID
+  type: int
+  nullable: true
+  desc_tr: Form numarası
+  desc_en: Form ID
+  desc_source: curated
+- name: PRNLIMIT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırma limiti
+  desc_en: Print limit
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_PRINTLIMITS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

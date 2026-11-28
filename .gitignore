@@ -1,0 +1,16 @@
+# Ham veritabanı çıktıları — ASLA commit edilmez
+extract/out/
+extract/raw/
+*.json.raw
+
+# Gizlilik denylist'i (firma adı, sunucu adı vb.) — yerel kalır
+.privacy-denylist
+
+.venv/
+__pycache__/
+site/
+.cache/
+
+# Örnek veritabanına ait gözlemler — yalnızca yerelde
+data/private/
+reports/

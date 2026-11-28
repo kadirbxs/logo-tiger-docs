@@ -1,0 +1,216 @@
+table: LG_XXX_REFLECTTRANS
+short: REFLECTTRANS
+level: firm
+desc_tr: Yansıtma hareketleri
+desc_en: Reflection transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Yansıtma referansı
+  desc_en: Reflection reference
+  desc_source: community
+  references:
+  - table: L_REFLECT
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: PERLINENR
+  type: smallint
+  nullable: true
+  desc_tr: Üst satır numarası
+  desc_en: Parent line number
+  desc_source: curated
+- name: LINEREF
+  type: int
+  nullable: true
+  desc_tr: Üst satır referansı
+  desc_en: Parent line reference
+  desc_source: community
+  references:
+  - table: L_REFLECTTRANS
+    field: LOGICALREF
+    source: community
+- name: EXBEGACCREF
+  type: int
+  nullable: true
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: EXBEGACCCODE
+  type: varchar(101)
+  nullable: true
+- name: EXENDACCREF
+  type: int
+  nullable: true
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: EXENDACCCODE
+  type: varchar(101)
+  nullable: true
+- name: EXRATIO
+  type: float
+  nullable: true
+  desc_tr: Çıkış hesabı oranı
+  desc_en: Outgoing account rate
+  desc_source: community
+- name: YHACCREF
+  type: int
+  nullable: true
+  desc_tr: Çıkış yansıtma hesabı referansı
+  desc_en: Outgoing reflection account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: YHACCCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Çıkış yansıtma hesabı kodu
+  desc_en: Outgoing reflection account code
+  desc_source: community
+- name: YHRATIO
+  type: float
+  nullable: true
+  desc_tr: Çıkış yansıtma hesabı oranı
+  desc_en: Outgoing reflection account rate
+  desc_source: community
+- name: INACCREF
+  type: int
+  nullable: true
+  desc_tr: Yansıtma hesabı referansı
+  desc_en: Income reflection account reference
+  desc_source: community
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: INACCCODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Yansıtma hesabı kodu
+  desc_en: Income reflection account code
+  desc_source: community
+- name: INRATIO
+  type: float
+  nullable: true
+  desc_tr: Yansıtma hesabı oranı
+  desc_en: Income reflection account rate
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+indexes:
+- name: I021_REFLECTTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_REFLECTTRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - FICHEREF
+- name: I021_REFLECTTRANS_I3
+  unique: false
+  primary: false
+  keys:
+  - LINEREF

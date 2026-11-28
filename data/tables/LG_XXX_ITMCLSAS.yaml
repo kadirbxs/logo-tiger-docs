@@ -1,0 +1,88 @@
+table: LG_XXX_ITMCLSAS
+short: ITMCLSAS
+level: firm
+desc_tr: Malzeme sınıfı - malzeme atamaları
+desc_en: Item class assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst malzeme sınıfı referansı
+  desc_en: Parent item class card reference
+  desc_source: community
+- name: CHILDREF
+  type: int
+  nullable: true
+  desc_tr: Alt malzeme / malzeme sınıfı kart referansı
+  desc_en: Child item / item class card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UPLEVEL
+  type: smallint
+  nullable: true
+  desc_tr: Atama (bağlantı) seviyesi
+  desc_en: Assignment level
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_ITMCLSAS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ITMCLSAS_I2
+  unique: true
+  primary: false
+  keys:
+  - UPLEVEL
+  - PARENTREF
+  - CHILDREF
+- name: I021_ITMCLSAS_I3
+  unique: true
+  primary: false
+  keys:
+  - CHILDREF
+  - UPLEVEL
+  - PARENTREF
+- name: I021_ITMCLSAS_I4
+  unique: true
+  primary: false
+  keys:
+  - PARENTREF
+  - CHILDREF
+  - UPLEVEL
+- name: I021_ITMCLSAS_I5
+  unique: true
+  primary: false
+  keys:
+  - PARENTREF
+  - UPLEVEL
+  - CHILDREF

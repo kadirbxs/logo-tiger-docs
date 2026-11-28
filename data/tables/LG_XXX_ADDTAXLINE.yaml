@@ -1,0 +1,145 @@
+table: LG_XXX_ADDTAXLINE
+short: ADDTAXLINE
+level: firm
+desc_tr: Ek vergi oran satırları
+desc_en: Additional tax rate lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ADDTAXREF
+  type: int
+  nullable: true
+  desc_tr: Ek vergi referansı
+  desc_en: Additional tax reference
+  desc_source: community
+  references:
+  - table: L_ADDTAX
+    field: LOGICALREF
+    source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Begin date
+  desc_source: community
+- name: TAXTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Vergi türü
+  desc_en: Tax type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Oran
+    en: Oran
+    source: community
+  - code: 1
+    tr: Tutar
+    en: Tutar
+    source: community
+- name: RATE
+  type: float
+  nullable: true
+  desc_tr: Oran
+  desc_en: Rate
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: community
+- name: UNITTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Birim türü
+  desc_en: Unit type
+  desc_source: community
+- name: UNITSETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: community
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: UNITREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: DISCAMOUNT
+  type: float
+  nullable: true
+  desc_tr: İndirim tutarı
+  desc_en: Discount amount
+  desc_source: community
+- name: EXCEPTRATE
+  type: float
+  nullable: true
+  desc_tr: İstisna oranı
+  desc_en: Exemption rate
+  desc_source: curated
+- name: EXCEPTAMOUNT
+  type: float
+  nullable: true
+  desc_tr: İstisna tutarı
+  desc_en: Exemption amount
+  desc_source: curated
+- name: COLLECTRATE
+  type: float
+  nullable: true
+- name: COLLECTAMOUNT
+  type: float
+  nullable: true
+- name: FCSPECODE
+  type: varchar(11)
+  nullable: true
+- name: TRSPECODE
+  type: varchar(17)
+  nullable: true
+- name: TRSPECODE2
+  type: varchar(41)
+  nullable: true
+indexes:
+- name: I021_ADDTAXLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_ADDTAXLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - ADDTAXREF

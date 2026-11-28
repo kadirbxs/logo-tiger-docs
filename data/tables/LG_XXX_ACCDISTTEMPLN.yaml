@@ -1,0 +1,56 @@
+table: LG_XXX_ACCDISTTEMPLN
+short: ACCDISTTEMPLN
+level: firm
+desc_tr: Muhasebe dağıtım şablonu satırları
+desc_en: Accounting distribution template lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DISTTEMPREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım şablonu referansı
+  desc_en: Distribution template reference
+  desc_source: curated
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: DISTFACT
+  type: float
+  nullable: true
+  desc_tr: Dağıtım katsayısı
+  desc_en: Distribution factor
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: LINEEXP
+  type: varchar(101)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+indexes:
+- name: I021_ACCDISTTEMPLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

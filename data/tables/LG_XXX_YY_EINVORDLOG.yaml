@@ -1,0 +1,138 @@
+table: LG_XXX_YY_EINVORDLOG
+short: EINVORDLOG
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVFCNO
+  type: varchar(33)
+  nullable: true
+- name: INVFCDATE
+  type: datetime
+  nullable: true
+- name: ORCFCNO
+  type: varchar(33)
+  nullable: true
+- name: ORDFCDATE
+  type: datetime
+  nullable: true
+- name: ORDFCNOIN
+  type: varchar(17)
+  nullable: true
+- name: ORDFCREF
+  type: int
+  nullable: true
+- name: ITEMCODE
+  type: varchar(25)
+  nullable: true
+- name: UOMCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Birim kodu
+  desc_en: Unit code
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: ERRORTYP
+  type: smallint
+  nullable: true
+  desc_tr: Hata türü
+  desc_en: Error type
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+indexes:
+- name: I021_06_EINVORDLOG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_EINVORDLOG_I2
+  unique: false
+  primary: false
+  keys:
+  - INVFCNO
+- name: I021_06_EINVORDLOG_I3
+  unique: false
+  primary: false
+  keys:
+  - ITEMCODE

@@ -1,0 +1,41 @@
+table: L_SMSUSER
+short: L_SMSUSER
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NAME
+  type: varchar(25)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SURNAME
+  type: varchar(25)
+  nullable: true
+  desc_tr: Soyadı
+  desc_en: Surname
+  desc_source: curated
+- name: TELONE
+  type: varchar(11)
+  nullable: true
+- name: ACTIVESTATUS
+  type: smallint
+  nullable: true
+- name: SUPPLIERCONFIRMED
+  type: smallint
+  nullable: true
+indexes:
+- name: SMSUSER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

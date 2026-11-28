@@ -1,0 +1,164 @@
+table: LG_XXX_TRGPAR
+short: TRGPAR
+level: firm
+desc_tr: Risk kontrol parametreleri
+desc_en: Risk control parameters
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: RISKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Risk toplamı (bakiye - irsaliye)
+  desc_en: Credit total (balance - dispatch / receipt)
+  desc_source: community
+- name: RISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Müşteri genel risk limiti aşıldığında uyar
+  desc_en: Action when general customer credit limit exceeded
+  desc_source: community
+- name: ORDRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Müşteri siparişi risk limiti aşıldığında uyar
+  desc_en: Action when customer order credit limit exceeded
+  desc_source: community
+- name: DESPRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Müşteri irsaliyesi risk limiti aşıldığında uyar
+  desc_en: Action when customer dispatche credit limit exceeded
+  desc_source: community
+- name: USEREPRISK
+  type: smallint
+  nullable: true
+  desc_tr: Risk izleme (yerel para birimi veya RD)
+  desc_en: Credit taracking is local or reporting currency
+  desc_source: community
+- name: PRETURNEFFECTORDER
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma iadeleri siparişi etkilesin
+  desc_en: Purchase returns affect orders
+  desc_source: curated
+- name: SRETURNEFFECTORDER
+  type: smallint
+  nullable: true
+  desc_tr: İade hareketi siparişi etkileyecek (satış)
+  desc_en: Return transactions will be effected order (sales & distribution)
+  desc_source: community
+- name: FIRMCALENDARTYPE
+  type: smallint
+  nullable: true
+- name: COLLRISKTYPE
+  type: smallint
+  nullable: true
+- name: COLLRISKOVER
+  type: smallint
+  nullable: true
+- name: ORDCOLLRISKOVER
+  type: smallint
+  nullable: true
+- name: DESPCOLLRISKOVER
+  type: smallint
+  nullable: true
+- name: USEREPCOLLRISK
+  type: smallint
+  nullable: true
+- name: FIRMREPCURR
+  type: smallint
+  nullable: true
+  desc_tr: Firma raporlama dövizi
+  desc_en: Company reporting currency
+  desc_source: curated
+- name: RISKTYPES1
+  type: smallint
+  nullable: true
+- name: RISKTYPES2
+  type: smallint
+  nullable: true
+- name: RISKTYPES3
+  type: smallint
+  nullable: true
+- name: RISKTYPES4
+  type: smallint
+  nullable: true
+- name: RISKTYPES5
+  type: smallint
+  nullable: true
+- name: RISKTYPES6
+  type: smallint
+  nullable: true
+- name: RISKTYPES7
+  type: smallint
+  nullable: true
+- name: RISKTYPES8
+  type: smallint
+  nullable: true
+- name: RISKTYPES9
+  type: smallint
+  nullable: true
+- name: RISKTYPES10
+  type: smallint
+  nullable: true
+- name: RISKTYPES11
+  type: smallint
+  nullable: true
+- name: RISKTYPES12
+  type: smallint
+  nullable: true
+- name: RISKTYPES13
+  type: smallint
+  nullable: true
+- name: RISKTYPES14
+  type: smallint
+  nullable: true
+- name: RISKTYPES15
+  type: smallint
+  nullable: true
+- name: ACCRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Hesap riski limiti aşımında yapılacak işlem
+  desc_en: Action when account risk limit is exceeded
+  desc_source: curated
+- name: MYCSRISKOVER
+  type: smallint
+  nullable: true
+  desc_tr: Kendi çek/senetlerimiz risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when own cheques/notes risk limit is exceeded
+  desc_source: curated
+- name: CSTCSRISKOVER
+  type: smallint
+  nullable: true
+- name: RISKGRPCTRL
+  type: smallint
+  nullable: true
+- name: RISKCTRLTYPE
+  type: smallint
+  nullable: true
+- name: ORDRISKOVERSUGG
+  type: smallint
+  nullable: true
+  desc_tr: Öneri siparişler risk limiti aşıldığında yapılacak işlem
+  desc_en: Action when suggested orders risk limit is exceeded
+  desc_source: curated
+- name: CSTCSCIRORISKOVER
+  type: smallint
+  nullable: true
+- name: DESPRISKOVERSUGG
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_TRGPAR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,35 @@
+table: LG_XXX_MBLINFUSRGRPLN
+short: MBLINFUSRGRPLN
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MBLINFUSERREF
+  type: int
+  nullable: true
+- name: MBLINFGROUPREF
+  type: int
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: MBLTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_MBLINFUSRGRPLN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

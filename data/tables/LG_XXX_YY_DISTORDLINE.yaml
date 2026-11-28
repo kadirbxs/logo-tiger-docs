@@ -1,0 +1,542 @@
+table: LG_XXX_YY_DISTORDLINE
+short: DISTORDLINE
+level: period
+desc_tr: Dağıtım emri satırları
+desc_en: Distribution order lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DISTORDERREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım emri referansı
+  desc_en: Distribution order reference
+  desc_source: community
+  references:
+  - table: L_DISTORD
+    field: LOGICALREF
+    source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır tipi
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: İndirim
+    en: Material
+    source: community
+  - code: 2
+    tr: Promosyon
+    en: Promotion
+    source: community
+  - code: 7
+    tr: Karma Koli
+    en: Mixed case
+    source: community
+- name: ORDFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fişi referansı
+  desc_en: Order voucher reference
+  desc_source: community
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+- name: ORDLINEREF
+  type: int
+  nullable: true
+  desc_tr: Sipariş fiş satırı referansı
+  desc_en: Order voucher line reference
+  desc_source: community
+  references:
+  - table: L_ORFLINE
+    field: LOGICALREF
+    source: community
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Customer account reference
+  desc_source: curated
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: SALESMAN
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+  references:
+  - table: L_SLSMAN
+    field: LOGICALREF
+    source: community
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Sevkiyat tarihi
+  desc_en: Shipment date
+  desc_source: community
+- name: ORDERAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Sipariş satırında kalan miktar
+  desc_en: Remaining amount on order line
+  desc_source: community
+- name: SHIPAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Sevkiyat miktarı
+  desc_en: Shipment amount
+  desc_source: community
+- name: REMAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Dağıtım kalan miktar
+  desc_en: Remaining amount of distribution
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: COUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Ülke kodu
+  desc_en: Country code
+  desc_source: community
+- name: CITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Şehir kodu
+  desc_en: City code
+  desc_source: community
+- name: TOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: İlçe kodu
+  desc_en: Town code
+  desc_source: community
+- name: DISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Semt kodu
+  desc_en: District code
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DEPARTMENT
+  type: smallint
+  nullable: true
+  desc_tr: Bölüm numarası
+  desc_en: Department number
+  desc_source: curated
+- name: FACTORY
+  type: smallint
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: SOURCEINDEX
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: RISKSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Risk durumu
+  desc_en: Risk status
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Riskli Değil
+    en: Riskli Değil
+    source: community
+  - code: 1
+    tr: Riskli
+    en: Riskli
+    source: community
+  - code: 2
+    tr: Stok Yetersiz
+    en: Stok Yetersiz
+    source: community
+- name: CAMPAIGNREFS1
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı 1
+  desc_en: Campaign card reference 1
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: CAMPAIGNREFS2
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı 2
+  desc_en: Campaign card reference 2
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: CAMPAIGNREFS3
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı 3
+  desc_en: Campaign card reference 3
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: CAMPAIGNREFS4
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı 4
+  desc_en: Campaign card reference 4
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: CAMPAIGNREFS5
+  type: int
+  nullable: true
+  desc_tr: Kampanya kartı referansı 5
+  desc_en: Campaign card reference 5
+  desc_source: community
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: POINTCAMPREF
+  type: int
+  nullable: true
+  desc_tr: Puan kampanyası referansı
+  desc_en: Point campaign reference
+  desc_source: curated
+  references:
+  - table: L_CAMPAIGN
+    field: LOGICALREF
+    source: community
+- name: ITEMTRACKTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme izleme tipi
+  desc_en: Item tracking type
+  desc_source: community
+- name: LOCTRACKING
+  type: smallint
+  nullable: true
+  desc_tr: Stok yeri takibi
+  desc_en: Location tracking
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: REASONFORNOTSHP
+  type: smallint
+  nullable: true
+  desc_tr: Sevk edilememe nedeni
+  desc_en: Reason for not shipping
+  desc_source: curated
+- name: CMPGLINEREF
+  type: int
+  nullable: true
+  desc_tr: Kampanya satırı referansı
+  desc_en: Campaign line reference
+  desc_source: community
+  references:
+  - table: L_CMPGNLINE
+    field: LOGICALREF
+    source: community
+- name: DORDSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Dağıtım emri durumu
+  desc_en: Distribution order status
+  desc_source: community
+- name: DORDGODATE
+  type: datetime
+  nullable: true
+  desc_tr: Dağıtım emri çıkış tarihi
+  desc_en: Distribution order departure date
+  desc_source: curated
+- name: DORDRETURNDATE
+  type: datetime
+  nullable: true
+  desc_tr: Dağıtım emri dönüş tarihi
+  desc_en: Distribution order return date
+  desc_source: curated
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Birim çevrim katsayısı 1
+  desc_en: Unit conversion factor 1
+  desc_source: curated
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Birim çevrim katsayısı 2
+  desc_en: Unit conversion factor 2
+  desc_source: curated
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Boyut katsayısı
+  desc_en: Dimension factor
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: GROSSUINFO1
+  type: float
+  nullable: true
+  desc_tr: Brüt çevrim katsayısı 1
+  desc_en: Gross conversion factor 1
+  desc_source: curated
+- name: GROSSUINFO2
+  type: float
+  nullable: true
+  desc_tr: Brüt çevrim katsayısı 2
+  desc_en: Gross conversion factor 2
+  desc_source: curated
+- name: ORDLNWITHPAY
+  type: smallint
+  nullable: true
+  desc_tr: Ödemeli sipariş satırı
+  desc_en: Order line with payment
+  desc_source: community
+- name: POINTCAMPREFS1
+  type: int
+  nullable: true
+  desc_tr: Puan kampanyası referansı 1
+  desc_en: Point campaign reference 1
+  desc_source: curated
+- name: POINTCAMPREFS2
+  type: int
+  nullable: true
+  desc_tr: Puan kampanyası referansı 2
+  desc_en: Point campaign reference 2
+  desc_source: curated
+- name: POINTCAMPREFS3
+  type: int
+  nullable: true
+  desc_tr: Puan kampanyası referansı 3
+  desc_en: Point campaign reference 3
+  desc_source: curated
+- name: POINTCAMPREFS4
+  type: int
+  nullable: true
+  desc_tr: Puan kampanyası referansı 4
+  desc_en: Point campaign reference 4
+  desc_source: curated
+- name: CMPGLINEREFS1
+  type: int
+  nullable: true
+  desc_tr: Ek kampanya satırı referansı 1
+  desc_en: Additional campaign line reference 1
+  desc_source: curated
+- name: CMPGLINEREFS2
+  type: int
+  nullable: true
+  desc_tr: Ek kampanya satırı referansı 2
+  desc_en: Additional campaign line reference 2
+  desc_source: curated
+- name: CMPGLINEREFS3
+  type: int
+  nullable: true
+  desc_tr: Ek kampanya satırı referansı 3
+  desc_en: Additional campaign line reference 3
+  desc_source: curated
+- name: CMPGLINEREFS4
+  type: int
+  nullable: true
+  desc_tr: Ek kampanya satırı referansı 4
+  desc_en: Additional campaign line reference 4
+  desc_source: curated
+- name: AFFECTCOLLATRL
+  type: smallint
+  nullable: true
+  desc_tr: Teminat riskini etkiler
+  desc_en: Affects collateral risk
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: AFFECTRISK
+  type: smallint
+  nullable: true
+  desc_tr: Riski etkiler
+  desc_en: Affects risk
+  desc_source: curated
+- name: PLNSHIPDAY
+  type: smallint
+  nullable: true
+  desc_tr: Planlanan sevk günü
+  desc_en: Planned shipment day
+  desc_source: curated
+- name: PLNSHIPTIME
+  type: int
+  nullable: true
+  desc_tr: Planlanan sevk zamanı
+  desc_en: Planned shipment time
+  desc_source: curated
+- name: ACTSHIPDAY
+  type: smallint
+  nullable: true
+  desc_tr: Gerçekleşen sevk günü
+  desc_en: Actual shipment day
+  desc_source: curated
+- name: ACTSHIPTIME
+  type: int
+  nullable: true
+  desc_tr: Gerçekleşen sevk zamanı
+  desc_en: Actual shipment time
+  desc_source: curated
+- name: DISTANCE
+  type: float
+  nullable: true
+  desc_tr: Mesafe
+  desc_en: Distance
+  desc_source: curated
+- name: PREPSTATUS
+  type: smallint
+  nullable: true
+- name: DISTROUTELNREF
+  type: int
+  nullable: true
+  desc_tr: Dağıtım rotası satırı referansı
+  desc_en: Distribution route line reference
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+indexes:
+- name: I021_06_DISTORDLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DISTORDLINE_I2
+  unique: false
+  primary: false
+  keys:
+  - DISTORDERREF
+- name: I021_06_DISTORDLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - ORDFICHEREF
+- name: I021_06_DISTORDLINE_I4
+  unique: false
+  primary: false
+  keys:
+  - ORDLINEREF
+  - CLIENTREF
+- name: I021_06_DISTORDLINE_I5
+  unique: false
+  primary: false
+  keys:
+  - DUEDATE
+- name: I021_06_DISTORDLINE_I6
+  unique: false
+  primary: false
+  keys:
+  - DISTORDERREF
+  - ITEMREF
+  - VARIANTREF
+  - LINETYPE

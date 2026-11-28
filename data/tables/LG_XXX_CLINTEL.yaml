@@ -1,0 +1,48 @@
+table: LG_XXX_CLINTEL
+short: CLINTEL
+level: firm
+desc_tr: Cari hesap ek açıklamaları
+desc_en: Account additional notes
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Accounts receivable / payable reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: LINENUM
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: INTELLINE
+  type: varchar(51)
+  nullable: true
+  desc_tr: İstihbarat bilgileri satırı
+  desc_en: Additional notes line
+  desc_source: community
+indexes:
+- name: I021_CLINTEL_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_CLINTEL_I2
+  unique: true
+  primary: false
+  keys:
+  - CLIENTREF
+  - LINENUM

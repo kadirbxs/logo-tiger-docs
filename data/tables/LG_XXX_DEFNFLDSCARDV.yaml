@@ -1,0 +1,709 @@
+table: LG_XXX_DEFNFLDSCARDV
+short: DEFNFLDSCARDV
+level: firm
+desc_tr: Kartlara ait tanımlı alan değerleri
+desc_en: User-defined field values for cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: community
+  enum:
+  - code: 4
+    tr: Fatura
+    en: Invoice
+    source: community
+  - code: 5
+    tr: Cari Hesap
+    en: AR/AP
+    source: community
+  - code: 6
+    tr: Malzeme
+    en: Material
+    source: community
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Ana Kayıt
+    en: Main Record
+    source: community
+  - code: 1
+    tr: Satır
+    en: Line
+    source: community
+- name: PARENTREF
+  type: int
+  nullable: true
+- name: OWNERREF
+  type: int
+  nullable: true
+  desc_tr: Sahip kayıt referansı
+  desc_en: Owner record reference
+  desc_source: curated
+- name: TEXTFLDS1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 1 (text)
+  desc_en: User defined field 1 (text)
+  desc_source: community
+- name: TEXTFLDS2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 2 (text)
+  desc_en: User defined field 2 (text)
+  desc_source: community
+- name: TEXTFLDS3
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 3 (text)
+  desc_en: User defined field 3 (text)
+  desc_source: community
+- name: TEXTFLDS4
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 4 (text)
+  desc_en: User defined field 4 (text)
+  desc_source: community
+- name: TEXTFLDS5
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 5 (text)
+  desc_en: User defined field 5 (text)
+  desc_source: community
+- name: TEXTFLDS6
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 6 (text)
+  desc_en: User defined field 6 (text)
+  desc_source: community
+- name: TEXTFLDS7
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 7 (text)
+  desc_en: User defined field 7 (text)
+  desc_source: community
+- name: TEXTFLDS8
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 8 (text)
+  desc_en: User defined field 8 (text)
+  desc_source: community
+- name: TEXTFLDS9
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 9 (text)
+  desc_en: User defined field 9 (text)
+  desc_source: community
+- name: TEXTFLDS10
+  type: varchar(max)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 10 (text)
+  desc_en: User defined field 10 (text)
+  desc_source: community
+- name: TEXTFLDS11
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 11 (text)
+  desc_en: User defined field 11 (text)
+  desc_source: community
+- name: TEXTFLDS12
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 12 (text)
+  desc_en: User defined field 12 (text)
+  desc_source: community
+- name: TEXTFLDS13
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 13 (text)
+  desc_en: User defined field 13 (text)
+  desc_source: community
+- name: TEXTFLDS14
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 14 (text)
+  desc_en: User defined field 14 (text)
+  desc_source: community
+- name: TEXTFLDS15
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 15 (text)
+  desc_en: User defined field 15 (text)
+  desc_source: community
+- name: TEXTFLDS16
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 16 (text)
+  desc_en: User defined field 16 (text)
+  desc_source: community
+- name: TEXTFLDS17
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 17 (text)
+  desc_en: User defined field 17 (text)
+  desc_source: community
+- name: TEXTFLDS18
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 18 (text)
+  desc_en: User defined field 18 (text)
+  desc_source: community
+- name: TEXTFLDS19
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 19 (text)
+  desc_en: User defined field 19 (text)
+  desc_source: community
+- name: TEXTFLDS20
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 20 (text)
+  desc_en: User defined field 20 (text)
+  desc_source: community
+- name: TEXTFLDS21
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 21 (text)
+  desc_en: User defined field 21 (text)
+  desc_source: community
+- name: TEXTFLDS22
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 22 (text)
+  desc_en: User defined field 22 (text)
+  desc_source: community
+- name: TEXTFLDS23
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 23 (text)
+  desc_en: User defined field 23 (text)
+  desc_source: community
+- name: TEXTFLDS24
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 24 (text)
+  desc_en: User defined field 24 (text)
+  desc_source: community
+- name: TEXTFLDS25
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 25 (text)
+  desc_en: User defined field 25 (text)
+  desc_source: community
+- name: TEXTFLDS26
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 26 (text)
+  desc_en: User defined field 26 (text)
+  desc_source: community
+- name: TEXTFLDS27
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 27 (text)
+  desc_en: User defined field 27 (text)
+  desc_source: community
+- name: TEXTFLDS28
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 28 (text)
+  desc_en: User defined field 28 (text)
+  desc_source: community
+- name: TEXTFLDS29
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 29 (text)
+  desc_en: User defined field 29 (text)
+  desc_source: community
+- name: TEXTFLDS30
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 30 (text)
+  desc_en: User defined field 30 (text)
+  desc_source: community
+- name: TEXTFLDS31
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 31 (text)
+  desc_en: User defined field 31 (text)
+  desc_source: community
+- name: TEXTFLDS32
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 32 (text)
+  desc_en: User defined field 32 (text)
+  desc_source: community
+- name: TEXTFLDS33
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 33
+  desc_en: User defined field 33
+  desc_source: community
+- name: TEXTFLDS34
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 34
+  desc_en: User defined field 34
+  desc_source: community
+- name: TEXTFLDS35
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 35
+  desc_en: User defined field 35
+  desc_source: community
+- name: TEXTFLDS36
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 36
+  desc_en: User defined field 36
+  desc_source: community
+- name: TEXTFLDS37
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 37
+  desc_en: User defined field 37
+  desc_source: community
+- name: TEXTFLDS38
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 38
+  desc_en: User defined field 38
+  desc_source: community
+- name: TEXTFLDS39
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 39
+  desc_en: User defined field 39
+  desc_source: community
+- name: TEXTFLDS40
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 40
+  desc_en: User defined field 40
+  desc_source: community
+- name: TEXTFLDS41
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 41
+  desc_en: User defined field 41
+  desc_source: community
+- name: TEXTFLDS42
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 42
+  desc_en: User defined field 42
+  desc_source: community
+- name: TEXTFLDS43
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 43
+  desc_en: User defined field 43
+  desc_source: community
+- name: TEXTFLDS44
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 44 (text)
+  desc_en: User defined field 44
+  desc_source: community
+- name: TEXTFLDS45
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 45 (text)
+  desc_en: User defined field 45
+  desc_source: community
+- name: TEXTFLDS46
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 46 (text)
+  desc_en: User defined field 46
+  desc_source: community
+- name: TEXTFLDS47
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 47 (text)
+  desc_en: User defined field 47
+  desc_source: community
+- name: TEXTFLDS48
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 48 (text)
+  desc_en: User defined field 48
+  desc_source: community
+- name: TEXTFLDS49
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 49 (text)
+  desc_en: User defined field 49
+  desc_source: community
+- name: TEXTFLDS50
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 50 (text)
+  desc_en: User defined field 50
+  desc_source: community
+- name: NUMFLDS1
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 1 (numerik)
+  desc_en: User defined field 1 (number)
+  desc_source: community
+- name: NUMFLDS2
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 2 (numerik)
+  desc_en: User defined field 2 (number)
+  desc_source: community
+- name: NUMFLDS3
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 3 (numerik)
+  desc_en: User defined field 3 (number)
+  desc_source: community
+- name: NUMFLDS4
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 4 (numerik)
+  desc_en: User defined field 4 (number)
+  desc_source: community
+- name: NUMFLDS5
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 5 (numerik)
+  desc_en: User defined field 5 (number)
+  desc_source: community
+- name: NUMFLDS6
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 6 (numerik)
+  desc_en: User defined field 6 (number)
+  desc_source: community
+- name: NUMFLDS7
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 7 (numerik)
+  desc_en: User defined field 7 (number)
+  desc_source: community
+- name: NUMFLDS8
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 8 (numerik)
+  desc_en: User defined field 8 (number)
+  desc_source: community
+- name: NUMFLDS9
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 9 (numerik)
+  desc_en: User defined field 9 (number)
+  desc_source: community
+- name: NUMFLDS10
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 10 (numerik)
+  desc_en: User defined field 10 (number)
+  desc_source: community
+- name: NUMFLDS11
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 11 (numerik)
+  desc_en: User defined field 11 (number)
+  desc_source: community
+- name: NUMFLDS12
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 12 (numerik)
+  desc_en: User defined field 12 (number)
+  desc_source: community
+- name: NUMFLDS13
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 13 (numerik)
+  desc_en: User defined field 13 (number)
+  desc_source: community
+- name: NUMFLDS14
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 14 (numerik)
+  desc_en: User defined field 14 (number)
+  desc_source: community
+- name: NUMFLDS15
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 15 (numerik)
+  desc_en: User defined field 15 (number)
+  desc_source: community
+- name: NUMFLDS16
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 16 (numerik)
+  desc_en: User defined field 16 (number)
+  desc_source: community
+- name: NUMFLDS17
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 17 (numerik)
+  desc_en: User defined field 17 (number)
+  desc_source: community
+- name: NUMFLDS18
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 18 (numerik)
+  desc_en: User defined field 18 (number)
+  desc_source: community
+- name: NUMFLDS19
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 19 (numerik)
+  desc_en: User defined field 19 (number)
+  desc_source: community
+- name: NUMFLDS20
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 20 (numerik)
+  desc_en: User defined field 20 (number)
+  desc_source: community
+- name: NUMFLDS21
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 21 (numerik)
+  desc_en: User defined field 21 (number)
+  desc_source: community
+- name: NUMFLDS22
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 22 (numerik)
+  desc_en: User defined field 22 (number)
+  desc_source: community
+- name: NUMFLDS23
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 23 (numerik)
+  desc_en: User defined field 23 (number)
+  desc_source: community
+- name: NUMFLDS24
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 24 (numerik)
+  desc_en: User defined field 24 (number)
+  desc_source: community
+- name: NUMFLDS25
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 25 (numerik)
+  desc_en: User defined field 25 (number)
+  desc_source: community
+- name: NUMFLDS26
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 26 (numerik)
+  desc_en: User defined field 26 (number)
+  desc_source: community
+- name: NUMFLDS27
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 27 (numerik)
+  desc_en: User defined field 27 (number)
+  desc_source: community
+- name: NUMFLDS28
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 28 (numerik)
+  desc_en: User defined field 28 (number)
+  desc_source: community
+- name: NUMFLDS29
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 29 (numerik)
+  desc_en: User defined field 29 (number)
+  desc_source: community
+- name: NUMFLDS30
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 30 (numerik)
+  desc_en: User defined field 30 (number)
+  desc_source: community
+- name: NUMFLDS31
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 31 (numerik)
+  desc_en: User defined field 31 (number)
+  desc_source: community
+- name: NUMFLDS32
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 32 (numerik)
+  desc_en: User defined field 32 (number)
+  desc_source: community
+- name: NUMFLDS33
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 33 (numerik)
+  desc_en: User defined field 33 (number)
+  desc_source: community
+- name: NUMFLDS34
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 34 (numerik)
+  desc_en: User defined field 34 (number)
+  desc_source: community
+- name: NUMFLDS35
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 35 (numerik)
+  desc_en: User defined field 35 (number)
+  desc_source: community
+- name: NUMFLDS36
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 36 (numerik)
+  desc_en: User defined field 36 (number)
+  desc_source: community
+- name: NUMFLDS37
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 37 (numerik)
+  desc_en: User defined field 37 (number)
+  desc_source: community
+- name: NUMFLDS38
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 38 (numerik)
+  desc_en: User defined field 38 (number)
+  desc_source: community
+- name: NUMFLDS39
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 39 (numerik)
+  desc_en: User defined field 39 (number)
+  desc_source: community
+- name: NUMFLDS40
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 40 (numerik)
+  desc_en: User defined field 40 (number)
+  desc_source: community
+- name: NUMFLDS41
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 41 (numerik)
+  desc_en: User defined field 41 (number)
+  desc_source: community
+- name: NUMFLDS42
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 42 (numerik)
+  desc_en: User defined field 42 (number)
+  desc_source: community
+- name: NUMFLDS43
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 43 (numerik)
+  desc_en: User defined field 43 (number)
+  desc_source: community
+- name: NUMFLDS44
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 44 (numerik)
+  desc_en: User defined field 44 (number)
+  desc_source: community
+- name: NUMFLDS45
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 45 (numerik)
+  desc_en: User defined field 45 (number)
+  desc_source: community
+- name: NUMFLDS46
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 46 (numerik)
+  desc_en: User defined field 46 (number)
+  desc_source: community
+- name: NUMFLDS47
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 47 (numerik)
+  desc_en: User defined field 47 (number)
+  desc_source: community
+- name: NUMFLDS48
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 48 (numerik)
+  desc_en: User defined field 48 (number)
+  desc_source: community
+- name: NUMFLDS49
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 49 (numerik)
+  desc_en: User defined field 49 (number)
+  desc_source: community
+- name: NUMFLDS50
+  type: float
+  nullable: true
+  desc_tr: Kullanıcı tanımlı alan 50 (numerik)
+  desc_en: User defined field 50 (number)
+  desc_source: community
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+indexes:
+- name: I021_DEFNFLDSCARDV_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DEFNFLDSCARDV_I2
+  unique: true
+  primary: false
+  keys:
+  - MODULENR
+  - LEVEL_
+  - PARENTREF
+  - OWNERREF
+  include:
+  - TEXTFLDS1
+- name: IX_LG_021_DEFNFLDSCARDV_PARENTREF_MODULENR
+  unique: false
+  primary: false
+  keys:
+  - PARENTREF
+  - MODULENR
+- name: IX_MODULENR
+  unique: false
+  primary: false
+  keys:
+  - MODULENR
+  include:
+  - PARENTREF
+  - TEXTFLDS1
+  - TEXTFLDS11
+  - TEXTFLDS4
+  - TEXTFLDS5
+  - TEXTFLDS6

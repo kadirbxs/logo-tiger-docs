@@ -1,0 +1,150 @@
+table: LG_XXX_YY_DIIBLINE
+short: DIIBLINE
+level: period
+desc_tr: Dahilde işleme izin belgesi satırları
+desc_en: Inward processing permit lines
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DIIBFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Dahilde işleme izin belgesi referansı
+  desc_en: Inward processing license reference
+  desc_source: community
+- name: LINETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Satır türü
+  desc_en: Line type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: İthaline izin verilen malzeme
+    en: Permitted Importation Material
+    source: community
+  - code: 2
+    tr: İhracı taahüt edilen malzeme
+    en: Subscribed Export Material
+    source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: GTIPCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: GTIP kodu
+  desc_en: GTIP code
+  desc_source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+- name: USREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: curated
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: CIF İhtar
+    en: CIF Reminder
+    source: community
+  - code: 2
+    tr: FOB Tutar
+    en: FOB Amount
+    source: community
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: USAGEAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: LINEEXP
+  type: varchar(31)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: DIIBLINECODE
+  type: varchar(12)
+  nullable: true
+  desc_tr: DİİB satır kodu
+  desc_en: Inward processing license line code
+  desc_source: curated
+- name: SELLDIIBLINECODE
+  type: varchar(12)
+  nullable: true
+indexes:
+- name: I021_06_DIIBLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_DIIBLINE_I2
+  unique: true
+  primary: false
+  keys:
+  - DIIBFICHEREF
+  - LINETYPE
+  - LINENO_
+- name: I021_06_DIIBLINE_I3
+  unique: false
+  primary: false
+  keys:
+  - LINETYPE
+  - GTIPCODE

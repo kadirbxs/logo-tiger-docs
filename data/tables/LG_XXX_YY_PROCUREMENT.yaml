@@ -1,0 +1,339 @@
+table: LG_XXX_YY_PROCUREMENT
+short: PROCUREMENT
+level: period
+desc_tr: Üretim emri malzeme temin kayıtları
+desc_en: Production order material procurement records
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+  references:
+  - table: L_ORFLINE
+    field: LOGICALREF
+    source: community
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: POLINEREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri satır referansı
+  desc_en: Production order line reference
+  desc_source: community
+  references:
+  - table: L_POLINE
+    field: LOGICALREF
+    source: community
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: community
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: INVENNR
+  type: smallint
+  nullable: true
+  desc_tr: Hedef ambar numarası (tedarik)
+  desc_en: Target warehouse number for procurement
+  desc_source: community
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Temin edilen malzeme referansı
+  desc_en: Procured item reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Miktar
+  desc_en: Quantity
+  desc_source: community
+- name: MAINITEMREF
+  type: int
+  nullable: true
+  desc_tr: Ana malzeme referansı
+  desc_en: Main item reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: MAINUOMREF
+  type: int
+  nullable: true
+  desc_tr: Ana birim referansı
+  desc_en: Main unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: MAINAMOUNT
+  type: float
+  nullable: true
+  desc_tr: Ana miktar
+  desc_en: Main quantity
+  desc_source: community
+- name: PROCURETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Temin türü
+  desc_en: Procurement type
+  desc_source: community
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: community
+  references:
+  - table: L_ORFICHE
+    field: LOGICALREF
+    source: community
+- name: FICHELINEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş satırı referansı
+  desc_en: Voucher line reference
+  desc_source: community
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: PLNSTFICHEREF
+  type: int
+  nullable: true
+  desc_tr: Planlanan malzeme fişi referansı
+  desc_en: Planned item voucher reference
+  desc_source: community
+  references:
+  - table: L_STFICHE
+    field: LOGICALREF
+    source: community
+- name: PLNSTLINEREF
+  type: int
+  nullable: true
+  desc_tr: Planlanan malzeme fişi satırı referansı
+  desc_en: Planned item voucher line reference
+  desc_source: community
+  references:
+  - table: L_STLINE
+    field: LOGICALREF
+    source: community
+- name: UINFO1
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim çevrim katsayısı
+  desc_en: Alternative item unit conversion factor
+  desc_source: community
+- name: UINFO2
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim çevrim katsayısı
+  desc_en: Alternative item unit conversion factor
+  desc_source: community
+- name: UINFO3
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: UINFO4
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: UINFO5
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: UINFO6
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: UINFO7
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: UINFO8
+  type: float
+  nullable: true
+  desc_tr: Alternatif malzeme birim boyut katsayısı
+  desc_en: Alternative item unit dimension factor
+  desc_source: community
+- name: ITEMALTER
+  type: smallint
+  nullable: true
+  desc_tr: Alternatif malzemeyle temin
+  desc_en: Procurement with alternative material
+  desc_source: community
+- name: ITEMTEMP
+  type: smallint
+  nullable: true
+  desc_tr: Konsinye malzemeyle temin
+  desc_en: Procurement with consignment material
+  desc_source: community
+- name: MAINUINFO1
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit conversion factor
+  desc_source: community
+- name: MAINUINFO2
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit conversion factor
+  desc_source: community
+- name: MAINUINFO3
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: MAINUINFO4
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: MAINUINFO5
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: MAINUINFO6
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: MAINUINFO7
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: MAINUINFO8
+  type: float
+  nullable: true
+  desc_tr: Ana malzeme birimi çevrim katsayısı
+  desc_en: Main item unit dimension factor
+  desc_source: community
+- name: GROSSUINFO1
+  type: float
+  nullable: true
+  desc_tr: Bürüt alternatif malzeme birimi çevrim katsayısı 1
+  desc_en: Gross alternative item unit conversion factor 1
+  desc_source: community
+- name: GROSSUINFO2
+  type: float
+  nullable: true
+  desc_tr: Bürüt alternatif malzeme birimi çevrim katsayısı 2
+  desc_en: Gross alternative item unit conversion factor 2
+  desc_source: community
+- name: GROSSMAINUINFO1
+  type: float
+  nullable: true
+  desc_tr: Bürüt ana malzeme birimi çevrim katsayısı 1
+  desc_en: Gross main item unit conversion factor 1
+  desc_source: community
+- name: GROSSMAINUINFO2
+  type: float
+  nullable: true
+  desc_tr: Bürüt ana malzeme birimi çevrim katsayısı 2
+  desc_en: Gross main item unit conversion factor 2
+  desc_source: community
+- name: CONVERTED
+  type: smallint
+  nullable: true
+  desc_tr: Veri güncelleme
+  desc_en: Data update
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: MAINVARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Ana varyant referansı
+  desc_en: Main variant reference
+  desc_source: curated
+- name: PRODORDTYP
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_PROCUREMENT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_PROCUREMENT_I2
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+- name: I021_06_PROCUREMENT_I3
+  unique: false
+  primary: false
+  keys:
+  - POLINEREF
+- name: I021_06_PROCUREMENT_I4
+  unique: false
+  primary: false
+  keys:
+  - PROCURETYPE
+  - FICHEREF
+- name: I021_06_PROCUREMENT_I5
+  unique: false
+  primary: false
+  keys:
+  - PROCURETYPE
+  - FICHELINEREF

@@ -1,0 +1,234 @@
+table: LG_XXX_DECARDS
+short: DECARDS
+level: firm
+desc_tr: İndirim/masraf kartları
+desc_en: Discount/expense cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: İndirim / masraf kart türü
+  desc_en: Discount / surcharge card type
+  desc_source: community
+  enum:
+  - code: 1
+    tr: Alış indirim
+    en: Discount For Purchase
+    source: community
+  - code: 2
+    tr: Satış indirim
+    en: Discount For Sales
+    source: community
+  - code: 3
+    tr: Alış masraf
+    en: Surcharge For Purchase
+    source: community
+  - code: 4
+    tr: Satış masraf
+    en: Surcharge For Sales
+    source: community
+- name: CODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: İndirim / masraf kart kodu
+  desc_en: Discount / surcharge card code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: FORMULA
+  type: varchar(251)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: RNDVAL
+  type: float
+  nullable: true
+  desc_tr: Yuvarlama tabanı
+  desc_en: Rounding base
+  desc_source: community
+- name: VAT
+  type: float
+  nullable: true
+  desc_tr: KDV
+  desc_en: VAT
+  desc_source: community
+- name: COUNTER
+  type: int
+  nullable: true
+  desc_tr: Sayaç
+  desc_en: Counter
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: UNITSTR
+  type: varchar(5)
+  nullable: true
+  desc_tr: Birim
+  desc_en: Unit
+  desc_source: community
+- name: LPRODSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Üretim durumu
+  desc_en: Production status
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: İndirim / masraf kart durumu
+  desc_en: Discount / surcharge card status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: EXTACCESSFLAGS
+  type: int
+  nullable: true
+  desc_tr: Dış ortam erişim seçenekleri (e-iş, satış noktası)
+  desc_en: External access options (e-business, point of sale)
+  desc_source: curated
+- name: STOPPAGEDISC
+  type: smallint
+  nullable: true
+- name: GLOBALCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Global kod
+  desc_en: Global code
+  desc_source: curated
+indexes:
+- name: I021_DECARDS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DECARDS_I2
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - CODE
+- name: I021_DECARDS_I3
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - DEFINITION_
+- name: I021_DECARDS_I4
+  unique: true
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - CODE
+- name: I021_DECARDS_I5
+  unique: false
+  primary: false
+  keys:
+  - CARDTYPE
+  - ACTIVE
+  - DEFINITION_

@@ -1,0 +1,69 @@
+table: LG_XXX_SRVUNITA
+short: SRVUNITA
+level: firm
+desc_tr: Hizmet birim atamaları
+desc_en: Service unit assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SRVREF
+  type: int
+  nullable: true
+  desc_tr: Hizmet kartı referansı
+  desc_en: Service card reference
+  desc_source: community
+  references:
+  - table: L_SRVCARD
+    field: LOGICALREF
+    source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: UNITLINEREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+indexes:
+- name: I021_SRVUNITA_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SRVUNITA_I2
+  unique: false
+  primary: false
+  keys:
+  - SRVREF
+  - LINENR
+- name: I021_SRVUNITA_I3
+  unique: true
+  primary: false
+  keys:
+  - SRVREF
+  - UNITLINEREF
+- name: I021_SRVUNITA_I4
+  unique: false
+  primary: false
+  keys:
+  - UNITLINEREF

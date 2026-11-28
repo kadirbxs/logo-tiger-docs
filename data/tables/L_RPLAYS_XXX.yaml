@@ -1,0 +1,147 @@
+table: L_RPLAYS_XXX
+short: L_RPLAYS_XXX
+level: system
+desc_tr: Rapor tasarımları
+desc_en: Report layouts
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATATYPE
+  type: smallint
+  nullable: true
+- name: OWNERID
+  type: int
+  nullable: true
+- name: INSTANCE
+  type: int
+  nullable: true
+- name: DEFAULTFLG
+  type: smallint
+  nullable: true
+  desc_tr: Varsayılan
+  desc_en: Default
+  desc_source: curated
+- name: TEMPNAME
+  type: varchar(51)
+  nullable: true
+- name: EXPLANATION
+  type: varchar(81)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Explanation
+  desc_source: curated
+- name: DATASIZE
+  type: int
+  nullable: true
+- name: UPDATEINFO_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: UPDATEINFO_CREATEDDATE
+  type: int
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: UPDATEINFO_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: UPDATEINFO_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: UPDATEINFO_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: UPDATEINFO_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: UPDATEINFO_MODIFIEDDATE
+  type: int
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: UPDATEINFO_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: UPDATEINFO_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: UPDATEINFO_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: USERDEFAULT
+  type: smallint
+  nullable: true
+- name: USERNR
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: AUTHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: WEBDEFFLG
+  type: smallint
+  nullable: true
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: RPLAYS_021_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: RPLAYS_021_I2
+  unique: false
+  primary: false
+  keys:
+  - DATATYPE
+  - OWNERID
+  - INSTANCE
+  - DEFAULTFLG
+- name: RPLAYS_021_I3
+  unique: false
+  primary: false
+  keys:
+  - DATATYPE
+  - OWNERID
+  - INSTANCE
+  - TEMPNAME

@@ -1,0 +1,38 @@
+table: LG_XXX_MRPITEMCHG
+short: MRPITEMCHG
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartları referansı
+  desc_en: Item cards reference
+  desc_source: community
+- name: PARITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartları referansı
+  desc_en: Item cards reference
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+indexes:
+- name: I021_MRPITEMCHG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,57 @@
+table: LG_XXX_OPATTASG
+short: OPATTASG
+level: firm
+desc_tr: Operasyon gereksinimi - iş istasyonu özellik atamaları
+desc_en: Operation requirement workstation characteristic assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: WSATTASGREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu özellik ataması referansı
+  desc_en: Workstation characteristic assignment reference
+  desc_source: curated
+  references:
+  - table: L_WSATTASG
+    field: LOGICALREF
+    source: community
+- name: WSATTVALREF
+  type: int
+  nullable: true
+  desc_tr: İş istasyonu özellik değeri ataması referansı
+  desc_en: Workstation characteristic value assignment reference
+  desc_source: curated
+  references:
+  - table: L_WSATTVAS
+    field: LOGICALREF
+    source: community
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+  references:
+  - table: L_OPRTREQ
+    field: LOGICALREF
+    source: community
+indexes:
+- name: I021_OPATTASG_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OPATTASG_I2
+  unique: true
+  primary: false
+  keys:
+  - WSATTASGREF
+  - WSATTVALREF
+  - OPREQREF

@@ -1,0 +1,47 @@
+table: LG_XXX_WFTASKPER
+short: WFTASKPER
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PERIODTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Periyot türü
+  desc_en: Period type
+  desc_source: curated
+- name: PERIOD
+  type: smallint
+  nullable: true
+- name: WEEKDAYS
+  type: smallint
+  nullable: true
+- name: MONTHDAYS
+  type: smallint
+  nullable: true
+  desc_tr: Ayın günleri
+  desc_en: Days of the month
+  desc_source: curated
+- name: PERIODENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Periyot bitiş tarihi
+  desc_en: Period end date
+  desc_source: curated
+- name: NONWORKDAYS
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_WFTASKPER_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,53 @@
+table: LG_XXX_YY_CASHFLOWLINE
+short: CASHFLOWLINE
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CFCARDREF
+  type: int
+  nullable: true
+  desc_tr: Nakit akış kartı referansı
+  desc_en: Cash flow card reference
+  desc_source: curated
+- name: INCEXPTYP
+  type: smallint
+  nullable: true
+  desc_tr: Gelir / gider türü
+  desc_en: Income / expense type
+  desc_source: curated
+- name: CLIEREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: SDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: CARDTYPE
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_CASHFLOWLINE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,55 @@
+table: LG_XXX_OPREQACTIVITY
+short: OPREQACTIVITY
+level: firm
+desc_tr: Operasyon gereksinimi faaliyetleri
+desc_en: Operation requirement activities
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: OPREQREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı referansı
+  desc_en: Operation requirement reference
+  desc_source: curated
+  references:
+  - table: L_OPRTREQ
+    field: LOGICALREF
+    source: community
+- name: OVHDREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider (çıkış) referansı
+  desc_en: Overhead (outgoing) reference
+  desc_source: community
+  references:
+  - table: L_OVERHEADS
+    field: LOGICALREF
+    source: community
+- name: FORMULA
+  type: varchar(121)
+  nullable: true
+  desc_tr: Formül
+  desc_en: Formula
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: WHENHAPPEN
+  type: smallint
+  nullable: true
+  desc_tr: Aktivite zamanı
+  desc_en: Activity time
+  desc_source: community
+indexes:
+- name: I021_OPREQACTIVITY_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,200 @@
+table: LG_XXX_YY_GIBACCFICHELN
+short: GIBACCFICHELN
+level: period
+desc_tr: İşletme defteri fişi satırları
+desc_en: Business ledger slip lines
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: FICHEREF
+  type: int
+  nullable: true
+  desc_tr: Fiş referansı
+  desc_en: Voucher reference
+  desc_source: curated
+- name: ACCREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+- name: VATACCREF
+  type: int
+  nullable: true
+  desc_tr: KDV muhasebe hesabı referansı
+  desc_en: VAT GL account reference
+  desc_source: curated
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Fiş türü
+  desc_en: Voucher type
+  desc_source: curated
+- name: VATINCLUDE
+  type: smallint
+  nullable: true
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: SIGN
+  type: smallint
+  nullable: true
+  desc_tr: Borç/alacak işareti
+  desc_en: Debit/credit sign
+  desc_source: curated
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: curated
+- name: LINENET
+  type: float
+  nullable: true
+  desc_tr: Net satır toplamı
+  desc_en: Net line total
+  desc_source: curated
+- name: VATRATE
+  type: float
+  nullable: true
+  desc_tr: KDV oranı
+  desc_en: VAT rate
+  desc_source: curated
+- name: VATTOTAL
+  type: float
+  nullable: true
+  desc_tr: KDV toplamı
+  desc_en: VAT total
+  desc_source: curated
+- name: LINEEXP
+  type: varchar(251)
+  nullable: true
+  desc_tr: Satır açıklaması
+  desc_en: Line description
+  desc_source: curated
+- name: VATCALCDIFF
+  type: float
+  nullable: true
+- name: GIBLINETYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB satır türü referansı
+  desc_en: GIB line type reference
+  desc_source: curated
+- name: GIBRECTYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB kayıt türü referansı
+  desc_en: GIB record type reference
+  desc_source: curated
+- name: GIBSUBRECTYPREF
+  type: int
+  nullable: true
+  desc_tr: GİB alt kayıt türü referansı
+  desc_en: GIB sub-record type reference
+  desc_source: curated
+- name: GIBINCMTAXREF
+  type: int
+  nullable: true
+- name: GIBINCMTAXRATE
+  type: float
+  nullable: true
+  desc_tr: Gelir vergisi oranı
+  desc_en: Income tax rate
+  desc_source: curated
+- name: GIBINCMTAXTOTAL
+  type: float
+  nullable: true
+  desc_tr: Gelir vergisi tutarı
+  desc_en: Income tax amount
+  desc_source: curated
+- name: GIBEXPSALESREF
+  type: int
+  nullable: true
+- name: GIBPARTDEDUCTREF
+  type: int
+  nullable: true
+- name: GIBPARTDEDUCTRATE
+  type: float
+  nullable: true
+  desc_tr: Kısmi tevkifat oranı
+  desc_en: Partial withholding rate
+  desc_source: curated
+- name: GIBPARTDEDUCTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Kısmi tevkifat tutarı
+  desc_en: Partial withholding amount
+  desc_source: curated
+- name: GIBOTHEROPRREF
+  type: int
+  nullable: true
+- name: GIBPARTEXCEPTREF
+  type: int
+  nullable: true
+- name: GIBFULLEXCEPTREF
+  type: int
+  nullable: true
+- name: NOVAT
+  type: smallint
+  nullable: true
+- name: GIBPAYMENTTYPREF
+  type: int
+  nullable: true
+- name: GIBCUSTVATMATRAH
+  type: float
+  nullable: true
+- name: GIBCUSTSTOCKTOTAL
+  type: float
+  nullable: true
+- name: GIBCUSTEXTPAYMENT
+  type: float
+  nullable: true
+- name: GIBID
+  type: varchar(31)
+  nullable: true
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: GIBFAREGEXPTYPREF
+  type: int
+  nullable: true
+- name: GIBCOSTID
+  type: varchar(31)
+  nullable: true
+- name: GIBSALESQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Satış miktarı
+  desc_en: Sales quantity
+  desc_source: curated
+- name: GIBFAREGSALESREF
+  type: int
+  nullable: true
+- name: PERIODICITY
+  type: smallint
+  nullable: true
+- name: PARENTPERCTYGIBID
+  type: varchar(31)
+  nullable: true
+- name: GIBTRANTYPEREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_GIBACCFICHELN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

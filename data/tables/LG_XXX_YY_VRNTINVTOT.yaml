@@ -1,0 +1,289 @@
+table: LG_XXX_YY_VRNTINVTOT
+short: VRNTINVTOT
+level: period
+desc_tr: Varyant ambar günlük toplamları
+desc_en: Daily variant warehouse totals
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme referansı
+  desc_en: Item reference
+  desc_source: curated
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: PLNPRODIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan üretimden girişler
+  desc_en: Planned inputs from production
+  desc_source: curated
+- name: PLNPRODOUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan sarf ve fireler
+  desc_en: Planned usages and scraps
+  desc_source: curated
+- name: PLNOTHERIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan diğer girişler
+  desc_en: Planned other inputs
+  desc_source: curated
+- name: PLNOTHEROUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan diğer çıkışlar
+  desc_en: Planned other outputs
+  desc_source: curated
+- name: PLNWHOUSEIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan ambardan girişler
+  desc_en: Planned inputs from warehouse
+  desc_source: curated
+- name: PLNWHOUSEOUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan ambardan çıkışlar
+  desc_en: Planned outputs from warehouse
+  desc_source: curated
+- name: TEMPIN
+  type: float
+  nullable: true
+  desc_tr: Konsinye girişler
+  desc_en: Consignments received
+  desc_source: curated
+- name: TEMPOUT
+  type: float
+  nullable: true
+  desc_tr: Konsinye çıkışlar
+  desc_en: Consignments issued
+  desc_source: curated
+- name: RESERVED
+  type: float
+  nullable: true
+  desc_tr: Rezerve miktarı
+  desc_en: Reserved quantity
+  desc_source: curated
+- name: ACTPORDER
+  type: float
+  nullable: true
+  desc_tr: Verilen siparişler
+  desc_en: Purchase orders
+  desc_source: curated
+- name: RECEIVED
+  type: float
+  nullable: true
+  desc_tr: Sevk edilen alış siparişleri
+  desc_en: Delivered purchase orders
+  desc_source: curated
+- name: ACTPRODIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen üretimden girişler
+  desc_en: Actual inputs from production
+  desc_source: curated
+- name: ACTOTHERIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen diğer girişler
+  desc_en: Actual other inputs
+  desc_source: curated
+- name: ACTSORDER
+  type: float
+  nullable: true
+  desc_tr: Alınan siparişler
+  desc_en: Sales orders
+  desc_source: curated
+- name: SHIPPED
+  type: float
+  nullable: true
+  desc_tr: Sevk edilen satış siparişleri
+  desc_en: Shipped sales orders
+  desc_source: curated
+- name: ACTWASTE
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen sarf / fire
+  desc_en: Actual consumption / scrap
+  desc_source: curated
+- name: ACTOTHEROUT
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen diğer çıkışlar
+  desc_en: Actual other outputs
+  desc_source: curated
+- name: TRANSFERRED
+  type: float
+  nullable: true
+- name: AVGVALUE
+  type: float
+  nullable: true
+  desc_tr: Ortalama değer
+  desc_en: Average value
+  desc_source: curated
+- name: AVGCURRVAL
+  type: float
+  nullable: true
+  desc_tr: Ortalama değer (raporlama dövizi)
+  desc_en: Average value (reporting currency)
+  desc_source: curated
+- name: PURAMNT
+  type: float
+  nullable: true
+  desc_tr: Alım miktarı
+  desc_en: Purchase quantity
+  desc_source: curated
+- name: PURCASH
+  type: float
+  nullable: true
+  desc_tr: Alım tutarı
+  desc_en: Purchase amount
+  desc_source: curated
+- name: PURCURR
+  type: float
+  nullable: true
+  desc_tr: Alım tutarı (raporlama dövizi)
+  desc_en: Purchase amount (reporting currency)
+  desc_source: curated
+- name: SALAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış miktarı
+  desc_en: Sales quantity
+  desc_source: curated
+- name: SALCASH
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı
+  desc_en: Sales amount
+  desc_source: curated
+- name: SALCURR
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı (raporlama dövizi)
+  desc_en: Sales amount (reporting currency)
+  desc_source: curated
+- name: LASTTRDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son hareket tarihi
+  desc_en: Last transaction date
+  desc_source: curated
+- name: ONHAND
+  type: float
+  nullable: true
+  desc_tr: Eldeki miktar
+  desc_en: On hand quantity
+  desc_source: curated
+- name: ACTWHOUSEIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen ambar girişleri
+  desc_en: Actual warehouse inputs
+  desc_source: curated
+- name: ACTWHOUSEOUT
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen ambar çıkışları
+  desc_en: Actual warehouse outputs
+  desc_source: curated
+- name: COUNTADD
+  type: float
+  nullable: true
+  desc_tr: Sayım fazlası
+  desc_en: Count surplus
+  desc_source: curated
+- name: COUNTDEC
+  type: float
+  nullable: true
+  desc_tr: Sayım eksiği
+  desc_en: Count shortage
+  desc_source: curated
+- name: DISTRESERVED
+  type: float
+  nullable: true
+  desc_tr: Dağıtım rezerve miktarı
+  desc_en: Reserved distribution quantity
+  desc_source: curated
+- name: ONVEHICLE
+  type: float
+  nullable: true
+  desc_tr: Dağıtımda
+  desc_en: In distribution
+  desc_source: curated
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: INVENCOSTGRP
+  type: smallint
+  nullable: true
+  desc_tr: Ambar maliyet grubu
+  desc_en: Warehouse cost group
+  desc_source: curated
+- name: MEETPLANIN
+  type: float
+  nullable: true
+- name: PLNRSRVPRODIN
+  type: float
+  nullable: true
+- name: PLNRSRVPRODOUT
+  type: float
+  nullable: true
+- name: PLNRSRVWHOUSEIN
+  type: float
+  nullable: true
+- name: PLNRSRVWHOUSEOUT
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_VRNTINVTOT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_VRNTINVTOT_I2
+  unique: true
+  primary: false
+  keys:
+  - VARIANTREF
+  - INVENNO
+  - DATE_
+- name: I021_06_VRNTINVTOT_I3
+  unique: true
+  primary: false
+  keys:
+  - STOCKREF
+  - VARIANTREF
+  - INVENNO
+  - DATE_
+- name: I021_06_VRNTINVTOT_I4
+  unique: true
+  primary: false
+  keys:
+  - INVENNO
+  - STOCKREF
+  - VARIANTREF
+  - DATE_

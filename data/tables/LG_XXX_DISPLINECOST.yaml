@@ -1,0 +1,257 @@
+table: LG_XXX_DISPLINECOST
+short: DISPLINECOST
+level: firm
+desc_tr: İş emri maliyetleri
+desc_en: Work order costs
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: curated
+- name: DISPLINEREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: curated
+- name: PRDREF
+  type: int
+  nullable: true
+- name: COSTTYPE
+  type: smallint
+  nullable: true
+- name: MATERIALCOST
+  type: float
+  nullable: true
+  desc_tr: Malzeme maliyeti
+  desc_en: Material cost
+  desc_source: curated
+- name: EQUIPTCOST
+  type: float
+  nullable: true
+  desc_tr: Ekipman maliyeti
+  desc_en: Equipment cost
+  desc_source: curated
+- name: WSCOST
+  type: float
+  nullable: true
+  desc_tr: İş istasyonu maliyeti
+  desc_en: Workstation cost
+  desc_source: curated
+- name: LABORCOST
+  type: float
+  nullable: true
+  desc_tr: İşçilik maliyeti
+  desc_en: Labor cost
+  desc_source: curated
+- name: OVERHCOST
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti
+  desc_en: Overhead cost
+  desc_source: curated
+- name: TOTALCOST
+  type: float
+  nullable: true
+  desc_tr: Toplam maliyet
+  desc_en: Total cost
+  desc_source: curated
+- name: MATERIALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden malzeme maliyeti
+  desc_en: Material cost in reporting currency
+  desc_source: curated
+- name: EQUIPTRPCOST
+  type: float
+  nullable: true
+  desc_tr: Ekipman maliyeti (raporlama dövizi)
+  desc_en: Equipment cost (reporting currency)
+  desc_source: curated
+- name: WSRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden iş istasyonu maliyeti
+  desc_en: Workstation cost in reporting currency
+  desc_source: curated
+- name: LABORRPCOST
+  type: float
+  nullable: true
+  desc_tr: İşçilik maliyeti (raporlama dövizi)
+  desc_en: Labor cost (reporting currency)
+  desc_source: curated
+- name: OVERHRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti
+  desc_en: Overhead cost in reporting currency
+  desc_source: curated
+- name: TOTALRPCOST
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden toplam maliyet
+  desc_en: Total cost in reporting currency
+  desc_source: curated
+- name: OVERHCOSTG1
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 1
+  desc_en: Overhead cost 1
+  desc_source: curated
+- name: OVERHCOSTG2
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 2
+  desc_en: Overhead cost 2
+  desc_source: curated
+- name: OVERHCOSTG3
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 3
+  desc_en: Overhead cost 3
+  desc_source: curated
+- name: OVERHCOSTG4
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 4
+  desc_en: Overhead cost 4
+  desc_source: curated
+- name: OVERHCOSTG5
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 5
+  desc_en: Overhead cost 5
+  desc_source: curated
+- name: OVERHCOSTG6
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 6
+  desc_en: Overhead cost 6
+  desc_source: curated
+- name: OVERHCOSTG7
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 7
+  desc_en: Overhead cost 7
+  desc_source: curated
+- name: OVERHCOSTG8
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 8
+  desc_en: Overhead cost 8
+  desc_source: curated
+- name: OVERHCOSTG9
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 9
+  desc_en: Overhead cost 9
+  desc_source: curated
+- name: OVERHCOSTG10
+  type: float
+  nullable: true
+  desc_tr: Genel gider maliyeti 10
+  desc_en: Overhead cost 10
+  desc_source: curated
+- name: OVERHRPCOSTG1
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 1
+  desc_en: Overhead cost 1 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG2
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 2
+  desc_en: Overhead cost 2 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG3
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 3
+  desc_en: Overhead cost 3 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG4
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 4
+  desc_en: Overhead cost 4 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG5
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 5
+  desc_en: Overhead cost 5 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG6
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 6
+  desc_en: Overhead cost 6 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG7
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 7
+  desc_en: Overhead cost 7 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG8
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 8
+  desc_en: Overhead cost 8 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG9
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 9
+  desc_en: Overhead cost 9 in reporting currency
+  desc_source: curated
+- name: OVERHRPCOSTG10
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden genel gider maliyeti 10
+  desc_en: Overhead cost 10 in reporting currency
+  desc_source: curated
+indexes:
+- name: I021_DISPLINECOST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISPLINECOST_I2
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - PRDREF
+- name: I021_DISPLINECOST_I3
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - PRDREF
+  - COSTTYPE
+- name: I021_DISPLINECOST_I4
+  unique: false
+  primary: false
+  keys:
+  - DISPLINEREF
+  - COSTTYPE
+- name: I021_DISPLINECOST_I5
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - DISPLINEREF
+  - PRDREF
+  - COSTTYPE

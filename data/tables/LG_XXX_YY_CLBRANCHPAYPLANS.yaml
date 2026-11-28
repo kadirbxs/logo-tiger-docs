@@ -1,0 +1,83 @@
+table: LG_XXX_YY_CLBRANCHPAYPLANS
+short: CLBRANCHPAYPLANS
+level: period
+desc_tr: Cari hesap işyeri bazında ödeme planları
+desc_en: Account payment plans by branch
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLCARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: PAYPREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı referansı
+  desc_en: Payment plan reference
+  desc_source: curated
+- name: PROJREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: FCTYPE10
+  type: smallint
+  nullable: true
+- name: FCTYPE9
+  type: smallint
+  nullable: true
+- name: FCTYPE8
+  type: smallint
+  nullable: true
+- name: FCTYPE13
+  type: smallint
+  nullable: true
+- name: FCTYPE12
+  type: smallint
+  nullable: true
+- name: FCTYPE11
+  type: smallint
+  nullable: true
+- name: FCTYPE7
+  type: smallint
+  nullable: true
+- name: FCTYPE3
+  type: smallint
+  nullable: true
+- name: FCTYPE2
+  type: smallint
+  nullable: true
+- name: FCTYPE1
+  type: smallint
+  nullable: true
+- name: FCTYPE6
+  type: smallint
+  nullable: true
+- name: FCTYPE5
+  type: smallint
+  nullable: true
+- name: FCTYPE4
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_CLBRANCHPAYPLANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

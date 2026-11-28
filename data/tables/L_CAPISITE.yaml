@@ -1,0 +1,54 @@
+table: L_CAPISITE
+short: L_CAPISITE
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: CURFLG
+  type: smallint
+  nullable: true
+- name: PROGID
+  type: smallint
+  nullable: true
+- name: SERIAL
+  type: int
+  nullable: true
+- name: LICENCESTR
+  type: varchar(21)
+  nullable: true
+indexes:
+- name: CAPISITE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPISITE_I2
+  unique: true
+  primary: false
+  keys:
+  - SITEID
+- name: CAPISITE_I3
+  unique: true
+  primary: false
+  keys:
+  - NAME

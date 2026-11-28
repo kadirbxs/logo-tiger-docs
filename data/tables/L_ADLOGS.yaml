@@ -1,0 +1,50 @@
+table: L_ADLOGS
+short: L_ADLOGS
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ADUSER
+  type: varchar(21)
+  nullable: true
+  desc_tr: Kullanıcı
+  desc_en: User
+  desc_source: curated
+- name: ADDATE
+  type: varchar(21)
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: ADTIME
+  type: varchar(21)
+  nullable: true
+  desc_tr: Saat
+  desc_en: Time
+  desc_source: curated
+- name: ADMSG
+  type: varchar(251)
+  nullable: true
+  desc_tr: Mesaj
+  desc_en: Message
+  desc_source: curated
+- name: ADINFO
+  type: varchar(251)
+  nullable: true
+  desc_tr: Bilgi
+  desc_en: Information
+  desc_source: curated
+indexes:
+- name: ADLOGS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

@@ -1,0 +1,58 @@
+table: L_ORGDOC
+short: L_ORGDOC
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INFOTYP
+  type: smallint
+  nullable: true
+  desc_tr: İlişkili kayıt türü
+  desc_en: Related record type
+  desc_source: curated
+- name: INFOREF
+  type: int
+  nullable: true
+  desc_tr: İlişkili kayıt referansı
+  desc_en: Related record reference
+  desc_source: curated
+- name: DOCTYP
+  type: int
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: DOCNR
+  type: int
+  nullable: true
+  desc_tr: Belge numarası
+  desc_en: Document number
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+indexes:
+- name: ORGDOC_I1
+  unique: false
+  primary: false
+  keys:
+  - INFOTYP
+  - INFOREF
+  - DOCTYP
+  - DOCNR
+- name: ORGDOC_I2
+  unique: true
+  primary: true
+  keys:
+  - LREF

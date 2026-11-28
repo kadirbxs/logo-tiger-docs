@@ -1,0 +1,75 @@
+table: L_DEFNFLDSD
+short: L_DEFNFLDSD
+level: system
+desc_tr: Tanımlı alan tanımları
+desc_en: User-defined field definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: MODULENR
+  type: smallint
+  nullable: true
+  desc_tr: Modül numarası
+  desc_en: Module number
+  desc_source: curated
+- name: LEVEL_
+  type: smallint
+  nullable: true
+  desc_tr: Seviye
+  desc_en: Level
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Numara
+  desc_en: Number
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: CAPTION
+  type: varchar(41)
+  nullable: true
+  desc_tr: Başlık
+  desc_en: Caption
+  desc_source: curated
+- name: FIRMSTRG1
+  type: varchar(255)
+  nullable: true
+- name: FIRMSTRG2
+  type: varchar(255)
+  nullable: true
+- name: FIRMSTRG3
+  type: varchar(255)
+  nullable: true
+- name: FIRMSTRG4
+  type: varchar(255)
+  nullable: true
+- name: FIRMSTRG5
+  type: varchar(255)
+  nullable: true
+- name: FIRMSTRCAP
+  type: varchar(126)
+  nullable: true
+- name: LINEINFO
+  type: varchar(255)
+  nullable: true
+indexes:
+- name: DEFNFLDSD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: DEFNFLDSD_I2
+  unique: true
+  primary: false
+  keys:
+  - MODULENR
+  - LEVEL_
+  - NR

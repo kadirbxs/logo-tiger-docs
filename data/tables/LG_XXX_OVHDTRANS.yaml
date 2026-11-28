@@ -1,0 +1,137 @@
+table: LG_XXX_OVHDTRANS
+short: OVHDTRANS
+level: firm
+desc_tr: Üretim genel gider hareketleri
+desc_en: Production overhead transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PRODORDREF
+  type: int
+  nullable: true
+  desc_tr: Üretim emri referansı
+  desc_en: Production order reference
+  desc_source: community
+  references:
+  - table: L_PRODORD
+    field: LOGICALREF
+    source: community
+- name: WORKORDREF
+  type: int
+  nullable: true
+  desc_tr: İş emri referansı
+  desc_en: Work order reference
+  desc_source: curated
+  references:
+  - table: L_DISPLINE
+    field: LOGICALREF
+    source: community
+- name: OVHDCLNREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider - malzeme satırı referansı
+  desc_en: Overhead item line reference
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTERLN
+    field: LOGICALREF
+    source: community
+- name: OPACTIVITYREF
+  type: int
+  nullable: true
+  desc_tr: Operasyon ihtiyacı faaliyeti referansı
+  desc_en: Operation requirement activity reference
+  desc_source: curated
+  references:
+  - table: L_OPREQACTIVITY
+    field: LOGICALREF
+    source: community
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: ACTIVITY
+  type: smallint
+  nullable: true
+  desc_tr: Aktivite
+  desc_en: Activity
+  desc_source: community
+- name: TRANTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Tür
+  desc_en: Type
+  desc_source: community
+- name: TRANBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Hareket başlangıç tarihi
+  desc_en: Transaction begin date
+  desc_source: community
+- name: TRANENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Hareket bitiş tarihi
+  desc_en: Transaction end date
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+- name: UNITCOST
+  type: float
+  nullable: true
+  desc_tr: Birim maliyeti
+  desc_en: Unit cost
+  desc_source: community
+- name: TOTAL
+  type: float
+  nullable: true
+  desc_tr: Toplam
+  desc_en: Total
+  desc_source: community
+- name: RDTOTAL
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi - toplam
+  desc_en: Reporting currency - total
+  desc_source: community
+- name: CREATEDBYACT
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturan
+  desc_en: Created by actual
+  desc_source: community
+- name: TYP
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_OVHDTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OVHDTRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - OVHDCLNREF
+- name: I021_OVHDTRANS_I3
+  unique: false
+  primary: false
+  keys:
+  - PRODORDREF
+  - TRANTYPE
+- name: I021_OVHDTRANS_I4
+  unique: false
+  primary: false
+  keys:
+  - WORKORDREF
+  - TRANTYPE

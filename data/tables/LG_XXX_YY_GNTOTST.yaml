@@ -1,0 +1,266 @@
+table: LG_XXX_YY_GNTOTST
+short: GNTOTST
+level: period
+desc_tr: Malzeme ambar genel toplamları
+desc_en: Item warehouse grand totals
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: STOCKREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+- name: INVENNO
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: curated
+- name: PLNPRODIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan üretimden girişler
+  desc_en: Planned inputs from production
+  desc_source: curated
+- name: PLNPRODOUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan sarf ve fireler
+  desc_en: Planned consumption and scrap
+  desc_source: curated
+- name: PLNOTHERIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan diğer girişler
+  desc_en: Planned other inputs
+  desc_source: curated
+- name: PLNOTHEROUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan diğer çıkışlar
+  desc_en: Planned other outputs
+  desc_source: curated
+- name: PLNWHOUSEIN
+  type: float
+  nullable: true
+  desc_tr: Planlanan ambar girişleri
+  desc_en: Planned warehouse inputs
+  desc_source: curated
+- name: PLNWHOUSEOUT
+  type: float
+  nullable: true
+  desc_tr: Planlanan ambar çıkışları
+  desc_en: Planned warehouse outputs
+  desc_source: curated
+- name: TEMPIN
+  type: float
+  nullable: true
+  desc_tr: Konsinye girişler
+  desc_en: Consignments received
+  desc_source: community
+- name: TEMPOUT
+  type: float
+  nullable: true
+  desc_tr: Konsinye çıkışlar
+  desc_en: Consignments issued
+  desc_source: community
+- name: RESERVED
+  type: float
+  nullable: true
+  desc_tr: Rezerve miktarı
+  desc_en: Reserved quantity
+  desc_source: community
+- name: ACTPORDER
+  type: float
+  nullable: true
+  desc_tr: Verilen siparişler
+  desc_en: Purchase orders
+  desc_source: community
+- name: RECEIVED
+  type: float
+  nullable: true
+  desc_tr: Sevkedilen alış siparişleri
+  desc_en: Delivered purchase orders
+  desc_source: community
+- name: ACTPRODIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen üretimden girişler
+  desc_en: Actual inputs from production
+  desc_source: community
+- name: ACTOTHERIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen diğer girişler
+  desc_en: Actual other inputs
+  desc_source: community
+- name: ACTSORDER
+  type: float
+  nullable: true
+  desc_tr: Alınan siparişler
+  desc_en: Sales orders
+  desc_source: community
+- name: SHIPPED
+  type: float
+  nullable: true
+  desc_tr: Sevk edilen satış siparişleri
+  desc_en: Shipped sales orders
+  desc_source: curated
+- name: ACTWASTE
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen sarf ve fireler
+  desc_en: Actual consumption and scrap
+  desc_source: curated
+- name: ACTOTHEROUT
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen diğer çıkışlar
+  desc_en: Actual other outputs
+  desc_source: community
+- name: TRANSFERRED
+  type: float
+  nullable: true
+  desc_tr: Devir (açılış) miktarı
+  desc_en: Carried-over (opening) quantity
+  desc_source: curated
+- name: AVGVALUE
+  type: float
+  nullable: true
+  desc_tr: Ortalama değer
+  desc_en: Average value
+  desc_source: curated
+- name: AVGCURRVAL
+  type: float
+  nullable: true
+  desc_tr: Ortalama değer (raporlama dövizi)
+  desc_en: Average value (reporting currency)
+  desc_source: curated
+- name: PURAMNT
+  type: float
+  nullable: true
+  desc_tr: Alımlar miktarı
+  desc_en: Purchase quantity
+  desc_source: community
+- name: PURCASH
+  type: float
+  nullable: true
+  desc_tr: Alımlar tutarı
+  desc_en: Purchase amount
+  desc_source: community
+- name: PURCURR
+  type: float
+  nullable: true
+  desc_tr: Alımlar tutarı (raporlama dövizi)
+  desc_en: Purchase amount (reporting currency)
+  desc_source: curated
+- name: SALAMNT
+  type: float
+  nullable: true
+  desc_tr: Satış miktarı
+  desc_en: Sales quantity
+  desc_source: community
+- name: SALCASH
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı
+  desc_en: Sales amount
+  desc_source: community
+- name: SALCURR
+  type: float
+  nullable: true
+  desc_tr: Satış tutarı (raporlama dövizi)
+  desc_en: Sales amount (reporting currency)
+  desc_source: curated
+- name: LASTTRDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son hareket tarihi
+  desc_en: Last transaction date
+  desc_source: community
+- name: ONHAND
+  type: float
+  nullable: true
+  desc_tr: Eldekiler
+  desc_en: On hand
+  desc_source: community
+- name: ACTWHOUSEIN
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen ambar girişleri
+  desc_en: Actual warehouse inputs
+  desc_source: curated
+- name: ACTWHOUSEOUT
+  type: float
+  nullable: true
+  desc_tr: Gerçekleşen ambar çıkışları
+  desc_en: Actual warehouse outputs
+  desc_source: curated
+- name: COUNTADD
+  type: float
+  nullable: true
+  desc_tr: Sayım fazlası
+  desc_en: Cycle count (+)
+  desc_source: community
+- name: COUNTDEC
+  type: float
+  nullable: true
+  desc_tr: Sayım eksiği
+  desc_en: Cycle count (-)
+  desc_source: community
+- name: DISTRESERVED
+  type: float
+  nullable: true
+  desc_tr: Dağıtım rezerve miktarı
+  desc_en: Reserved distribution amount
+  desc_source: community
+- name: ONVEHICLE
+  type: float
+  nullable: true
+  desc_tr: Dağıtımda
+  desc_en: In distribution
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: PLNRSRVPRODIN
+  type: float
+  nullable: true
+- name: PLNRSRVPRODOUT
+  type: float
+  nullable: true
+- name: PLNRSRVWHOUSEIN
+  type: float
+  nullable: true
+- name: PLNRSRVWHOUSEOUT
+  type: float
+  nullable: true
+indexes:
+- name: I021_06_GNTOTST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_GNTOTST_I2
+  unique: true
+  primary: false
+  keys:
+  - STOCKREF
+  - INVENNO
+- name: I021_06_GNTOTST_I3
+  unique: true
+  primary: false
+  keys:
+  - INVENNO
+  - STOCKREF

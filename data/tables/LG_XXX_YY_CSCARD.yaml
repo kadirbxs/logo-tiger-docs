@@ -1,0 +1,609 @@
+table: LG_XXX_YY_CSCARD
+short: CSCARD
+level: period
+desc_tr: Çek/senet kartları
+desc_en: Cheque/promissory note cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOC
+  type: smallint
+  nullable: true
+  desc_tr: Çek / senet türü
+  desc_en: Check / P. note type
+  desc_source: community
+- name: CURRSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Mevcut durum
+  desc_en: Current status
+  desc_source: community
+- name: OURBANKREF
+  type: int
+  nullable: true
+  desc_tr: Firma banka hesabı referansı
+  desc_en: Company bank account reference
+  desc_source: curated
+  references:
+  - table: L_BANKACC
+    field: LOGICALREF
+    source: community
+- name: PORTFOYNO
+  type: varchar(17)
+  nullable: true
+  desc_tr: Portföy numarası
+  desc_en: Portfolio number
+  desc_source: community
+- name: SERINO
+  type: varchar(25)
+  nullable: true
+  desc_tr: Seri numarası
+  desc_en: Serial number
+  desc_source: curated
+- name: BANKNAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Banka adı
+  desc_en: Bank name
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CITY
+  type: varchar(51)
+  nullable: true
+  desc_tr: Şehir (ödeme yeri)
+  desc_en: City (place of payment)
+  desc_source: community
+- name: OWING
+  type: varchar(201)
+  nullable: true
+  desc_tr: Borçlu
+  desc_en: Debtor
+  desc_source: curated
+- name: KEFIL
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kefil
+  desc_en: Guarantor
+  desc_source: community
+- name: MUHABIR
+  type: varchar(101)
+  nullable: true
+  desc_tr: Muhabir
+  desc_en: Correspondent branch
+  desc_source: community
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DUEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: SETDATE
+  type: datetime
+  nullable: true
+  desc_tr: Tanzim tarihi
+  desc_en: Issue date
+  desc_source: community
+- name: STAMP
+  type: float
+  nullable: true
+  desc_tr: Pul
+  desc_en: Stamp
+  desc_source: community
+- name: AMOUNT
+  type: float
+  nullable: true
+  desc_tr: Tutar
+  desc_en: Amount
+  desc_source: community
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRRATE
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi kuru
+  desc_en: Transaction currency rate
+  desc_source: curated
+- name: TRNET
+  type: float
+  nullable: true
+  desc_tr: İşlem dövizi cinsinden net tutar
+  desc_en: Net amount in transaction currency
+  desc_source: curated
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: REPORTNET
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi cinsinden net tutar
+  desc_en: Net amount in reporting currency
+  desc_source: curated
+- name: RISKUPDATE
+  type: smallint
+  nullable: true
+  desc_tr: Riskten düşülecek
+  desc_en: Deducted from risk
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir kaydı
+  desc_en: Carried-over record
+  desc_source: curated
+- name: INUSE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda
+  desc_en: In use
+  desc_source: community
+- name: EXTENREF
+  type: int
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: COLLREPRATE
+  type: float
+  nullable: true
+  desc_tr: Tahsilattaki raporlama dövizi kuru
+  desc_en: Reporting currency rate at collection
+  desc_source: curated
+- name: COLLTRRATE
+  type: float
+  nullable: true
+  desc_tr: Tahsilattaki işlem dövizi kuru
+  desc_en: Transaction currency rate at collection
+  desc_source: curated
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: BNBRANCHNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka şubesi numarası
+  desc_en: Bank branch number
+  desc_source: community
+- name: BNACCOUNTNO
+  type: varchar(51)
+  nullable: true
+  desc_tr: Banka hesabı numarası
+  desc_en: Bank account number
+  desc_source: community
+- name: DEPTADDR1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Borçlu adresi 1
+  desc_en: Debtor address 1
+  desc_source: curated
+- name: DEPTADDR2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Borçlu adresi 2
+  desc_en: Debtor address 2
+  desc_source: curated
+- name: DEPTCITY
+  type: varchar(21)
+  nullable: true
+  desc_tr: Borçlu şehri
+  desc_en: Debtor city
+  desc_source: curated
+- name: DEPTCITYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Borçlu şehir kodu
+  desc_en: Debtor city code
+  desc_source: curated
+- name: DEPTCOUNTRY
+  type: varchar(41)
+  nullable: true
+  desc_tr: Borçlu ülkesi
+  desc_en: Debtor country
+  desc_source: curated
+- name: DEPTCOUNTRYCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Borçlu ülke kodu
+  desc_en: Debtor country code
+  desc_source: curated
+- name: DEPTPOSTCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Borçlu posta kodu
+  desc_en: Debtor postal code
+  desc_source: curated
+- name: DEPTTELNRS1
+  type: varchar(16)
+  nullable: true
+  desc_tr: Borçlu telefon numarası 1
+  desc_en: Debtor phone number 1
+  desc_source: curated
+- name: DEPTTELNRS2
+  type: varchar(16)
+  nullable: true
+  desc_tr: Borçlu telefon numarası 2
+  desc_en: Debtor phone number 2
+  desc_source: curated
+- name: DEPTFAXNR
+  type: varchar(16)
+  nullable: true
+  desc_tr: Borçlu faks numarası
+  desc_en: Debtor fax number
+  desc_source: curated
+- name: DEPTTOWN
+  type: varchar(51)
+  nullable: true
+  desc_tr: Borçlu ilçesi
+  desc_en: Debtor town
+  desc_source: curated
+- name: DEPTTOWNCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Borçlu ilçe kodu
+  desc_en: Debtor town code
+  desc_source: curated
+- name: DEPTDISTRICT
+  type: varchar(51)
+  nullable: true
+  desc_tr: Borçlu semti
+  desc_en: Debtor district
+  desc_source: curated
+- name: DEPTDISTRICTCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Borçlu semt kodu
+  desc_en: Debtor district code
+  desc_source: curated
+- name: OPSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Hareket durumu
+  desc_en: Transaction status
+  desc_source: community
+- name: PRINTCNT
+  type: smallint
+  nullable: true
+  desc_tr: Yazdırılma sayısı
+  desc_en: Print count
+  desc_source: curated
+- name: NEWSERINO
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yeni seri numarası
+  desc_en: New serial number
+  desc_source: curated
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+  references:
+  - table: L_PROJECT
+    field: LOGICALREF
+    source: community
+- name: TELCODES1
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 1
+  desc_en: Phone area code 1
+  desc_source: curated
+- name: TELCODES2
+  type: varchar(9)
+  nullable: true
+  desc_tr: Telefon alan kodu 2
+  desc_en: Phone area code 2
+  desc_source: curated
+- name: FAXCODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Faks alan kodu
+  desc_en: Fax area code
+  desc_source: curated
+- name: AFFECTCOLLATRL
+  type: smallint
+  nullable: true
+  desc_tr: Teminat riskini etkiler
+  desc_en: Affects collateral risk
+  desc_source: curated
+- name: COLLATROLLREF
+  type: int
+  nullable: true
+  desc_tr: Teminat bordrosu referansı
+  desc_en: Collateral slip reference
+  desc_source: curated
+- name: COLLATCARDREF
+  type: int
+  nullable: true
+  desc_tr: Teminat kartı referansı
+  desc_en: Collateral card reference
+  desc_source: curated
+- name: AFFECTRISK
+  type: smallint
+  nullable: true
+  desc_tr: Riski etkiler
+  desc_en: Affects risk
+  desc_source: curated
+- name: GIROREPRATE
+  type: float
+  nullable: true
+- name: GIROTRRATE
+  type: float
+  nullable: true
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: GIROAMOUNT
+  type: float
+  nullable: true
+- name: GIROREPNET
+  type: float
+  nullable: true
+- name: USEGIRORATE
+  type: smallint
+  nullable: true
+- name: TAXNR
+  type: varchar(51)
+  nullable: true
+  desc_tr: Vergi numarası
+  desc_en: Tax number
+  desc_source: curated
+- name: IBAN
+  type: varchar(51)
+  nullable: true
+  desc_tr: IBAN numarası
+  desc_en: IBAN
+  desc_source: curated
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: USERAISEDVAL
+  type: smallint
+  nullable: true
+- name: RAISEDVALAMOUNT
+  type: float
+  nullable: true
+- name: RAISEDVALREPNET
+  type: float
+  nullable: true
+- name: SALESMANREF
+  type: int
+  nullable: true
+  desc_tr: Satış elemanı referansı
+  desc_en: Salesperson reference
+  desc_source: curated
+- name: SUBDURATION
+  type: int
+  nullable: true
+- name: DEGACTIVE
+  type: smallint
+  nullable: true
+- name: DEGCURR
+  type: smallint
+  nullable: true
+- name: DEGCURRRATE
+  type: float
+  nullable: true
+- name: CIRO
+  type: smallint
+  nullable: true
+- name: KEFIL2
+  type: varchar(31)
+  nullable: true
+  desc_tr: Kefil 2
+  desc_en: Guarantor 2
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: OFFERREF
+  type: int
+  nullable: true
+  desc_tr: Teklif referansı
+  desc_en: Offer reference
+  desc_source: curated
+- name: PRINTDATE
+  type: datetime
+  nullable: true
+  desc_tr: Yazdırılma tarihi
+  desc_en: Print date
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: BNCREREF
+  type: int
+  nullable: true
+- name: PARTIAL_
+  type: smallint
+  nullable: true
+- name: CLTRCURR
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi türü
+  desc_en: Account transaction currency
+  desc_source: curated
+- name: CLTRRATE
+  type: float
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi kuru
+  desc_en: Account transaction currency rate
+  desc_source: curated
+- name: CLTRNET
+  type: float
+  nullable: true
+  desc_tr: Cari hesap işlem dövizi cinsinden net tutar
+  desc_en: Net amount in account transaction currency
+  desc_source: curated
+indexes:
+- name: I021_06_CSCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CSCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - DOC
+  - PORTFOYNO
+- name: I021_06_CSCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - DOC
+  - DUEDATE
+- name: I021_06_CSCARD_I4
+  unique: false
+  primary: false
+  keys:
+  - DOC
+  - SERINO
+- name: I021_06_CSCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - DUEDATE
+  - PORTFOYNO
+- name: I021_06_CSCARD_I6
+  unique: false
+  primary: false
+  keys:
+  - DOC
+  - NEWSERINO
+- name: I021_06_CSCARD_I7
+  unique: false
+  primary: false
+  keys:
+  - GUID

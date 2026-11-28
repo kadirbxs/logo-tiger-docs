@@ -1,0 +1,221 @@
+table: LG_XXX_PAYPLANS
+short: PAYPLANS
+level: firm
+desc_tr: Ödeme planları
+desc_en: Payment plans
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ödeme planı kodu
+  desc_en: Payment plan code
+  desc_source: community
+- name: DEFINITION_
+  type: varchar(201)
+  nullable: true
+  desc_tr: Ödeme planı açıklaması
+  desc_en: Payment plan description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: EARLYINTEREST
+  type: float
+  nullable: true
+  desc_tr: Erken ödeme faizi
+  desc_en: Prepayment interest
+  desc_source: community
+- name: LATEINTEREST
+  type: float
+  nullable: true
+  desc_tr: Geç ödeme faizi
+  desc_en: Late payment interest
+  desc_source: curated
+- name: COUNTER
+  type: int
+  nullable: true
+- name: WRKDAYS
+  type: smallint
+  nullable: true
+  desc_tr: Çalışma günleri
+  desc_en: Working days
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: PPGROUPCODE
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ödeme planı grup kodu
+  desc_en: Payment plan group code
+  desc_source: curated
+- name: PPGROUPREF
+  type: int
+  nullable: true
+  desc_tr: Ödeme planı grup referansı
+  desc_en: Payment plan group reference
+  desc_source: community
+  references:
+  - table: L_PAYPLANS
+    field: LOGICALREF
+    source: community
+- name: BANKACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+  references:
+  - table: L_BANKACC
+    field: LOGICALREF
+    source: community
+- name: DEFINITION2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Açıklama 2
+  desc_en: Description 2
+  desc_source: curated
+- name: GLOBALCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Global kod
+  desc_en: Global code
+  desc_source: curated
+- name: SEPDAYS
+  type: smallint
+  nullable: true
+- name: LASTDAYMONTH
+  type: smallint
+  nullable: true
+- name: WRKWEEKS
+  type: smallint
+  nullable: true
+- name: ISINCHOLIDAY
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_PAYPLANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_PAYPLANS_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_PAYPLANS_I3
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_PAYPLANS_I4
+  unique: false
+  primary: false
+  keys:
+  - BANKACCREF

@@ -1,0 +1,321 @@
+table: LG_XXX_BNCREDITCARD
+short: BNCREDITCARD
+level: firm
+desc_tr: Banka kredileri
+desc_en: Bank loans
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME_
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: CRCARDTYPE
+  type: smallint
+  nullable: true
+- name: CREDITTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kredi türü
+  desc_en: Credit type
+  desc_source: curated
+- name: CRCALCTYPE
+  type: smallint
+  nullable: true
+- name: GKSNO
+  type: varchar(11)
+  nullable: true
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: TRCURR
+  type: smallint
+  nullable: true
+  desc_tr: İşlem dövizi türü
+  desc_en: Transaction currency
+  desc_source: curated
+- name: TRTOTAL
+  type: float
+  nullable: true
+- name: TRRATECR
+  type: float
+  nullable: true
+- name: TRRATEACC
+  type: float
+  nullable: true
+- name: REPORTRATE
+  type: float
+  nullable: true
+  desc_tr: Raporlama dövizi kuru
+  desc_en: Reporting currency rate
+  desc_source: curated
+- name: BNCRACCREF
+  type: int
+  nullable: true
+- name: BNCRREF
+  type: int
+  nullable: true
+- name: BNACCREF
+  type: int
+  nullable: true
+  desc_tr: Banka hesabı referansı
+  desc_en: Bank account reference
+  desc_source: curated
+- name: BNREF
+  type: int
+  nullable: true
+  desc_tr: Banka referansı
+  desc_en: Bank reference
+  desc_source: curated
+- name: REPAYPLANREF
+  type: int
+  nullable: true
+  desc_tr: Geri ödeme planı referansı
+  desc_en: Repayment plan reference
+  desc_source: curated
+- name: INTRATE
+  type: float
+  nullable: true
+  desc_tr: Faiz oranı
+  desc_en: Interest rate
+  desc_source: curated
+- name: INTTOTAL
+  type: float
+  nullable: true
+  desc_tr: Faiz tutarı
+  desc_en: Interest amount
+  desc_source: curated
+- name: BSMVRATE
+  type: float
+  nullable: true
+  desc_tr: BSMV oranı
+  desc_en: BSMV rate
+  desc_source: curated
+- name: BSMVTOTAL
+  type: float
+  nullable: true
+  desc_tr: BSMV toplamı
+  desc_en: BSMV total
+  desc_source: curated
+- name: KKDFRATE
+  type: float
+  nullable: true
+  desc_tr: KKDF oranı
+  desc_en: Resource utilization support fund (KKDF) rate
+  desc_source: curated
+- name: KKDFTOTAL
+  type: float
+  nullable: true
+  desc_tr: KKDF tutarı
+  desc_en: Resource utilization support fund (KKDF) amount
+  desc_source: curated
+- name: COMMTOTAL
+  type: float
+  nullable: true
+  desc_tr: Komisyon toplamı
+  desc_en: Commission total
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: DUEDATE
+  type: smallint
+  nullable: true
+  desc_tr: Vade tarihi
+  desc_en: Due date
+  desc_source: curated
+- name: REVERSEPAYMENT
+  type: smallint
+  nullable: true
+- name: PROJECTREF
+  type: int
+  nullable: true
+  desc_tr: Proje referansı
+  desc_en: Project reference
+  desc_source: curated
+- name: CREATEBNFICHE
+  type: smallint
+  nullable: true
+- name: PAYBEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Ödeme başlangıç tarihi
+  desc_en: Payment start date
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: CRESTATUS
+  type: smallint
+  nullable: true
+- name: PPIASDEBT
+  type: smallint
+  nullable: true
+- name: PERIODENDPAY
+  type: smallint
+  nullable: true
+- name: STRUCTDATE
+  type: datetime
+  nullable: true
+- name: PARENTREF
+  type: int
+  nullable: true
+  desc_tr: Üst kayıt referansı
+  desc_en: Parent record reference
+  desc_source: curated
+- name: VALORCALC
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_BNCREDITCARD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_BNCREDITCARD_I2
+  unique: true
+  primary: false
+  keys:
+  - CRCARDTYPE
+  - CODE
+- name: I021_BNCREDITCARD_I3
+  unique: false
+  primary: false
+  keys:
+  - CRCARDTYPE
+  - NAME_
+- name: I021_BNCREDITCARD_I4
+  unique: false
+  primary: false
+  keys:
+  - BEGDATE
+- name: I021_BNCREDITCARD_I5
+  unique: false
+  primary: false
+  keys:
+  - ENDDATE

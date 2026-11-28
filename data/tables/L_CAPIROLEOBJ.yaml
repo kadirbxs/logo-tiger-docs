@@ -1,0 +1,50 @@
+table: L_CAPIROLEOBJ
+short: L_CAPIROLEOBJ
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ROLENR
+  type: smallint
+  nullable: true
+  desc_tr: Rol numarası
+  desc_en: Role number
+  desc_source: curated
+- name: OBJTYP
+  type: smallint
+  nullable: true
+  desc_tr: Nesne türü
+  desc_en: Object type
+  desc_source: curated
+- name: APPID
+  type: smallint
+  nullable: true
+- name: MDLID
+  type: smallint
+  nullable: true
+- name: OBJID
+  type: int
+  nullable: true
+  desc_tr: Nesne numarası
+  desc_en: Object ID
+  desc_source: curated
+indexes:
+- name: CAPIROLEOBJ_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIROLEOBJ_I2
+  unique: false
+  primary: false
+  keys:
+  - ROLENR
+  - OBJID

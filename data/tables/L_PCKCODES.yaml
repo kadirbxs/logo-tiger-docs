@@ -1,0 +1,49 @@
+table: L_PCKCODES
+short: L_PCKCODES
+level: system
+desc_tr: Ambalaj kodları
+desc_en: Packaging codes
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: PCODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Kap cinsi kodu
+  desc_en: Package type code
+  desc_source: curated
+- name: PDEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kap cinsi açıklaması
+  desc_en: Package type description
+  desc_source: curated
+- name: PDEF2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kap cinsi açıklaması 2
+  desc_en: Package type description 2
+  desc_source: curated
+- name: EDICODE
+  type: varchar(13)
+  nullable: true
+  desc_tr: EDI kodu
+  desc_en: EDI code
+  desc_source: curated
+indexes:
+- name: PCKCODES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: PCKCODES_I2
+  unique: true
+  primary: false
+  keys:
+  - PCODE

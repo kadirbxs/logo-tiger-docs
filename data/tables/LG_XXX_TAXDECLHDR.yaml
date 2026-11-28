@@ -1,0 +1,566 @@
+table: LG_XXX_TAXDECLHDR
+short: TAXDECLHDR
+level: firm
+desc_tr: Vergi beyannameleri
+desc_en: Tax declarations
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: TAXDECLNO
+  type: varchar(9)
+  nullable: true
+- name: TAXOFFCODE
+  type: varchar(7)
+  nullable: true
+  desc_tr: Vergi dairesi kodu
+  desc_en: Tax office code
+  desc_source: curated
+- name: PERIODTYP
+  type: smallint
+  nullable: true
+- name: PERIOD
+  type: smallint
+  nullable: true
+- name: MONTH_
+  type: smallint
+  nullable: true
+  desc_tr: Ay
+  desc_en: Month
+  desc_source: curated
+- name: YEAR_
+  type: smallint
+  nullable: true
+  desc_tr: Yıl
+  desc_en: Year
+  desc_source: curated
+- name: BEGDT
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDT
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: PAYERINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+- name: PAYERINF_NAME
+  type: varchar(31)
+  nullable: true
+- name: PAYERINF_SURNAME
+  type: varchar(31)
+  nullable: true
+- name: PAYERINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+- name: PAYERINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+- name: PAYERINF_TELNR
+  type: varchar(11)
+  nullable: true
+- name: PAYERINF_IDENNR
+  type: varchar(12)
+  nullable: true
+- name: PAYERINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+- name: PAYERINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+- name: AGENTINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin vergi kimlik numarası
+  desc_en: Declaration preparer tax ID number
+  desc_source: curated
+- name: AGENTINF_NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin adı
+  desc_en: Declaration preparer first name
+  desc_source: curated
+- name: AGENTINF_SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin soyadı
+  desc_en: Declaration preparer last name
+  desc_source: curated
+- name: AGENTINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin e-posta adresi
+  desc_en: Declaration preparer e-mail address
+  desc_source: curated
+- name: AGENTINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin telefon alan kodu
+  desc_en: Declaration preparer phone area code
+  desc_source: curated
+- name: AGENTINF_TELNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin telefon numarası
+  desc_en: Declaration preparer phone number
+  desc_source: curated
+- name: AGENTINF_IDENNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin T.C. kimlik numarası
+  desc_en: Declaration preparer national ID number
+  desc_source: curated
+- name: AGENTINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin ticaret sicil numarası
+  desc_en: Declaration preparer trade register number
+  desc_source: curated
+- name: AGENTINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Beyannameyi düzenleyenin Bağ-Kur numarası
+  desc_en: Declaration preparer Bag-Kur number
+  desc_source: curated
+- name: PERINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+- name: PERINF_NAME
+  type: varchar(31)
+  nullable: true
+- name: PERINF_SURNAME
+  type: varchar(31)
+  nullable: true
+- name: PERINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+- name: PERINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+- name: PERINF_TELNR
+  type: varchar(11)
+  nullable: true
+- name: PERINF_IDENNR
+  type: varchar(12)
+  nullable: true
+- name: PERINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+- name: PERINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+- name: PREPINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Düzenleyen vergi kimlik numarası
+  desc_en: Preparer tax ID number
+  desc_source: curated
+- name: PREPINF_NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Düzenleyen adı
+  desc_en: Preparer first name
+  desc_source: curated
+- name: PREPINF_SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Düzenleyen soyadı
+  desc_en: Preparer last name
+  desc_source: curated
+- name: PREPINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+  desc_tr: Düzenleyen e-posta adresi
+  desc_en: Preparer e-mail address
+  desc_source: curated
+- name: PREPINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+  desc_tr: Düzenleyen telefon alan kodu
+  desc_en: Preparer phone area code
+  desc_source: curated
+- name: PREPINF_TELNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Düzenleyen telefon numarası
+  desc_en: Preparer phone number
+  desc_source: curated
+- name: PREPINF_IDENNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Düzenleyen T.C. kimlik numarası
+  desc_en: Preparer national ID number
+  desc_source: curated
+- name: PREPINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Düzenleyen ticaret sicil numarası
+  desc_en: Preparer trade registry number
+  desc_source: curated
+- name: PREPINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Düzenleyen Bağ-Kur numarası
+  desc_en: Preparer Bag-Kur number
+  desc_source: curated
+- name: SENDINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin vergi kimlik numarası
+  desc_en: Declaration sender tax ID number
+  desc_source: curated
+- name: SENDINF_NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin adı
+  desc_en: Declaration sender name
+  desc_source: curated
+- name: SENDINF_SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin soyadı
+  desc_en: Declaration sender surname
+  desc_source: curated
+- name: SENDINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin e-posta adresi
+  desc_en: Declaration sender e-mail address
+  desc_source: curated
+- name: SENDINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin telefon alan kodu
+  desc_en: Declaration sender phone area code
+  desc_source: curated
+- name: SENDINF_TELNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin telefon numarası
+  desc_en: Declaration sender phone number
+  desc_source: curated
+- name: SENDINF_IDENNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin T.C. kimlik numarası
+  desc_en: Declaration sender turkish ID number
+  desc_source: curated
+- name: SENDINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin ticaret sicil numarası
+  desc_en: Declaration sender trade registry number
+  desc_source: curated
+- name: SENDINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Beyannameyi gönderenin Bağ-Kur numarası
+  desc_en: Declaration sender Bag-Kur number
+  desc_source: curated
+- name: YMMINF_TAXIDNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Yeminli mali müşavir vergi kimlik numarası
+  desc_en: Sworn financial advisor tax ID number
+  desc_source: curated
+- name: YMMINF_NAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yeminli mali müşavir adı
+  desc_en: Sworn financial advisor first name
+  desc_source: curated
+- name: YMMINF_SURNAME
+  type: varchar(31)
+  nullable: true
+  desc_tr: Yeminli mali müşavir soyadı
+  desc_en: Sworn financial advisor last name
+  desc_source: curated
+- name: YMMINF_EMAILADD
+  type: varchar(61)
+  nullable: true
+  desc_tr: Yeminli mali müşavir e-posta adresi
+  desc_en: Sworn financial advisor e-mail address
+  desc_source: curated
+- name: YMMINF_CITYTELCD
+  type: varchar(4)
+  nullable: true
+  desc_tr: Yeminli mali müşavir telefon alan kodu
+  desc_en: Sworn financial advisor phone area code
+  desc_source: curated
+- name: YMMINF_TELNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yeminli mali müşavir telefon numarası
+  desc_en: Sworn financial advisor phone number
+  desc_source: curated
+- name: YMMINF_IDENNR
+  type: varchar(12)
+  nullable: true
+  desc_tr: Yeminli mali müşavir T.C. kimlik numarası
+  desc_en: Sworn financial advisor national ID number
+  desc_source: curated
+- name: YMMINF_TRDREGISNR
+  type: varchar(21)
+  nullable: true
+  desc_tr: Yeminli mali müşavir sicil numarası
+  desc_en: Sworn financial advisor registration number
+  desc_source: curated
+- name: YMMINF_BAGKURNR
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yeminli mali müşavir Bağ-Kur numarası
+  desc_en: Sworn financial advisor Bag-Kur number
+  desc_source: curated
+- name: TAXDECLCHK
+  type: smallint
+  nullable: true
+- name: TAXDECLID
+  type: smallint
+  nullable: true
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: int
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: OTHSERVTOT
+  type: float
+  nullable: true
+- name: WORKERCNT
+  type: smallint
+  nullable: true
+- name: ACTIVITYSUB
+  type: varchar(201)
+  nullable: true
+  desc_tr: Faaliyet konusu
+  desc_en: Business activity
+  desc_source: curated
+- name: ACTIVITYSUB2
+  type: varchar(201)
+  nullable: true
+  desc_tr: Faaliyet konusu (devamı)
+  desc_en: Business activity (continued)
+  desc_source: curated
+- name: PCTRIALTYP
+  type: smallint
+  nullable: true
+- name: TRANSFERSTATUS
+  type: smallint
+  nullable: true
+- name: BMAILTO
+  type: varchar(251)
+  nullable: true
+- name: BMAILCC
+  type: varchar(251)
+  nullable: true
+- name: BMAILBCC
+  type: varchar(251)
+  nullable: true
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+- name: TCVRGNO
+  type: varchar(201)
+  nullable: true
+- name: PATSAHDURUM
+  type: smallint
+  nullable: true
+- name: TAXDECLRADIO
+  type: smallint
+  nullable: true
+- name: TAXDECLSGKCHK
+  type: smallint
+  nullable: true
+- name: TAXDECLAPHBCHK
+  type: smallint
+  nullable: true
+- name: TAXDECLBRANCHN
+  type: varchar(11)
+  nullable: true
+- name: BRANCH
+  type: smallint
+  nullable: true
+  desc_tr: İşyeri numarası
+  desc_en: Division (branch) number
+  desc_source: curated
+- name: TAXDECLM19
+  type: smallint
+  nullable: true
+- name: TAXDECLM20
+  type: smallint
+  nullable: true
+- name: KISTREASON
+  type: smallint
+  nullable: true
+- name: BYNTYP
+  type: smallint
+  nullable: true
+- name: KISTDT
+  type: int
+  nullable: true
+- name: TAXDECLVERS
+  type: smallint
+  nullable: true
+  desc_tr: Beyanname sürümü
+  desc_en: Tax declaration version
+  desc_source: curated
+- name: BEGMONTH
+  type: smallint
+  nullable: true
+  desc_tr: Başlangıç ayı
+  desc_en: Start month
+  desc_source: curated
+- name: REFNUMBER
+  type: varchar(51)
+  nullable: true
+  desc_tr: Referans numarası
+  desc_en: Reference number
+  desc_source: curated
+- name: PENALTYACTTYPE
+  type: smallint
+  nullable: true
+- name: SPECAPVTYPE
+  type: smallint
+  nullable: true
+- name: DECLID
+  type: int
+  nullable: true
+- name: REASON
+  type: varchar(256)
+  nullable: true
+- name: NOTIFYDATE
+  type: int
+  nullable: true
+- name: SPECAPVLATE
+  type: smallint
+  nullable: true
+- name: CORRECTDECLDESC
+  type: varchar(201)
+  nullable: true
+  desc_tr: Düzeltme beyannamesi açıklaması
+  desc_en: Corrective declaration explanation
+  desc_source: curated
+- name: CORRECTDECL
+  type: smallint
+  nullable: true
+  desc_tr: Düzeltme beyannamesi
+  desc_en: Corrective declaration
+  desc_source: curated
+- name: SPECAPVRSRV
+  type: smallint
+  nullable: true
+- name: SPECAPVEXPL
+  type: smallint
+  nullable: true
+- name: SPECAPVVOL
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_TAXDECLHDR_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_TAXDECLHDR_I2
+  unique: true
+  primary: false
+  keys:
+  - TYP
+  - TAXDECLNO
+- name: I021_TAXDECLHDR_I3
+  unique: false
+  primary: false
+  keys:
+  - TYP
+  - BEGDT

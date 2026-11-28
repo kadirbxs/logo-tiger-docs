@@ -1,0 +1,315 @@
+table: LG_XXX_DISTVEHICLE
+short: DISTVEHICLE
+level: firm
+desc_tr: Dağıtım araçları
+desc_en: Distribution vehicles
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: community
+- name: DEFINITION
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: PLAQUE
+  type: varchar(13)
+  nullable: true
+  desc_tr: Plaka
+  desc_en: Plate
+  desc_source: community
+- name: WIDTH
+  type: float
+  nullable: true
+  desc_tr: Genişlik
+  desc_en: Width
+  desc_source: community
+- name: LENGTH
+  type: float
+  nullable: true
+  desc_tr: Uzunluk
+  desc_en: Length
+  desc_source: community
+- name: HEIGHT
+  type: float
+  nullable: true
+  desc_tr: Yükseklik
+  desc_en: Height
+  desc_source: community
+- name: AREA
+  type: float
+  nullable: true
+  desc_tr: Alan
+  desc_en: Area
+  desc_source: community
+- name: VOLUME_
+  type: float
+  nullable: true
+  desc_tr: Hacim
+  desc_en: Volume
+  desc_source: community
+- name: WEIGHT
+  type: float
+  nullable: true
+  desc_tr: Ağırlık
+  desc_en: Weight
+  desc_source: community
+- name: WIDTHREF
+  type: int
+  nullable: true
+  desc_tr: Genişlik birimi referansı
+  desc_en: Width unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: LENGTHREF
+  type: int
+  nullable: true
+  desc_tr: Uzunluk birimi referansı
+  desc_en: Length unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: HEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Yükseklik birimi referansı
+  desc_en: Height unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: AREAREF
+  type: int
+  nullable: true
+  desc_tr: Alan referansı
+  desc_en: Area reference
+  desc_source: community
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: VOLUMEREF
+  type: int
+  nullable: true
+  desc_tr: Hacim birimi referansı
+  desc_en: Volume unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: WEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Ağırlık birimi referansı
+  desc_en: Weight unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: SCORE
+  type: float
+  nullable: true
+  desc_tr: Puan
+  desc_en: Score
+  desc_source: community
+- name: USER1
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı 1
+  desc_en: User 1
+  desc_source: community
+- name: USER2
+  type: varchar(51)
+  nullable: true
+  desc_tr: Kullanıcı 2
+  desc_en: User 2
+  desc_source: community
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Kullanım durumu
+  desc_en: Usage status
+  desc_source: community
+- name: CAPIBLOCK_CREATEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı oluşturan kullanıcı
+  desc_en: User who created the record
+  desc_source: curated
+- name: CAPIBLOCK_CREADEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Oluşturma tarihi
+  desc_en: Creation date
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saati
+  desc_en: Creation hour
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma dakikası
+  desc_en: Creation minute
+  desc_source: curated
+- name: CAPIBLOCK_CREATEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Oluşturma saniyesi
+  desc_en: Creation second
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDBY
+  type: smallint
+  nullable: true
+  desc_tr: Kaydı son değiştiren kullanıcı
+  desc_en: User who last modified the record
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Son değişiklik tarihi
+  desc_en: Last modification date
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDHOUR
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saati
+  desc_en: Last modification hour
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDMIN
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik dakikası
+  desc_en: Last modification minute
+  desc_source: curated
+- name: CAPIBLOCK_MODIFIEDSEC
+  type: smallint
+  nullable: true
+  desc_tr: Son değişiklik saniyesi
+  desc_en: Last modification second
+  desc_source: curated
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: TEXTINC
+  type: smallint
+  nullable: true
+  desc_tr: Ek açıklama (metin) var
+  desc_en: Has attached text
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+- name: UNITCOST
+  type: float
+  nullable: true
+  desc_tr: Birim maliyet
+  desc_en: Unit cost
+  desc_source: curated
+- name: UNITCOSTCODE
+  type: varchar(11)
+  nullable: true
+- name: WAITINGPRICE
+  type: float
+  nullable: true
+- name: FIXEDPRICE
+  type: float
+  nullable: true
+- name: MINIMALPRICE
+  type: float
+  nullable: true
+- name: ITMSPECODE
+  type: varchar(11)
+  nullable: true
+- name: ITMSPECODE2
+  type: varchar(11)
+  nullable: true
+- name: ITMSPECODE3
+  type: varchar(11)
+  nullable: true
+- name: ITMSPECODE4
+  type: varchar(11)
+  nullable: true
+- name: ITMSPECODE5
+  type: varchar(11)
+  nullable: true
+indexes:
+- name: I021_DISTVEHICLE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_DISTVEHICLE_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+- name: I021_DISTVEHICLE_I3
+  unique: false
+  primary: false
+  keys:
+  - DEFINITION
+- name: I021_DISTVEHICLE_I4
+  unique: true
+  primary: false
+  keys:
+  - ACTIVE
+  - CODE
+- name: I021_DISTVEHICLE_I5
+  unique: false
+  primary: false
+  keys:
+  - ACTIVE
+  - DEFINITION

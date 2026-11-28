@@ -1,0 +1,897 @@
+table: L_LDOCNUM
+short: L_LDOCNUM
+level: system
+desc_tr: Belge numaralama tanımları
+desc_en: Document numbering definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DOCIDEN
+  type: int
+  nullable: true
+  desc_tr: Numaralanacak belge türü
+  desc_en: Document type to be numbered
+  desc_source: curated
+- name: APPMODULE
+  type: int
+  nullable: true
+- name: FIRMID
+  type: int
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: DIVISID
+  type: int
+  nullable: true
+- name: WHID
+  type: int
+  nullable: true
+- name: FACTID
+  type: int
+  nullable: true
+  desc_tr: Fabrika numarası
+  desc_en: Factory number
+  desc_source: curated
+- name: GROUPID
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı grubu numarası
+  desc_en: User group number
+  desc_source: curated
+- name: ROLEID
+  type: int
+  nullable: true
+- name: USERID
+  type: int
+  nullable: true
+  desc_tr: Kullanıcı kimliği
+  desc_en: User ID
+  desc_source: curated
+- name: FIRSTNUM
+  type: varchar(65)
+  nullable: true
+  desc_tr: İlk numara
+  desc_en: First number
+  desc_source: curated
+- name: LASTNUM
+  type: varchar(65)
+  nullable: true
+- name: EFFSDATE
+  type: datetime
+  nullable: true
+  desc_tr: Geçerlilik başlangıç tarihi
+  desc_en: Effective start date
+  desc_source: curated
+- name: EFFEDATE
+  type: datetime
+  nullable: true
+  desc_tr: Geçerlilik bitiş tarihi
+  desc_en: Effective end date
+  desc_source: curated
+- name: NUMFORM
+  type: smallint
+  nullable: true
+- name: LASTASGND
+  type: varchar(65)
+  nullable: true
+- name: OWNCODE
+  type: varchar(65)
+  nullable: true
+- name: SEGMENTS1_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 1. segment başlangıç değeri
+  desc_en: Segment 1 start value
+  desc_source: curated
+- name: SEGMENTS1_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 1. segment bitiş değeri
+  desc_en: Segment 1 end value
+  desc_source: curated
+- name: SEGMENTS1_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 1. segment uzunluğu
+  desc_en: Segment 1 length
+  desc_source: curated
+- name: SEGMENTS1_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS1_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 1. segment dolgu karakteri
+  desc_en: Segment 1 fill character
+  desc_source: curated
+- name: SEGMENTS1_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS1_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS1_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS1_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 1. segment rezerve alan 1
+  desc_en: Segment 1 reserved field 1
+  desc_source: curated
+- name: SEGMENTS1_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 1. segment rezerve alan 2
+  desc_en: Segment 1 reserved field 2
+  desc_source: curated
+- name: SEGMENTS2_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 2. segment başlangıç değeri
+  desc_en: Segment 2 start value
+  desc_source: curated
+- name: SEGMENTS2_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 2. segment bitiş değeri
+  desc_en: Segment 2 end value
+  desc_source: curated
+- name: SEGMENTS2_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 2. segment uzunluğu
+  desc_en: Segment 2 length
+  desc_source: curated
+- name: SEGMENTS2_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS2_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 2. segment dolgu karakteri
+  desc_en: Segment 2 fill character
+  desc_source: curated
+- name: SEGMENTS2_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS2_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS2_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS2_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 2. segment rezerve alan 1
+  desc_en: Segment 2 reserved field 1
+  desc_source: curated
+- name: SEGMENTS2_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 2. segment rezerve alan 2
+  desc_en: Segment 2 reserved field 2
+  desc_source: curated
+- name: SEGMENTS3_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 3. segment başlangıç değeri
+  desc_en: Segment 3 start value
+  desc_source: curated
+- name: SEGMENTS3_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 3. segment bitiş değeri
+  desc_en: Segment 3 end value
+  desc_source: curated
+- name: SEGMENTS3_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 3. segment uzunluğu
+  desc_en: Segment 3 length
+  desc_source: curated
+- name: SEGMENTS3_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS3_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 3. segment dolgu karakteri
+  desc_en: Segment 3 fill character
+  desc_source: curated
+- name: SEGMENTS3_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS3_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS3_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS3_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 3. segment rezerve alan 1
+  desc_en: Segment 3 reserved field 1
+  desc_source: curated
+- name: SEGMENTS3_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 3. segment rezerve alan 2
+  desc_en: Segment 3 reserved field 2
+  desc_source: curated
+- name: SEGMENTS4_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 4. segment başlangıç değeri
+  desc_en: Segment 4 start value
+  desc_source: curated
+- name: SEGMENTS4_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 4. segment bitiş değeri
+  desc_en: Segment 4 end value
+  desc_source: curated
+- name: SEGMENTS4_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 4. segment uzunluğu
+  desc_en: Segment 4 length
+  desc_source: curated
+- name: SEGMENTS4_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS4_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 4. segment dolgu karakteri
+  desc_en: Segment 4 fill character
+  desc_source: curated
+- name: SEGMENTS4_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS4_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS4_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS4_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 4. segment rezerve alan 1
+  desc_en: Segment 4 reserved field 1
+  desc_source: curated
+- name: SEGMENTS4_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 4. segment rezerve alan 2
+  desc_en: Segment 4 reserved field 2
+  desc_source: curated
+- name: SEGMENTS5_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 5. segment başlangıç değeri
+  desc_en: Segment 5 start value
+  desc_source: curated
+- name: SEGMENTS5_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 5. segment bitiş değeri
+  desc_en: Segment 5 end value
+  desc_source: curated
+- name: SEGMENTS5_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 5. segment uzunluğu
+  desc_en: Segment 5 length
+  desc_source: curated
+- name: SEGMENTS5_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS5_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 5. segment dolgu karakteri
+  desc_en: Segment 5 fill character
+  desc_source: curated
+- name: SEGMENTS5_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS5_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS5_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS5_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 5. segment rezerve alan 1
+  desc_en: Segment 5 reserved field 1
+  desc_source: curated
+- name: SEGMENTS5_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 5. segment rezerve alan 2
+  desc_en: Segment 5 reserved field 2
+  desc_source: curated
+- name: SEGMENTS6_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 6. segment başlangıç değeri
+  desc_en: Segment 6 start value
+  desc_source: curated
+- name: SEGMENTS6_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 6. segment bitiş değeri
+  desc_en: Segment 6 end value
+  desc_source: curated
+- name: SEGMENTS6_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 6. segment uzunluğu
+  desc_en: Segment 6 length
+  desc_source: curated
+- name: SEGMENTS6_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS6_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 6. segment dolgu karakteri
+  desc_en: Segment 6 fill character
+  desc_source: curated
+- name: SEGMENTS6_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS6_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS6_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS6_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 6. segment rezerve alan 1
+  desc_en: Segment 6 reserved field 1
+  desc_source: curated
+- name: SEGMENTS6_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 6. segment rezerve alan 2
+  desc_en: Segment 6 reserved field 2
+  desc_source: curated
+- name: SEGMENTS7_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 7. segment başlangıç değeri
+  desc_en: Segment 7 start value
+  desc_source: curated
+- name: SEGMENTS7_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 7. segment bitiş değeri
+  desc_en: Segment 7 end value
+  desc_source: curated
+- name: SEGMENTS7_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 7. segment uzunluğu
+  desc_en: Segment 7 length
+  desc_source: curated
+- name: SEGMENTS7_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS7_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 7. segment dolgu karakteri
+  desc_en: Segment 7 fill character
+  desc_source: curated
+- name: SEGMENTS7_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS7_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS7_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS7_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 7. segment rezerve alan 1
+  desc_en: Segment 7 reserved field 1
+  desc_source: curated
+- name: SEGMENTS7_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 7. segment rezerve alan 2
+  desc_en: Segment 7 reserved field 2
+  desc_source: curated
+- name: SEGMENTS8_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 8. segment başlangıç değeri
+  desc_en: Segment 8 start value
+  desc_source: curated
+- name: SEGMENTS8_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 8. segment bitiş değeri
+  desc_en: Segment 8 end value
+  desc_source: curated
+- name: SEGMENTS8_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 8. segment uzunluğu
+  desc_en: Segment 8 length
+  desc_source: curated
+- name: SEGMENTS8_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS8_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 8. segment dolgu karakteri
+  desc_en: Segment 8 fill character
+  desc_source: curated
+- name: SEGMENTS8_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS8_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS8_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS8_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 8. segment rezerve alan 1
+  desc_en: Segment 8 reserved field 1
+  desc_source: curated
+- name: SEGMENTS8_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 8. segment rezerve alan 2
+  desc_en: Segment 8 reserved field 2
+  desc_source: curated
+- name: SEGMENTS9_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 9. segment başlangıç değeri
+  desc_en: Segment 9 start value
+  desc_source: curated
+- name: SEGMENTS9_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 9. segment bitiş değeri
+  desc_en: Segment 9 end value
+  desc_source: curated
+- name: SEGMENTS9_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 9. segment uzunluğu
+  desc_en: Segment 9 length
+  desc_source: curated
+- name: SEGMENTS9_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS9_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 9. segment dolgu karakteri
+  desc_en: Segment 9 fill character
+  desc_source: curated
+- name: SEGMENTS9_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS9_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS9_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS9_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 9. segment rezerve alan 1
+  desc_en: Segment 9 reserved field 1
+  desc_source: curated
+- name: SEGMENTS9_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 9. segment rezerve alan 2
+  desc_en: Segment 9 reserved field 2
+  desc_source: curated
+- name: SEGMENTS10_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 10. segment başlangıç değeri
+  desc_en: Segment 10 start value
+  desc_source: curated
+- name: SEGMENTS10_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 10. segment bitiş değeri
+  desc_en: Segment 10 end value
+  desc_source: curated
+- name: SEGMENTS10_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 10. segment uzunluğu
+  desc_en: Segment 10 length
+  desc_source: curated
+- name: SEGMENTS10_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS10_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 10. segment dolgu karakteri
+  desc_en: Segment 10 fill character
+  desc_source: curated
+- name: SEGMENTS10_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS10_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS10_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS10_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 10. segment rezerve alan 1
+  desc_en: Segment 10 reserved field 1
+  desc_source: curated
+- name: SEGMENTS10_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 10. segment rezerve alan 2
+  desc_en: Segment 10 reserved field 2
+  desc_source: curated
+- name: SEGMENTS11_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 11. segment başlangıç değeri
+  desc_en: Segment 11 start value
+  desc_source: curated
+- name: SEGMENTS11_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 11. segment bitiş değeri
+  desc_en: Segment 11 end value
+  desc_source: curated
+- name: SEGMENTS11_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 11. segment uzunluğu
+  desc_en: Segment 11 length
+  desc_source: curated
+- name: SEGMENTS11_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS11_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 11. segment dolgu karakteri
+  desc_en: Segment 11 fill character
+  desc_source: curated
+- name: SEGMENTS11_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS11_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS11_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS11_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 11. segment rezerve alan 1
+  desc_en: Segment 11 reserved field 1
+  desc_source: curated
+- name: SEGMENTS11_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 11. segment rezerve alan 2
+  desc_en: Segment 11 reserved field 2
+  desc_source: curated
+- name: SEGMENTS12_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 12. segment başlangıç değeri
+  desc_en: Segment 12 start value
+  desc_source: curated
+- name: SEGMENTS12_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 12. segment bitiş değeri
+  desc_en: Segment 12 end value
+  desc_source: curated
+- name: SEGMENTS12_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 12. segment uzunluğu
+  desc_en: Segment 12 length
+  desc_source: curated
+- name: SEGMENTS12_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS12_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 12. segment dolgu karakteri
+  desc_en: Segment 12 fill character
+  desc_source: curated
+- name: SEGMENTS12_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS12_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS12_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS12_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 12. segment rezerve alan 1
+  desc_en: Segment 12 reserved field 1
+  desc_source: curated
+- name: SEGMENTS12_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 12. segment rezerve alan 2
+  desc_en: Segment 12 reserved field 2
+  desc_source: curated
+- name: SEGMENTS13_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 13. segment başlangıç değeri
+  desc_en: Segment 13 start value
+  desc_source: curated
+- name: SEGMENTS13_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 13. segment bitiş değeri
+  desc_en: Segment 13 end value
+  desc_source: curated
+- name: SEGMENTS13_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 13. segment uzunluğu
+  desc_en: Segment 13 length
+  desc_source: curated
+- name: SEGMENTS13_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS13_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 13. segment dolgu karakteri
+  desc_en: Segment 13 fill character
+  desc_source: curated
+- name: SEGMENTS13_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS13_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS13_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS13_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 13. segment rezerve alan 1
+  desc_en: Segment 13 reserved field 1
+  desc_source: curated
+- name: SEGMENTS13_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 13. segment rezerve alan 2
+  desc_en: Segment 13 reserved field 2
+  desc_source: curated
+- name: SEGMENTS14_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 14. segment başlangıç değeri
+  desc_en: Segment 14 start value
+  desc_source: curated
+- name: SEGMENTS14_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 14. segment bitiş değeri
+  desc_en: Segment 14 end value
+  desc_source: curated
+- name: SEGMENTS14_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 14. segment uzunluğu
+  desc_en: Segment 14 length
+  desc_source: curated
+- name: SEGMENTS14_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS14_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 14. segment dolgu karakteri
+  desc_en: Segment 14 fill character
+  desc_source: curated
+- name: SEGMENTS14_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS14_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS14_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS14_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 14. segment rezerve alan 1
+  desc_en: Segment 14 reserved field 1
+  desc_source: curated
+- name: SEGMENTS14_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 14. segment rezerve alan 2
+  desc_en: Segment 14 reserved field 2
+  desc_source: curated
+- name: SEGMENTS15_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 15. segment başlangıç değeri
+  desc_en: Segment 15 start value
+  desc_source: curated
+- name: SEGMENTS15_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 15. segment bitiş değeri
+  desc_en: Segment 15 end value
+  desc_source: curated
+- name: SEGMENTS15_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 15. segment uzunluğu
+  desc_en: Segment 15 length
+  desc_source: curated
+- name: SEGMENTS15_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS15_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 15. segment dolgu karakteri
+  desc_en: Segment 15 fill character
+  desc_source: curated
+- name: SEGMENTS15_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS15_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS15_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS15_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 15. segment rezerve alan 1
+  desc_en: Segment 15 reserved field 1
+  desc_source: curated
+- name: SEGMENTS15_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 15. segment rezerve alan 2
+  desc_en: Segment 15 reserved field 2
+  desc_source: curated
+- name: SEGMENTS16_SEGSTART
+  type: varchar(33)
+  nullable: true
+  desc_tr: 16. segment başlangıç değeri
+  desc_en: Segment 16 start value
+  desc_source: curated
+- name: SEGMENTS16_SEGEND
+  type: varchar(33)
+  nullable: true
+  desc_tr: 16. segment bitiş değeri
+  desc_en: Segment 16 end value
+  desc_source: curated
+- name: SEGMENTS16_SEGLEN
+  type: smallint
+  nullable: true
+  desc_tr: 16. segment uzunluğu
+  desc_en: Segment 16 length
+  desc_source: curated
+- name: SEGMENTS16_SEGATTRB
+  type: smallint
+  nullable: true
+- name: SEGMENTS16_FILLCH
+  type: smallint
+  nullable: true
+  desc_tr: 16. segment dolgu karakteri
+  desc_en: Segment 16 fill character
+  desc_source: curated
+- name: SEGMENTS16_SEGFORM
+  type: smallint
+  nullable: true
+- name: SEGMENTS16_INCREM
+  type: smallint
+  nullable: true
+- name: SEGMENTS16_TXTLANG
+  type: smallint
+  nullable: true
+- name: SEGMENTS16_RESVD1
+  type: int
+  nullable: true
+  desc_tr: 16. segment rezerve alan 1
+  desc_en: Segment 16 reserved field 1
+  desc_source: curated
+- name: SEGMENTS16_RESVD2
+  type: int
+  nullable: true
+  desc_tr: 16. segment rezerve alan 2
+  desc_en: Segment 16 reserved field 2
+  desc_source: curated
+- name: WORKID
+  type: int
+  nullable: true
+- name: PLACEREF
+  type: int
+  nullable: true
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: PLACECODE
+  type: varchar(33)
+  nullable: true
+- name: WORKAREA
+  type: smallint
+  nullable: true
+- name: TERMID
+  type: int
+  nullable: true
+indexes:
+- name: LDOCNUM_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: LDOCNUM_I2
+  unique: false
+  primary: false
+  keys:
+  - DOCIDEN
+  - APPMODULE
+  - ROLEID
+  - FIRMID
+  - DIVISID
+  - WHID
+  - FACTID
+  - GROUPID
+  - USERID
+  - EFFSDATE
+  - EFFEDATE
+  - TERMID

@@ -1,0 +1,62 @@
+table: LG_XXX_OVHCDISTRATE
+short: OVHCDISTRATE
+level: firm
+desc_tr: null
+desc_en: Service Distrubuting Cards
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider - malzeme Ref._Hizmet tipi
+  desc_en: Overhead item reference _ service type
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTER
+    field: LOGICALREF
+    source: community
+- name: COSTPRDREF
+  type: int
+  nullable: true
+  desc_tr: Maliyet periyodu referansı
+  desc_en: Cost period reference
+  desc_source: community
+  references:
+  - table: L_STDCOSTPERIOD
+    field: LOGICALREF
+    source: community
+- name: CENTERREF
+  type: int
+  nullable: true
+  desc_tr: Genel gider - malzeme Ref._Üretim tipi
+  desc_en: Overhead item reference _ production type
+  desc_source: community
+  references:
+  - table: L_OVRHDCENTER
+    field: LOGICALREF
+    source: community
+- name: DISTRATE
+  type: float
+  nullable: true
+  desc_tr: Hizmet dağıtım oranı
+  desc_en: Service distribution rate
+  desc_source: curated
+indexes:
+- name: I021_OVHCDISTRATE_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_OVHCDISTRATE_I2
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+  - COSTPRDREF

@@ -1,0 +1,209 @@
+table: LG_XXX_SPECODES
+short: SPECODES
+level: firm
+desc_tr: Özel kodlar
+desc_en: Special codes
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kod türü
+  desc_en: Code type
+  desc_source: community
+- name: SPECODETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Özel kodun kullanıldığı kayıt türü
+  desc_en: Record type the code applies to
+  desc_source: curated
+  enum:
+  - code: 1
+    tr: Stok kartı,
+    en: Stok kartı,
+    source: community
+  - code: 2
+    tr: Stok fişi,
+    en: Stok fişi,
+    source: community
+  - code: 3
+    tr: Stok fişi satırı,
+    en: Stok fişi satırı,
+    source: community
+  - code: 4
+    tr: Alınan hizmet kartları,
+    en: Alınan hizmet kartları,
+    source: community
+  - code: 5
+    tr: Verilen hizmet kartları,
+    en: Verilen hizmet kartları,
+    source: community
+  - code: 6
+    tr: Alış indirim kart
+    en: Alış indirim kart
+    source: community
+  - code: 7
+    tr: Alış masraf kartları
+    en: Alış masraf kartları
+    source: community
+  - code: 8
+    tr: Satış indirim kartları,
+    en: Satış indirim kartları,
+    source: community
+  - code: 9
+    tr: Satış masraf kartları,
+    en: Satış masraf kartları,
+    source: community
+  - code: 10
+    tr: Alış promosyon kartları,
+    en: Alış promosyon kartları,
+    source: community
+  - code: 11
+    tr: Satış prom. Kartları
+    en: Satış prom. Kartları
+    source: community
+  - code: 14
+    tr: Alınan siparişler
+    en: Alınan siparişler
+    source: community
+  - code: 15
+    tr: Verilen siparişler,
+    en: Verilen siparişler,
+    source: community
+  - code: 16
+    tr: Alınan sip.fiş satırları,
+    en: Alınan sip.fiş satırları,
+    source: community
+  - code: 17
+    tr: Verilen sip.fiş satırları
+    en: Verilen sip.fiş satırları
+    source: community
+  - code: 18
+    tr: Alım irsaliyeleri,
+    en: Alım irsaliyeleri,
+    source: community
+  - code: 19
+    tr: Satış irsaliyeleri
+    en: Satış irsaliyeleri
+    source: community
+  - code: 20
+    tr: Alım irsaliye satırları,
+    en: Alım irsaliye satırları,
+    source: community
+  - code: 21
+    tr: Satış irsaliye satırları
+    en: Satış irsaliye satırları
+    source: community
+  - code: 22
+    tr: Alım faturaları,
+    en: Alım faturaları,
+    source: community
+  - code: 23
+    tr: Satış faturaları
+    en: Satış faturaları,
+    source: community
+- name: SPECODE
+  type: varchar(41)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: DEFINITION_
+  type: varchar(41)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: community
+- name: COLOR
+  type: smallint
+  nullable: true
+  desc_tr: Renk
+  desc_en: Color
+  desc_source: community
+- name: WINCOLOR
+  type: int
+  nullable: true
+  desc_tr: Pencere rengi
+  desc_en: Window color
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: SPETYP1
+  type: smallint
+  nullable: true
+- name: SPETYP2
+  type: smallint
+  nullable: true
+- name: SPETYP3
+  type: smallint
+  nullable: true
+- name: SPETYP4
+  type: smallint
+  nullable: true
+- name: SPETYP5
+  type: smallint
+  nullable: true
+- name: GLOBALID
+  type: varchar(51)
+  nullable: true
+  desc_tr: Global kimlik
+  desc_en: Global ID
+  desc_source: curated
+- name: DEFINITION2
+  type: varchar(41)
+  nullable: true
+  desc_tr: Açıklama 2
+  desc_en: Description 2
+  desc_source: curated
+- name: DEFINITION3
+  type: varchar(41)
+  nullable: true
+  desc_tr: Açıklama 3
+  desc_en: Description 3
+  desc_source: curated
+indexes:
+- name: I021_SPECODES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SPECODES_I2
+  unique: false
+  primary: false
+  keys:
+  - CODETYPE
+  - SPECODETYPE
+  - SPECODE
+- name: I021_SPECODES_I3
+  unique: false
+  primary: false
+  keys:
+  - SPECODE
+- name: I021_SPECODES_I4
+  unique: false
+  primary: false
+  keys:
+  - GLOBALID

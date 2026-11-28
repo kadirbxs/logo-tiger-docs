@@ -1,0 +1,56 @@
+table: LG_XXX_MBLINFOGROUP
+short: MBLINFOGROUP
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: NAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Adı
+  desc_en: Name
+  desc_source: curated
+- name: SPECODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Özel kod
+  desc_en: Special code
+  desc_source: curated
+- name: CYPHCODE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Yetki kodu
+  desc_en: Authorization code
+  desc_source: curated
+- name: GROUPID
+  type: varchar(51)
+  nullable: true
+- name: MBLTYPE
+  type: int
+  nullable: true
+indexes:
+- name: I021_MBLINFOGROUP_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_MBLINFOGROUP_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+  - MBLTYPE

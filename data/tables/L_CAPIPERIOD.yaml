@@ -1,0 +1,80 @@
+table: L_CAPIPERIOD
+short: L_CAPIPERIOD
+level: system
+desc_tr: Firma dönem tanımları
+desc_en: Company period definitions
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: NR
+  type: smallint
+  nullable: true
+  desc_tr: Dönem numarası
+  desc_en: Period number
+  desc_source: curated
+- name: FIRMNR
+  type: smallint
+  nullable: true
+  desc_tr: Firma numarası
+  desc_en: Firm number
+  desc_source: curated
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: curated
+- name: ENDDATE
+  type: datetime
+  nullable: true
+  desc_tr: Bitiş tarihi
+  desc_en: End date
+  desc_source: curated
+- name: ACTIVE
+  type: smallint
+  nullable: true
+  desc_tr: Aktif dönem
+  desc_en: Active period
+  desc_source: curated
+- name: KEY1
+  type: smallint
+  nullable: true
+- name: KEY2
+  type: smallint
+  nullable: true
+- name: KEY3
+  type: smallint
+  nullable: true
+- name: KEY4
+  type: smallint
+  nullable: true
+- name: PERLOCALCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Dönem yerel para birimi
+  desc_en: Period local currency type
+  desc_source: curated
+- name: PERREPCURR
+  type: smallint
+  nullable: true
+  desc_tr: Dönem raporlama dövizi
+  desc_en: Period reporting currency
+  desc_source: curated
+indexes:
+- name: CAPIPERIOD_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIPERIOD_I2
+  unique: true
+  primary: false
+  keys:
+  - FIRMNR
+  - NR

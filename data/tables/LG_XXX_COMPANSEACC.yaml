@@ -1,0 +1,63 @@
+table: LG_XXX_COMPANSEACC
+short: COMPANSEACC
+level: firm
+desc_tr: null
+desc_en: null
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Hesap kartı referansı
+  desc_en: Account card reference
+  desc_source: curated
+- name: ACCOUNTREF
+  type: int
+  nullable: true
+  desc_tr: Karşı muhasebe hesabı referansı
+  desc_en: Contra GL account reference
+  desc_source: curated
+- name: TRNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: MIRRORACC
+  type: smallint
+  nullable: true
+  desc_tr: Karşı hesap
+  desc_en: Offset account
+  desc_source: curated
+  enum:
+  - code: 0
+    tr: Hayır
+    en: 'No'
+    source: community
+  - code: 1
+    tr: Evet
+    en: 'Yes'
+    source: community
+indexes:
+- name: I021_COMPANSEACC_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_COMPANSEACC_I2
+  unique: false
+  primary: false
+  keys:
+  - CARDREF
+- name: I021_COMPANSEACC_I3
+  unique: true
+  primary: false
+  keys:
+  - ACCOUNTREF

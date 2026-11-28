@@ -1,0 +1,262 @@
+table: LG_XXX_YY_CSTRANS
+short: CSTRANS
+level: period
+desc_tr: Çek/senet hareketleri
+desc_en: Cheque/promissory note transactions
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: community
+- name: CSREF
+  type: int
+  nullable: true
+  desc_tr: Çek / senet kartı referansı
+  desc_en: Check / P. note card reference
+  desc_source: community
+  references:
+  - table: CSCARD
+    field: LOGICALREF
+    source: db-verified
+- name: ROLLREF
+  type: int
+  nullable: true
+  desc_tr: Bordro referansı
+  desc_en: Roll reference
+  desc_source: curated
+  references:
+  - table: CSROLL
+    field: LOGICALREF
+    source: db-verified
+- name: TRCODE
+  type: smallint
+  nullable: true
+  desc_tr: Hareket türü
+  desc_en: Transaction type
+  desc_source: community
+- name: ACCOUNTED
+  type: smallint
+  nullable: true
+  desc_tr: Muhasebeleştirildi
+  desc_en: Posted to accounting
+  desc_source: curated
+- name: DEVIR
+  type: smallint
+  nullable: true
+  desc_tr: Devir kaydı
+  desc_en: Carried-over record
+  desc_source: curated
+- name: STATUS
+  type: smallint
+  nullable: true
+  desc_tr: Durum
+  desc_en: Status
+  desc_source: curated
+- name: CARDMD
+  type: smallint
+  nullable: true
+  desc_tr: Kart modül numarası
+  desc_en: Card module number
+  desc_source: community
+  enum:
+  - code: 1
+    tr: -4 Cari Hesap (5)
+    en: -4 Account Receivable / Payable (5)
+    source: community
+  - code: 5
+    tr: -8 Banka Hesabı (7)
+    en: -8 Bank Account (7)
+    source: community
+- name: CARDREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap ya da banka hesabı referansı
+  desc_en: AR/AP account or bank account reference
+  desc_source: curated
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=01, 02, 03, 04, 09, 10, 11, 12
+  - table: L_BANKACC
+    field: LOGICALREF
+    source: community
+    condition: TRCODE=05, 06, 07, 08,
+- name: STATNO
+  type: smallint
+  nullable: true
+  desc_tr: Statü numarası
+  desc_en: Status number
+  desc_source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Bordro satır numarası
+  desc_en: Roll line number
+  desc_source: curated
+- name: ACCREF
+  type: int
+  nullable: true
+  desc_tr: Muhasebe hesabı referansı
+  desc_en: GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: COSTREF
+  type: int
+  nullable: true
+  desc_tr: Masraf merkezi referansı
+  desc_en: Cost center reference
+  desc_source: community
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: CRSACCREF
+  type: int
+  nullable: true
+  desc_tr: Karşı muhasebe hesabı referansı
+  desc_en: Contra GL account reference
+  desc_source: curated
+  references:
+  - table: L_EMUHACC
+    field: LOGICALREF
+    source: community
+- name: CRSCOSTREF
+  type: int
+  nullable: true
+  desc_tr: Karşı masraf merkezi referansı
+  desc_en: Contra cost center reference
+  desc_source: curated
+  references:
+  - table: L_EMCENTER
+    field: LOGICALREF
+    source: community
+- name: FROMCASH
+  type: smallint
+  nullable: true
+  desc_tr: Kasadan
+  desc_en: Processed from cash register
+  desc_source: community
+- name: CANCELLED
+  type: smallint
+  nullable: true
+  desc_tr: İptal edildi
+  desc_en: Cancelled
+  desc_source: curated
+- name: LINEEXCTYP
+  type: smallint
+  nullable: true
+- name: OPSTAT
+  type: smallint
+  nullable: true
+  desc_tr: Hareket durumu
+  desc_en: Transaction status
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: PROVLNACCREF
+  type: int
+  nullable: true
+- name: PROVLNCOSTREF
+  type: int
+  nullable: true
+- name: AFFECTCOLLATRL
+  type: smallint
+  nullable: true
+  desc_tr: Teminat riskini etkiler
+  desc_en: Affects collateral risk
+  desc_source: curated
+- name: AFFECTRISK
+  type: smallint
+  nullable: true
+  desc_tr: Riski etkiler
+  desc_en: Affects risk
+  desc_source: curated
+- name: ORGLOGOID
+  type: varchar(25)
+  nullable: true
+- name: USEGIRORATE
+  type: smallint
+  nullable: true
+- name: FROMBANK
+  type: smallint
+  nullable: true
+  desc_tr: Bankadan
+  desc_en: From bank
+  desc_source: curated
+- name: USERAISEDVAL
+  type: smallint
+  nullable: true
+- name: CLACCREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap muhasebe hesabı referansı
+  desc_en: Account's GL account reference
+  desc_source: curated
+- name: CLCOSTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap masraf merkezi referansı
+  desc_en: AR/AP account cost center reference
+  desc_source: curated
+- name: GUID
+  type: varchar(37)
+  nullable: true
+  desc_tr: Kaydın genel benzersiz kimliği
+  desc_en: Globally unique record identifier
+  desc_source: curated
+- name: BNCREREF
+  type: int
+  nullable: true
+indexes:
+- name: I021_06_CSTRANS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CSTRANS_I2
+  unique: false
+  primary: false
+  keys:
+  - CSREF
+  - STATNO
+- name: I021_06_CSTRANS_I3
+  unique: false
+  primary: false
+  keys:
+  - ROLLREF
+  - LINENO_
+- name: I021_06_CSTRANS_I4
+  unique: false
+  primary: false
+  keys:
+  - DATE_

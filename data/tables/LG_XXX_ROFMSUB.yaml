@@ -1,0 +1,53 @@
+table: LG_XXX_ROFMSUB
+short: ROFMSUB
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ROFMMAINREF
+  type: int
+  nullable: true
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: curated
+- name: DATE_
+  type: datetime
+  nullable: true
+  desc_tr: Tarih
+  desc_en: Date
+  desc_source: curated
+- name: FAREGREF
+  type: int
+  nullable: true
+  desc_tr: Sabit kıymet kaydı referansı
+  desc_en: Fixed asset record reference
+  desc_source: curated
+- name: ROFMVAL
+  type: float
+  nullable: true
+- name: ANNVAL
+  type: float
+  nullable: true
+- name: INFIDX
+  type: float
+  nullable: true
+  desc_tr: Enflasyon endeksi
+  desc_en: Inflation index
+  desc_source: curated
+indexes:
+- name: I021_ROFMSUB_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

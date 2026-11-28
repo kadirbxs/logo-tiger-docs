@@ -1,0 +1,185 @@
+table: LG_XXX_LOCATION
+short: LOCATION
+level: firm
+desc_tr: Stok yerleri
+desc_en: Stock locations
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: INVENNR
+  type: smallint
+  nullable: true
+  desc_tr: Ambar numarası
+  desc_en: Warehouse number
+  desc_source: community
+- name: CODE
+  type: varchar(101)
+  nullable: true
+  desc_tr: Stok yeri kodu
+  desc_en: Location code
+  desc_source: community
+- name: NAME
+  type: varchar(101)
+  nullable: true
+  desc_tr: Stok yeri açıklaması
+  desc_en: Location description
+  desc_source: community
+- name: WIDTH
+  type: float
+  nullable: true
+  desc_tr: Raf genişliği
+  desc_en: Shelf width
+  desc_source: community
+- name: LENGTH
+  type: float
+  nullable: true
+  desc_tr: Raf uzunluğu
+  desc_en: Shelf length
+  desc_source: community
+- name: HEIGHT
+  type: float
+  nullable: true
+  desc_tr: Raf yüksekliği
+  desc_en: Shelf height
+  desc_source: community
+- name: WIDTHREF
+  type: int
+  nullable: true
+  desc_tr: Genişlik birimi referansı
+  desc_en: Width unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: LENGTHREF
+  type: int
+  nullable: true
+  desc_tr: Uzunluk birimi referansı
+  desc_en: Length unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: HEIGHTREF
+  type: int
+  nullable: true
+  desc_tr: Yükseklik birimi referansı
+  desc_en: Height unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: MINLEVEL
+  type: float
+  nullable: true
+  desc_tr: Raf asgari seviyesi
+  desc_en: Minimum level of shelf
+  desc_source: community
+- name: MAXLEVEL
+  type: float
+  nullable: true
+  desc_tr: Azami seviye (raf)
+  desc_en: Maximum level of shelf
+  desc_source: community
+- name: SHELFTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Raf türü sınıfları
+  desc_en: Classes of shelf types
+  desc_source: community
+- name: CONTENTTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Raf içerik (satır) türü
+  desc_en: Type of shelf contents
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Aynı türden malzemeler için öncelik
+  desc_en: Priority for the same type of items
+  desc_source: community
+- name: USETREF
+  type: int
+  nullable: true
+  desc_tr: Birim seti referansı
+  desc_en: Unit set reference
+  desc_source: community
+  references:
+  - table: L_UNITSETF
+    field: LOGICALREF
+    source: community
+- name: UOMREF
+  type: int
+  nullable: true
+  desc_tr: Birim referansı
+  desc_en: Unit reference
+  desc_source: curated
+  references:
+  - table: L_UNITSETL
+    field: LOGICALREF
+    source: community
+- name: ISEUROPALETTE
+  type: smallint
+  nullable: true
+  desc_tr: Raf içeriği EUROPALETTE
+  desc_en: Is shelf content EUROPALETTE
+  desc_source: community
+- name: SITEID
+  type: smallint
+  nullable: true
+  desc_tr: Kaydın oluşturulduğu site (dağıtık veri aktarımı)
+  desc_en: Site where the record was created (distributed data exchange)
+  desc_source: curated
+- name: RECSTATUS
+  type: smallint
+  nullable: true
+  desc_tr: Kayıt aktarım durumu (dağıtık veri aktarımı)
+  desc_en: Record transfer status (distributed data exchange)
+  desc_source: curated
+- name: ORGLOGICREF
+  type: int
+  nullable: true
+  desc_tr: Kaynak sitedeki orijinal kayıt numarası
+  desc_en: Original record ID at the source site
+  desc_source: curated
+- name: WFSTATUS
+  type: int
+  nullable: true
+  desc_tr: İş akışı durumu
+  desc_en: Workflow status
+  desc_source: curated
+indexes:
+- name: I021_LOCATION_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_LOCATION_I2
+  unique: true
+  primary: false
+  keys:
+  - INVENNR
+  - CODE
+- name: I021_LOCATION_I3
+  unique: false
+  primary: false
+  keys:
+  - INVENNR
+  - NAME
+- name: I021_LOCATION_I4
+  unique: false
+  primary: false
+  keys:
+  - INVENNR
+  - CODE
+  - NAME

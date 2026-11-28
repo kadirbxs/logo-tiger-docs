@@ -1,0 +1,50 @@
+table: LG_XXX_GLCONNFILT
+short: GLCONNFILT
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CONNECTIONREF
+  type: int
+  nullable: true
+- name: SELNR
+  type: smallint
+  nullable: true
+- name: SELTYPE
+  type: smallint
+  nullable: true
+- name: GRPVALUE
+  type: varchar(25)
+  nullable: true
+- name: BEGVALUE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Başlangıç değeri
+  desc_en: Start value
+  desc_source: curated
+- name: ENDVALUE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Bitiş değeri
+  desc_en: End value
+  desc_source: curated
+indexes:
+- name: I021_GLCONNFILT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_GLCONNFILT_I2
+  unique: true
+  primary: false
+  keys:
+  - LOGICALREF
+  - CONNECTIONREF

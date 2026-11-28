@@ -1,0 +1,98 @@
+table: LG_XXX_YY_RULES
+short: RULES
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CODE
+  type: varchar(9)
+  nullable: true
+  desc_tr: Kod
+  desc_en: Code
+  desc_source: curated
+- name: DEF
+  type: varchar(51)
+  nullable: true
+  desc_tr: Açıklama
+  desc_en: Description
+  desc_source: curated
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: curated
+- name: DOCTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Belge türü
+  desc_en: Document type
+  desc_source: curated
+- name: EVENTKIND
+  type: smallint
+  nullable: true
+  desc_tr: Olay türü
+  desc_en: Event kind
+  desc_source: curated
+- name: RULETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Kural türü
+  desc_en: Rule type
+  desc_source: curated
+- name: DISABLED
+  type: smallint
+  nullable: true
+  desc_tr: Devre dışı
+  desc_en: Disabled
+  desc_source: curated
+- name: DATASOURCETYP
+  type: smallint
+  nullable: true
+- name: VERSION
+  type: smallint
+  nullable: true
+  desc_tr: Sürüm
+  desc_en: Version
+  desc_source: curated
+- name: PWD
+  type: varchar(25)
+  nullable: true
+  desc_tr: Şifre
+  desc_en: Password
+  desc_source: curated
+- name: LDATA
+  type: image
+  nullable: true
+  desc_tr: İkili veri içeriği
+  desc_en: Binary data content
+  desc_source: curated
+- name: WTHEVKNDSEND
+  type: smallint
+  nullable: true
+indexes:
+- name: I021_06_RULES_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_RULES_I2
+  unique: true
+  primary: false
+  keys:
+  - CODE
+  - RULETYPE
+- name: I021_06_RULES_I3
+  unique: false
+  primary: false
+  keys:
+  - PRIORITY
+  - DOCTYPE

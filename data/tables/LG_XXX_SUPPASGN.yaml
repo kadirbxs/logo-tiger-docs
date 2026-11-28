@@ -1,0 +1,211 @@
+table: LG_XXX_SUPPASGN
+short: SUPPASGN
+level: firm
+desc_tr: Malzeme - tedarikçi atamaları
+desc_en: Item to supplier assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: ITEMREF
+  type: int
+  nullable: true
+  desc_tr: Malzeme kartı referansı
+  desc_en: Item card reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: SUPPLYTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Müşteri / tedarikçi tipi
+  desc_en: Customer / supplier type
+  desc_source: community
+- name: PRIORITY
+  type: smallint
+  nullable: true
+  desc_tr: Öncelik
+  desc_en: Priority
+  desc_source: community
+- name: LINENR
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: CLIENTREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account receivable / payable reference
+  desc_source: community
+  references:
+  - table: L_CLCARD
+    field: LOGICALREF
+    source: community
+- name: TRADINGGRP
+  type: varchar(17)
+  nullable: true
+  desc_tr: Ticari işlem grubu
+  desc_en: Trading group
+  desc_source: curated
+- name: CLCARDTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap türü
+  desc_en: Account receivable / payable type
+  desc_source: community
+- name: KKKCHECK
+  type: smallint
+  nullable: true
+  desc_tr: Kalite kontrol işlemi yapılmadığında
+  desc_en: In case of inspection not held
+  desc_source: community
+- name: LEADTIME
+  type: float
+  nullable: true
+  desc_tr: Teslim/Temin zamanı
+  desc_en: Delivery / lead time
+  desc_source: community
+- name: MAXQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Azami miktar
+  desc_en: Maximum quantity
+  desc_source: community
+- name: MINQUANTITY
+  type: float
+  nullable: true
+  desc_tr: Asgari miktar
+  desc_en: Minimum quantity
+  desc_source: community
+- name: BEGDATE
+  type: datetime
+  nullable: true
+  desc_tr: Başlangıç tarihi
+  desc_en: Start date
+  desc_source: community
+- name: SPECIALIZED
+  type: smallint
+  nullable: true
+  desc_tr: Kullanımda değil
+  desc_en: Not in use
+  desc_source: community
+- name: ICUSTSUPCODE
+  type: varchar(200)
+  nullable: true
+  desc_tr: Müşteri / tedarikçi kodu
+  desc_en: Customer / supplier code
+  desc_source: community
+- name: ICUSTSUPNAME
+  type: varchar(51)
+  nullable: true
+  desc_tr: Müşteri / tedarikçi açıklaması
+  desc_en: Customer / supplier description
+  desc_source: community
+- name: QTYDEPLEADTIME
+  type: float
+  nullable: true
+  desc_tr: Miktar bağımlı teslim/temin süresi
+  desc_en: Quantity dependent delivery / lead time
+  desc_source: community
+- name: PACKETREF
+  type: int
+  nullable: true
+  desc_tr: Paket malzeme referansı
+  desc_en: Package item reference
+  desc_source: curated
+- name: PACKAGINGAMNT
+  type: float
+  nullable: true
+  desc_tr: Paketleme tutarı
+  desc_en: Packaging amount
+  desc_source: community
+- name: PACKAGINGUOMREF
+  type: int
+  nullable: true
+  desc_tr: Paketleme birimi referansı
+  desc_en: Packaging unit reference
+  desc_source: curated
+- name: PACKETUSETYPE
+  type: smallint
+  nullable: true
+  desc_tr: Paket kullanım türü
+  desc_en: Packet usage type
+  desc_source: community
+- name: ORDPERC
+  type: float
+  nullable: true
+  desc_tr: Cari hesap sipariş oranı (%)
+  desc_en: AR/AP order rate (%)
+  desc_source: community
+- name: ORDFREQ
+  type: smallint
+  nullable: true
+  desc_tr: Cari hesap sipariş periyodu (gün)
+  desc_en: AR/AP order frequency (day)
+  desc_source: community
+- name: VARIANTREF
+  type: int
+  nullable: true
+  desc_tr: Varyant referansı
+  desc_en: Variant reference
+  desc_source: curated
+- name: ICUSTSUPBARCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Müşteri / tedarikçi barkodu
+  desc_en: Customer / supplier barcode
+  desc_source: curated
+indexes:
+- name: I021_SUPPASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_SUPPASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - LINENR
+- name: I021_SUPPASGN_I3
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - CLCARDTYPE
+  - CLIENTREF
+- name: I021_SUPPASGN_I4
+  unique: false
+  primary: false
+  keys:
+  - CLIENTREF
+  - SUPPLYTYPE
+  - ITEMREF
+- name: I021_SUPPASGN_I5
+  unique: false
+  primary: false
+  keys:
+  - ICUSTSUPCODE
+  - CLIENTREF
+- name: I021_SUPPASGN_I6
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+- name: I021_SUPPASGN_I7
+  unique: false
+  primary: false
+  keys:
+  - ITEMREF
+  - VARIANTREF
+  - LINENR

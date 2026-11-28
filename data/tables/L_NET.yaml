@@ -1,0 +1,43 @@
+table: L_NET
+short: L_NET
+level: system
+desc_tr: Ağ kilit kayıtları
+desc_en: Network lock records
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: LOCKSTR
+  type: varchar(41)
+  nullable: true
+- name: COUNTER
+  type: int
+  nullable: true
+- name: SESSIONCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Oturum kodu
+  desc_en: Session code
+  desc_source: curated
+- name: PROGRAMNAME
+  type: varchar(129)
+  nullable: true
+  desc_tr: Program adı
+  desc_en: Program name
+  desc_source: curated
+indexes:
+- name: NET_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: NET_I2
+  unique: true
+  primary: false
+  keys:
+  - LOCKSTR

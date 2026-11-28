@@ -1,0 +1,59 @@
+table: LG_XXX_YY_CLPARAMS
+short: CLPARAMS
+level: period
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: CLREF
+  type: int
+  nullable: true
+  desc_tr: Cari hesap referansı
+  desc_en: Account reference
+  desc_source: curated
+- name: HEADERREF
+  type: int
+  nullable: true
+  desc_tr: Parametre başlığı referansı
+  desc_en: Parameter header reference
+  desc_source: curated
+- name: PARAMTYPE
+  type: smallint
+  nullable: true
+- name: PARAMNR
+  type: smallint
+  nullable: true
+- name: PARAMVAL1
+  type: int
+  nullable: true
+- name: PARAMSTR1
+  type: varchar(51)
+  nullable: true
+- name: PARAMSTR2
+  type: varchar(201)
+  nullable: true
+- name: USERNR
+  type: smallint
+  nullable: true
+  desc_tr: Kullanıcı numarası
+  desc_en: User number
+  desc_source: curated
+indexes:
+- name: I021_06_CLPARAMS_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_06_CLPARAMS_I2
+  unique: false
+  primary: false
+  keys:
+  - CLREF
+  - HEADERREF

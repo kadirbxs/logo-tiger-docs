@@ -1,0 +1,32 @@
+table: LG_XXX_DISTLIST
+short: DISTLIST
+level: firm
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TSUSERNR
+  type: smallint
+  nullable: true
+- name: TSNAME
+  type: varchar(51)
+  nullable: true
+- name: TSLOGOADR
+  type: varchar(25)
+  nullable: true
+- name: TSMAILADR
+  type: varchar(51)
+  nullable: true
+indexes:
+- name: I021_DISTLIST_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF

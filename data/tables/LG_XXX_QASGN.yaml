@@ -1,0 +1,283 @@
+table: LG_XXX_QASGN
+short: QASGN
+level: firm
+desc_tr: Kalite kontrol atamaları
+desc_en: Quality control assignments
+in_community: true
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: SETREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol seti referansı
+  desc_en: Inspection set reference
+  desc_source: community
+  references:
+  - table: L_QCSET
+    field: LOGICALREF
+    source: community
+- name: LINEREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol satırı referansı
+  desc_en: Inspection line reference
+  desc_source: community
+  references:
+  - table: L_QCSLINE
+    field: LOGICALREF
+    source: community
+- name: IMPORTANCE
+  type: varchar(11)
+  nullable: true
+  desc_tr: Öncelik derecesi
+  desc_en: Priority degree
+  desc_source: community
+- name: FREQUENCY
+  type: float
+  nullable: true
+  desc_tr: Kalite kontrol periyodu
+  desc_en: Inspection frequency
+  desc_source: community
+- name: COUNTER
+  type: float
+  nullable: true
+  desc_tr: Kontrol sayısı
+  desc_en: Inspection count
+  desc_source: community
+- name: SAMPLESIZE
+  type: float
+  nullable: true
+  desc_tr: Numune miktarı
+  desc_en: Sample quantity
+  desc_source: community
+- name: NOMVAL
+  type: float
+  nullable: true
+  desc_tr: Nominal değer
+  desc_en: Nominal value
+  desc_source: community
+- name: MINVAL
+  type: float
+  nullable: true
+  desc_tr: Asgari değer
+  desc_en: Minimum value
+  desc_source: community
+- name: MINTOL
+  type: float
+  nullable: true
+  desc_tr: (-) tolerans
+  desc_en: (-) tolerance
+  desc_source: community
+- name: MAXVAL
+  type: float
+  nullable: true
+  desc_tr: Azami değer
+  desc_en: Maximum value
+  desc_source: community
+- name: PLUSTOL
+  type: float
+  nullable: true
+  desc_tr: (+) tolerans
+  desc_en: (+) tolerance
+  desc_source: community
+- name: INSPPOINT
+  type: smallint
+  nullable: true
+  desc_tr: Kontrol noktası
+  desc_en: Inspection point
+  desc_source: community
+- name: INSPFICHES1
+  type: smallint
+  nullable: true
+  desc_tr: Malzeme yönetimi fişleri
+  desc_en: Material management vouchers
+  desc_source: community
+- name: INSPFICHES2
+  type: smallint
+  nullable: true
+  desc_tr: Satınalma irsaliyeleri
+  desc_en: Purchase receipts
+  desc_source: community
+- name: INSPFICHES3
+  type: smallint
+  nullable: true
+  desc_tr: Satış dağıtım irsaliyeleri
+  desc_en: Sales & distribution dispatches
+  desc_source: community
+- name: ASGNREF
+  type: int
+  nullable: true
+  desc_tr: Atama referansı
+  desc_en: Assignment reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=0
+  - table: L_OPERTION
+    field: LOGICALREF
+    source: community
+    condition: ASGNTYPE=2
+- name: OPITEMREF
+  type: int
+  nullable: true
+  desc_tr: Ek malzeme referansı
+  desc_en: Optional item reference
+  desc_source: community
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: ASGNTYPE
+  type: smallint
+  nullable: true
+  desc_tr: Atama türü
+  desc_en: Assignment type
+  desc_source: community
+  enum:
+  - code: 0
+    tr: Malzeme
+    en: Material
+    source: community
+  - code: 2
+    tr: Operasyon
+    en: Operation
+    source: community
+- name: VALREF
+  type: int
+  nullable: true
+  desc_tr: Kalite kontrol değeri referansı
+  desc_en: Inspection value reference
+  desc_source: community
+  references:
+  - table: L_QCLVAL
+    field: LOGICALREF
+    source: community
+- name: LINENO_
+  type: smallint
+  nullable: true
+  desc_tr: Satır numarası
+  desc_en: Line number
+  desc_source: community
+- name: REVISIONNO
+  type: int
+  nullable: true
+  desc_tr: Revizyon numarası
+  desc_en: Revision number
+  desc_source: community
+- name: CONFORMRATE
+  type: smallint
+  nullable: true
+  desc_tr: Uygunsuzluk kabul oranı (%)
+  desc_en: Nonconformity acceptance rate (%)
+  desc_source: curated
+- name: TOOLCODE
+  type: varchar(25)
+  nullable: true
+  desc_tr: Araç kodu
+  desc_en: Tool code
+  desc_source: curated
+- name: CONTROLLER
+  type: smallint
+  nullable: true
+  desc_tr: Kontrol sorumlusu
+  desc_en: Inspector
+  desc_source: community
+- name: TOOLREF
+  type: int
+  nullable: true
+  desc_tr: Araç referansı
+  desc_en: Tool reference
+  desc_source: curated
+  references:
+  - table: L_ITEMS
+    field: LOGICALREF
+    source: community
+- name: ORGREVNO
+  type: int
+  nullable: true
+- name: REVSITEID
+  type: smallint
+  nullable: true
+- name: IMPORTANCEVAL
+  type: float
+  nullable: true
+indexes:
+- name: I021_QASGN_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: I021_QASGN_I2
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - SETREF
+  - ASGNTYPE
+  - LINENO_
+- name: I021_QASGN_I3
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - SETREF
+  - LINEREF
+  - VALREF
+  - ASGNTYPE
+  - LINENO_
+- name: I021_QASGN_I4
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - SETREF
+  - LINEREF
+  - VALREF
+  - ASGNTYPE
+- name: I021_QASGN_I5
+  unique: false
+  primary: false
+  keys:
+  - SETREF
+  - LINEREF
+  - VALREF
+- name: I021_QASGN_I6
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - ASGNTYPE
+  - SETREF
+- name: I021_QASGN_I7
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - SETREF
+  - LINEREF
+  - VALREF
+  - REVISIONNO
+  - ASGNTYPE
+- name: I021_QASGN_I8
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - REVISIONNO
+  - ASGNTYPE
+- name: I021_QASGN_I9
+  unique: false
+  primary: false
+  keys:
+  - ASGNREF
+  - SETREF
+  - REVISIONNO
+  - ASGNTYPE

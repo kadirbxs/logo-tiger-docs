@@ -1,0 +1,46 @@
+table: L_CAPIRIGHT
+short: L_CAPIRIGHT
+level: system
+desc_tr: null
+desc_en: null
+in_community: false
+fields:
+- name: LOGICALREF
+  type: int
+  nullable: false
+  identity: true
+  desc_tr: Kayıt numarası (birincil anahtar)
+  desc_en: Record ID (primary key)
+  desc_source: curated
+- name: TYP
+  type: smallint
+  nullable: true
+- name: OWNER
+  type: smallint
+  nullable: true
+- name: ID
+  type: smallint
+  nullable: true
+- name: ITEM
+  type: smallint
+  nullable: true
+- name: RIGHTS
+  type: image
+  nullable: true
+  desc_tr: Yetki bilgileri
+  desc_en: Rights data
+  desc_source: curated
+indexes:
+- name: CAPIRIGHT_I1
+  unique: true
+  primary: true
+  keys:
+  - LOGICALREF
+- name: CAPIRIGHT_I2
+  unique: true
+  primary: false
+  keys:
+  - TYP
+  - OWNER
+  - ID
+  - ITEM
